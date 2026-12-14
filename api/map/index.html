@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Import <code>Map</code> from <code>@antv/l7</code> to manage a basemap, camera, layers, and components in an existing HTML container.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#mapoptions">MapOptions</a><a href="#map-inputs" class="docs-toc-nested">map inputs</a><a href="#api-overview">API overview</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
+        <nav aria-label="On this page"><a href="#mapoptions">MapOptions</a><a href="#map-inputs" class="docs-toc-nested">map inputs</a><a href="#api-overview">API overview</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#subscribeview" class="docs-toc-nested">subscribeView</a><a href="#suspendgestures" class="docs-toc-nested">suspendGestures</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
       </details>
       <article class="docs-prose"><h2 id="mapoptions"><a class="docs-heading-link" href="#mapoptions">MapOptions</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -174,6 +174,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><a href="#setprojection">Projection switching</a></td>
 </tr>
 <tr>
+<td><code>subscribeView</code></td>
+<td><a href="#subscribeview">Observe view changes</a></td>
+</tr>
+<tr>
+<td><code>suspendGestures</code></td>
+<td><a href="#suspendgestures">Temporarily pause gestures</a></td>
+</tr>
+<tr>
 <td><code>addLayer</code>, <code>getLayer</code>, <code>updateLayer</code>, <code>setData</code>, <code>removeLayer</code>, <code>pick</code></td>
 <td><a href="/api/layers/">Layer API</a></td>
 </tr>
@@ -198,7 +206,22 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <h3 id="setprojection"><a class="docs-heading-link" href="#setprojection"><code>setProjection</code></a></h3><p><code>map.setProjection(projection: &#39;mercator&#39; | &#39;globe&#39;): void</code></p>
 <p>Built-in <code>none</code> and <code>globe</code> views can switch between Web Mercator and a globe. L7 retains layers, cached tiles, and camera settings. When switching to Mercator, L7 clamps the center latitude to the valid Mercator range. <code>raster-tile</code> and <code>mvt</code> use the same XYZ URLs in both views. Polar coverage depends on the source tiles. External basemaps manage projection through their own SDKs.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
-<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setProjection</span><span style="color:#24292E">(</span><span style="color:#032F62">'globe'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;simple&#39;</code></p>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setProjection</span><span style="color:#24292E">(</span><span style="color:#032F62">'globe'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="subscribeview"><a class="docs-heading-link" href="#subscribeview"><code>subscribeView</code></a></h3><p><code>map.subscribeView(listener: (view: MapViewState) =&gt; void): () =&gt; void</code></p>
+<p>Subscribe after <code>await map.ready</code>. The listener receives the current view immediately and receives updates when the camera, projection, viewport size, or DPR changes. Calls to <code>map.project()</code> use the same view.</p>
+<p><code>MapViewState</code> includes <code>camera</code>, <code>projection</code>, <code>width</code>, <code>height</code>, and <code>dpr</code>. Width and height are in CSS pixels. Call the returned function to unsubscribe.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> unsubscribe</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">subscribeView</span><span style="color:#24292E">(({ </span><span style="color:#E36209">camera</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(camera.zoom);</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setZoom</span><span style="color:#24292E">(</span><span style="color:#005CC5">8</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#6F42C1">unsubscribe</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="suspendgestures"><a class="docs-heading-link" href="#suspendgestures"><code>suspendGestures</code></a></h3><p><code>map.suspendGestures(): () =&gt; void</code></p>
+<p>Call after <code>await map.ready</code> to pause built-in gestures in standalone maps. Each call returns a release function. Gestures resume once all releases have been called. You can call the same release function more than once. Camera methods remain available. Third-party basemap SDKs manage their own gestures.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> release</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">suspendGestures</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">try</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  await</span><span style="color:#6F42C1"> editGeometry</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">finally</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">  release</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;simple&#39;</code></p>
 <p>Returns the projection L7 layers use. See the <a href="/examples/camera-globe-cities/">globe and Mercator example</a>.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
 <span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getProjection</span><span style="color:#24292E">()); </span><span style="color:#6A737D">// 'mercator' for the initial 'none' view</span></span></code></pre></div><h3 id="getcamera"><a class="docs-heading-link" href="#getcamera"><code>getCamera</code></a></h3><p><code>map.getCamera(): CameraState</code></p>
@@ -295,6 +318,8 @@ Supported SDKs include MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, a
 | `exportImage` | [Export a map](#export-a-map) |
 | `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
 | `getProjection`, `setProjection` | [Projection switching](#setprojection) |
+| `subscribeView` | [Observe view changes](#subscribeview) |
+| `suspendGestures` | [Temporarily pause gestures](#suspendgestures) |
 | `addLayer`, `getLayer`, `updateLayer`, `setData`, `removeLayer`, `pick` | [Layer API](/api/layers/) |
 | `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Component API](/api/components/) |
 
@@ -367,6 +392,38 @@ Built-in `none` and `globe` views can switch between Web Mercator and a globe. L
 ```typescript
 await map.ready;
 map.setProjection(&#39;globe&#39;);
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) =&gt; void): () =&gt; void`
+
+Subscribe after `await map.ready`. The listener receives the current view immediately and receives updates when the camera, projection, viewport size, or DPR changes. Calls to `map.project()` use the same view.
+
+`MapViewState` includes `camera`, `projection`, `width`, `height`, and `dpr`. Width and height are in CSS pixels. Call the returned function to unsubscribe.
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) =&gt; {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
+### `suspendGestures`
+
+`map.suspendGestures(): () =&gt; void`
+
+Call after `await map.ready` to pause built-in gestures in standalone maps. Each call returns a release function. Gestures resume once all releases have been called. You can call the same release function more than once. Camera methods remain available. Third-party basemap SDKs manage their own gestures.
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
 ```
 
 ### `getProjection`
@@ -550,7 +607,7 @@ const style = tdtStyle(&#39;YOUR_TOKEN&#39;, &#39;image&#39;);
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#mapoptions">MapOptions</a><a href="#map-inputs" class="docs-toc-nested">map inputs</a><a href="#api-overview">API overview</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
+        <a href="#mapoptions">MapOptions</a><a href="#map-inputs" class="docs-toc-nested">map inputs</a><a href="#api-overview">API overview</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#subscribeview" class="docs-toc-nested">subscribeView</a><a href="#suspendgestures" class="docs-toc-nested">suspendGestures</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

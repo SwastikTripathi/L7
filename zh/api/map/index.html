@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">从 <code>@antv/l7</code> 导入 <code>Map</code>，在已有的 HTML 容器中管理底图、相机、图层和组件。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#mapoptions">MapOptions</a><a href="#map-的传入方式" class="docs-toc-nested">map 的传入方式</a><a href="#api-速查">API 速查</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
+        <nav aria-label="本页内容"><a href="#mapoptions">MapOptions</a><a href="#map-的传入方式" class="docs-toc-nested">map 的传入方式</a><a href="#api-速查">API 速查</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#subscribeview" class="docs-toc-nested">subscribeView</a><a href="#suspendgestures" class="docs-toc-nested">suspendGestures</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
       </details>
       <article class="docs-prose"><h2 id="mapoptions"><a class="docs-heading-link" href="#mapoptions">MapOptions</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -174,6 +174,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><a href="#setprojection">投影切换</a></td>
 </tr>
 <tr>
+<td><code>subscribeView</code></td>
+<td><a href="#subscribeview">订阅视口变化</a></td>
+</tr>
+<tr>
+<td><code>suspendGestures</code></td>
+<td><a href="#suspendgestures">暂时暂停手势</a></td>
+</tr>
+<tr>
 <td><code>addLayer</code>、<code>getLayer</code>、<code>updateLayer</code>、<code>setData</code>、<code>removeLayer</code>、<code>pick</code></td>
 <td><a href="/zh/api/layers/">图层 API</a></td>
 </tr>
@@ -198,7 +206,22 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <h3 id="setprojection"><a class="docs-heading-link" href="#setprojection"><code>setProjection</code></a></h3><p><code>map.setProjection(projection: &#39;mercator&#39; | &#39;globe&#39;): void</code></p>
 <p>内置 <code>none</code> 和 <code>globe</code> 视图可在 Web Mercator 平面与球面之间切换。图层实例、瓦片缓存和相机参数继续使用。切到平面时，极区中心纬度会限制到 Web Mercator 的有效范围。<code>raster-tile</code> 和 <code>mvt</code> 使用同一套 XYZ 地址，球面的极区覆盖范围取决于瓦片数据。外部底图通过各自的 SDK 管理投影。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
-<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setProjection</span><span style="color:#24292E">(</span><span style="color:#032F62">'globe'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;simple&#39;</code></p>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setProjection</span><span style="color:#24292E">(</span><span style="color:#032F62">'globe'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="subscribeview"><a class="docs-heading-link" href="#subscribeview"><code>subscribeView</code></a></h3><p><code>map.subscribeView(listener: (view: MapViewState) =&gt; void): () =&gt; void</code></p>
+<p>在 <code>await map.ready</code> 之后订阅。监听器立即收到当前视口，并在相机、投影、视口尺寸或 DPR 变化时收到更新。此时 <code>map.project()</code> 使用同一视口。</p>
+<p><code>MapViewState</code> 包含 <code>camera</code>、<code>projection</code>、<code>width</code>、<code>height</code> 和 <code>dpr</code>。宽高以 CSS 像素计。调用返回的函数取消订阅。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> unsubscribe</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">subscribeView</span><span style="color:#24292E">(({ </span><span style="color:#E36209">camera</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(camera.zoom);</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setZoom</span><span style="color:#24292E">(</span><span style="color:#005CC5">8</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#6F42C1">unsubscribe</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="suspendgestures"><a class="docs-heading-link" href="#suspendgestures"><code>suspendGestures</code></a></h3><p><code>map.suspendGestures(): () =&gt; void</code></p>
+<p>在 <code>await map.ready</code> 之后调用，可暂停 L7 独立地图的内置手势。每次调用都返回一个释放函数，全部释放后手势才会恢复。同一个释放函数可以重复调用。相机 API 仍可用，第三方底图的手势由对应 SDK 管理。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> release</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">suspendGestures</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">try</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  await</span><span style="color:#6F42C1"> editGeometry</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">finally</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">  release</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;simple&#39;</code></p>
 <p>读取 L7 图层当前使用的投影。见<a href="/zh/examples/camera-globe-cities/">球面和平面切换示例</a>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
 <span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getProjection</span><span style="color:#24292E">()); </span><span style="color:#6A737D">// 初始的 none 视图输出 'mercator'</span></span></code></pre></div><h3 id="getcamera"><a class="docs-heading-link" href="#getcamera"><code>getCamera</code></a></h3><p><code>map.getCamera(): CameraState</code></p>
@@ -295,6 +318,8 @@ const map = new Map({
 | `exportImage` | [导出地图](#导出地图) |
 | `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
 | `getProjection`、`setProjection` | [投影切换](#setprojection) |
+| `subscribeView` | [订阅视口变化](#subscribeview) |
+| `suspendGestures` | [暂时暂停手势](#suspendgestures) |
 | `addLayer`、`getLayer`、`updateLayer`、`setData`、`removeLayer`、`pick` | [图层 API](/api/layers/) |
 | `addComponent`、`getComponent`、`updateComponent`、`removeComponent` | [组件 API](/api/components/) |
 
@@ -367,6 +392,38 @@ console.log(png.type); // image/png
 ```typescript
 await map.ready;
 map.setProjection(&#39;globe&#39;);
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) =&gt; void): () =&gt; void`
+
+在 `await map.ready` 之后订阅。监听器立即收到当前视口，并在相机、投影、视口尺寸或 DPR 变化时收到更新。此时 `map.project()` 使用同一视口。
+
+`MapViewState` 包含 `camera`、`projection`、`width`、`height` 和 `dpr`。宽高以 CSS 像素计。调用返回的函数取消订阅。
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) =&gt; {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
+### `suspendGestures`
+
+`map.suspendGestures(): () =&gt; void`
+
+在 `await map.ready` 之后调用，可暂停 L7 独立地图的内置手势。每次调用都返回一个释放函数，全部释放后手势才会恢复。同一个释放函数可以重复调用。相机 API 仍可用，第三方底图的手势由对应 SDK 管理。
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
 ```
 
 ### `getProjection`
@@ -550,7 +607,7 @@ const style = tdtStyle(&#39;YOUR_TOKEN&#39;, &#39;image&#39;);
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#mapoptions">MapOptions</a><a href="#map-的传入方式" class="docs-toc-nested">map 的传入方式</a><a href="#api-速查">API 速查</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
+        <a href="#mapoptions">MapOptions</a><a href="#map-的传入方式" class="docs-toc-nested">map 的传入方式</a><a href="#api-速查">API 速查</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#subscribeview" class="docs-toc-nested">subscribeView</a><a href="#suspendgestures" class="docs-toc-nested">suspendGestures</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

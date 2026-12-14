@@ -604,7 +604,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>必填。含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code> 的 XYZ URL 模板或多模板数组。</td>
+<td>必填。含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code> 的 XYZ URL 模板或多模板数组。也可传入返回 <code>HTMLImageElement | ImageBitmap | null</code> 的加载函数。</td>
 </tr>
 <tr>
 <td><code>minTileZoom</code></td>
@@ -623,6 +623,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>自定义栅格瓦片加载函数可以请求并解码图片。将取消信号传给 <code>fetch()</code>，瓦片缺失时返回 <code>null</code>，L7 会尝试使用已加载的父瓦片。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'custom-raster'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#D73A49">  async</span><span style="color:#6F42C1"> data</span><span style="color:#24292E">({ </span><span style="color:#E36209">z</span><span style="color:#24292E">, </span><span style="color:#E36209">x</span><span style="color:#24292E">, </span><span style="color:#E36209">y</span><span style="color:#24292E"> }, </span><span style="color:#E36209">signal</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> fetch</span><span style="color:#24292E">(</span><span style="color:#032F62">`/tiles/${</span><span style="color:#24292E">z</span><span style="color:#032F62">}/${</span><span style="color:#24292E">x</span><span style="color:#032F62">}/${</span><span style="color:#24292E">y</span><span style="color:#032F62">}.png`</span><span style="color:#24292E">, { signal });</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (response.status </span><span style="color:#D73A49">===</span><span style="color:#005CC5"> 404</span><span style="color:#24292E">) </span><span style="color:#D73A49">return</span><span style="color:#005CC5"> null</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">response.ok) </span><span style="color:#D73A49">throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Error</span><span style="color:#24292E">(response.statusText);</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#6F42C1"> createImageBitmap</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#24292E"> response.</span><span style="color:#6F42C1">blob</span><span style="color:#24292E">());</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt"><code>mvt</code></a></h3><p><code>MvtLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -633,7 +643,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>必填。XYZ PBF URL 模板。</td>
+<td>必填。XYZ PBF URL 模板。也可传入返回 <code>ArrayBuffer | Uint8Array | null</code> 的加载函数。</td>
 </tr>
 <tr>
 <td><code>sourceLayer</code></td>
@@ -678,6 +688,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  lineStroke: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>通过 <code>map.addLayer()</code> 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 <code>AbortSignal</code>。将信号传给网络请求。返回 <code>null</code> 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON <code>LayerSpec</code> 配置图层时，<code>data</code> 使用 URL 模板。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#D73A49">  async</span><span style="color:#6F42C1"> data</span><span style="color:#24292E">({ </span><span style="color:#E36209">z</span><span style="color:#24292E">, </span><span style="color:#E36209">x</span><span style="color:#24292E">, </span><span style="color:#E36209">y</span><span style="color:#24292E"> }, </span><span style="color:#E36209">signal</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> fetch</span><span style="color:#24292E">(</span><span style="color:#032F62">`/tiles?z=${</span><span style="color:#24292E">z</span><span style="color:#032F62">}&#x26;x=${</span><span style="color:#24292E">x</span><span style="color:#032F62">}&#x26;y=${</span><span style="color:#24292E">y</span><span style="color:#032F62">}`</span><span style="color:#24292E">, { signal });</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (response.status </span><span style="color:#D73A49">===</span><span style="color:#005CC5"> 404</span><span style="color:#24292E">) </span><span style="color:#D73A49">return</span><span style="color:#005CC5"> null</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">response.ok) </span><span style="color:#D73A49">throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Error</span><span style="color:#24292E">(response.statusText);</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> response.</span><span style="color:#6F42C1">arrayBuffer</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cog"><a class="docs-heading-link" href="#cog"><code>cog</code></a></h3><p><code>CogLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -1291,7 +1311,7 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。 |
+| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。也可传入返回 `HTMLImageElement \| ImageBitmap \| null` 的加载函数。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。低于此级别时不加载。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。 |
 | `maxCacheSize` | 缓存瓦片数，默认 128。 |
@@ -1304,13 +1324,28 @@ await map.addLayer({
 });
 ```
 
+自定义栅格瓦片加载函数可以请求并解码图片。将取消信号传给 `fetch()`，瓦片缺失时返回 `null`，L7 会尝试使用已加载的父瓦片。
+
+```typescript
+await map.addLayer({
+  id: &#39;custom-raster&#39;,
+  type: &#39;raster-tile&#39;,
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles/${z}/${x}/${y}.png`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return createImageBitmap(await response.blob());
+  },
+});
+```
+
 ### `mvt`
 
 `MvtLayerConfig`
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。XYZ PBF URL 模板。 |
+| `data` | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
 | `sourceLayer` | 源图层名称或数组，默认包含全部。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。 |
@@ -1328,6 +1363,21 @@ await map.addLayer({
   data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
   sourceLayer: &#39;roads&#39;,
   lineStroke: &#39;#45748b&#39;,
+});
+```
+
+通过 `map.addLayer()` 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 `AbortSignal`。将信号传给网络请求。返回 `null` 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON `LayerSpec` 配置图层时，`data` 使用 URL 模板。
+
+```typescript
+await map.addLayer({
+  id: &#39;roads&#39;,
+  type: &#39;mvt&#39;,
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles?z=${z}&amp;x=${x}&amp;y=${y}`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return response.arrayBuffer();
+  },
 });
 ```
 
