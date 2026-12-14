@@ -112,7 +112,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  unit: </span><span style="color:#032F62">'metric'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  maxWidth: </span><span style="color:#005CC5">100</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>metric</code> displays meters or kilometers. <code>imperial</code> displays feet or miles. The scale bar updates with the camera. In a <code>simple</code> view, it treats coordinate units as meters. <code>maxWidth</code> is the maximum length in CSS pixels, including when the scale bar is vertical.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>metric</code> displays meters or kilometers. <code>imperial</code> displays feet or miles. The scale bar updates with the camera. In a <code>cartesian</code> view, the scale bar appears when <code>metersPerUnit</code> is configured. <code>maxWidth</code> is the maximum length in CSS pixels, including when the scale bar is vertical.</p>
 <h2 id="update-and-remove-components"><a class="docs-heading-link" href="#update-and-remove-components">Update and remove components</a></h2><p><code>addComponent</code> waits for map readiness. Find a component with <code>getComponent(id)</code>, change its options with <code>updateComponent(id, patch)</code>, or remove it with <code>removeComponent(id)</code>. <code>map.destroy()</code> removes all components.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
 <span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">removeComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">);</span></span></code></pre></div></article>
@@ -169,7 +169,7 @@ await map.addComponent({
 });
 ```
 
-`metric` displays meters or kilometers. `imperial` displays feet or miles. The scale bar updates with the camera. In a `simple` view, it treats coordinate units as meters. `maxWidth` is the maximum length in CSS pixels, including when the scale bar is vertical.
+`metric` displays meters or kilometers. `imperial` displays feet or miles. The scale bar updates with the camera. In a `cartesian` view, the scale bar appears when `metersPerUnit` is configured. `maxWidth` is the maximum length in CSS pixels, including when the scale bar is vertical.
 
 ## Update and remove components
 

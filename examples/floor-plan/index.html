@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-_4khto5Q.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-Bw-_IPtA.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CjBibBd1.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -325,7 +325,14 @@ const floor = await fetch(&#39;/example-data/indoor-floor.geojson&#39;).then((re
 
 const container = document.getElementById(&#39;map&#39;);
 container.style.background = &#39;radial-gradient(ellipse at center, #243247, #141928)&#39;;
-const map = new Map({ container, map: { type: &#39;simple&#39; } });
+const map = new Map({
+  container,
+  map: {
+    type: &#39;cartesian&#39;,
+    metersPerUnit: 1,
+    maxBounds: [[-122, -73], [122, 73]],
+  },
+});
 await map.ready;
 map.fitBounds(
   [

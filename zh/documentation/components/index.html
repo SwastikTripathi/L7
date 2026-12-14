@@ -112,7 +112,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  unit: </span><span style="color:#032F62">'metric'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  maxWidth: </span><span style="color:#005CC5">100</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>metric</code> 显示米或千米，<code>imperial</code> 显示英尺或英里。比例尺根据当前视角更新。在 <code>simple</code> 视图下，坐标单位按米计算。<code>maxWidth</code> 表示比例尺的最大 CSS 像素长度，纵向时限制高度。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>metric</code> 显示米或千米，<code>imperial</code> 显示英尺或英里。比例尺根据当前视角更新。<code>cartesian</code> 视图配置 <code>metersPerUnit</code> 后显示比例尺。<code>maxWidth</code> 表示比例尺的最大 CSS 像素长度，纵向时限制高度。</p>
 <h2 id="更新与移除"><a class="docs-heading-link" href="#更新与移除">更新与移除</a></h2><p><code>addComponent</code> 会等待地图就绪。用 <code>getComponent(id)</code> 查找组件，<code>updateComponent(id, patch)</code> 修改可更新字段，<code>removeComponent(id)</code> 将其从地图移除。调用 <code>map.destroy()</code> 时，地图会移除所有组件。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
 <span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">removeComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">);</span></span></code></pre></div></article>
@@ -169,7 +169,7 @@ await map.addComponent({
 });
 ```
 
-`metric` 显示米或千米，`imperial` 显示英尺或英里。比例尺根据当前视角更新。在 `simple` 视图下，坐标单位按米计算。`maxWidth` 表示比例尺的最大 CSS 像素长度，纵向时限制高度。
+`metric` 显示米或千米，`imperial` 显示英尺或英里。比例尺根据当前视角更新。`cartesian` 视图配置 `metersPerUnit` 后显示比例尺。`maxWidth` 表示比例尺的最大 CSS 像素长度，纵向时限制高度。
 
 ## 更新与移除
 

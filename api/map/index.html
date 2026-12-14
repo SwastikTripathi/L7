@@ -124,7 +124,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>zoom</code> defaults to <code>3</code>, <code>wrapLongitude</code> to <code>true</code>, and <a href="/documentation/basemaps/#set-a-background-without-a-basemap">canvas <code>backgroundColor</code></a> to transparent.</td>
 </tr>
 <tr>
-<td><code>{ type: &#39;simple&#39; }</code></td>
+<td><code>{ type: &#39;cartesian&#39; }</code></td>
 <td>A local plane, such as a floor plan. <code>center</code> is <code>[x, y]</code>.</td>
 <td><code>zoom</code> defaults to <code>0</code>.</td>
 </tr>
@@ -228,15 +228,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#D73A49">  await</span><span style="color:#6F42C1"> editGeometry</span><span style="color:#24292E">();</span></span>
 <span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">finally</span><span style="color:#24292E"> {</span></span>
 <span class="line"><span style="color:#6F42C1">  release</span><span style="color:#24292E">();</span></span>
-<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;simple&#39;</code></p>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;cartesian&#39;</code></p>
 <p>Returns the projection L7 layers use. See the <a href="/examples/camera-globe-cities/">globe and Mercator example</a>.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
 <span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getProjection</span><span style="color:#24292E">()); </span><span style="color:#6A737D">// 'mercator' for the initial 'none' view</span></span></code></pre></div><h3 id="getcamera"><a class="docs-heading-link" href="#getcamera"><code>getCamera</code></a></h3><p><code>map.getCamera(): CameraState</code></p>
-<p>Reads <code>longitude</code>, <code>latitude</code>, <code>zoom</code>, <code>bearing</code> and <code>pitch</code>. Angles are in degrees. In a <code>simple</code> view, <code>longitude</code> and <code>latitude</code> represent X and Y.</p>
+<p>Reads <code>longitude</code>, <code>latitude</code>, <code>zoom</code>, <code>bearing</code> and <code>pitch</code>. Angles are in degrees. In a <code>cartesian</code> view, <code>longitude</code> and <code>latitude</code> represent X and Y.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> camera</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCamera</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcamera"><a class="docs-heading-link" href="#setcamera"><code>setCamera</code></a></h3><p><code>map.setCamera(patch: Partial&lt;CameraState&gt;): void</code></p>
 <p>Updates the supplied fields. Use it to change several camera values together. Custom providers need <code>setCameraState</code> to accept writes.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCamera</span><span style="color:#24292E">({ zoom: </span><span style="color:#005CC5">13</span><span style="color:#24292E">, pitch: </span><span style="color:#005CC5">35</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcenter"><a class="docs-heading-link" href="#getcenter"><code>getCenter</code></a></h3><p><code>map.getCenter(): [number, number]</code></p>
-<p>Returns the current <code>[longitude, latitude]</code>, or <code>[x, y]</code> in a <code>simple</code> view.</p>
+<p>Returns the current <code>[longitude, latitude]</code>, or <code>[x, y]</code> in a <code>cartesian</code> view.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">longitude</span><span style="color:#24292E">, </span><span style="color:#005CC5">latitude</span><span style="color:#24292E">] </span><span style="color:#D73A49">=</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCenter</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcenter"><a class="docs-heading-link" href="#setcenter"><code>setCenter</code></a></h3><p><code>map.setCenter(center: [number, number]): void</code></p>
 <p>Moves the center of the view. Use the same coordinate order as <code>getCenter</code>.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCenter</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="getzoom"><a class="docs-heading-link" href="#getzoom"><code>getZoom</code></a></h3><p><code>map.getZoom(): number</code></p>
@@ -252,7 +252,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pitch</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getPitch</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setpitch"><a class="docs-heading-link" href="#setpitch"><code>setPitch</code></a></h3><p><code>map.setPitch(pitch: number): void</code></p>
 <p>Sets the pitch in degrees. Use 0 for a top-down view.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setPitch</span><span style="color:#24292E">(</span><span style="color:#005CC5">45</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="fitbounds"><a class="docs-heading-link" href="#fitbounds"><code>fitBounds</code></a></h3><p><code>map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void</code></p>
-<p>Pass <code>[[west, south], [east, north]]</code> or <code>[x, y]</code> pairs in a <code>simple</code> view. <code>padding</code> applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.</p>
+<p>Pass <code>[[west, south], [east, north]]</code> or <code>[x, y]</code> pairs in a <code>cartesian</code> view. <code>padding</code> applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.10</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.20</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.22</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.30</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="project"><a class="docs-heading-link" href="#project"><code>project</code></a></h3><p><code>map.project(coordinates: [number, number]): [number, number] | null</code></p>
 <p>Converts map coordinates to CSS pixels relative to the container’s top-left corner. Returns <code>null</code> before the viewport is ready or for a point on the far side of the globe.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="unproject"><a class="docs-heading-link" href="#unproject"><code>unproject</code></a></h3><p><code>map.unproject(pixel: [number, number]): [number, number] | null</code></p>
@@ -309,7 +309,7 @@ All three built-in views accept `center` (default `[0, 0]`), `bearing`, and `pit
 | Pass as `map` | Use it for | Configuration |
 | --- | --- | --- |
 | `{ type: &#39;none&#39; }`, or omit `map` | A Web Mercator view without a basemap. `center` is `[longitude, latitude]`. | `zoom` defaults to `3`, `wrapLongitude` to `true`, and [canvas `backgroundColor`](/documentation/basemaps/#set-a-background-without-a-basemap) to transparent. |
-| `{ type: &#39;simple&#39; }` | A local plane, such as a floor plan. `center` is `[x, y]`. | `zoom` defaults to `0`. |
+| `{ type: &#39;cartesian&#39; }` | A local plane, such as a floor plan. `center` is `[x, y]`. | `zoom` defaults to `0`. |
 | `{ type: &#39;globe&#39; }` | A 3D globe. `center` is `[longitude, latitude]`. | `zoom` defaults to `0`. |
 | A factory function `(container) =&gt; …` | Create an external basemap in the L7 container. | Set options in the SDK constructor and return the map instance or a promise for it. |
 | An existing SDK map instance | Overlay L7 on a map that is already mounted. | Configure it through its SDK. L7 uses the instance’s container. |
@@ -447,7 +447,7 @@ try {
 
 ### `getProjection`
 
-`map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;simple&#39;`
+`map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;cartesian&#39;`
 
 Returns the projection L7 layers use. See the [globe and Mercator example](/examples/camera-globe-cities/).
 
@@ -460,7 +460,7 @@ console.log(map.getProjection()); // &#39;mercator&#39; for the initial &#39;non
 
 `map.getCamera(): CameraState`
 
-Reads `longitude`, `latitude`, `zoom`, `bearing` and `pitch`. Angles are in degrees. In a `simple` view, `longitude` and `latitude` represent X and Y.
+Reads `longitude`, `latitude`, `zoom`, `bearing` and `pitch`. Angles are in degrees. In a `cartesian` view, `longitude` and `latitude` represent X and Y.
 
 ```typescript
 const camera = map.getCamera();
@@ -480,7 +480,7 @@ map.setCamera({ zoom: 13, pitch: 35 });
 
 `map.getCenter(): [number, number]`
 
-Returns the current `[longitude, latitude]`, or `[x, y]` in a `simple` view.
+Returns the current `[longitude, latitude]`, or `[x, y]` in a `cartesian` view.
 
 ```typescript
 const [longitude, latitude] = map.getCenter();
@@ -560,7 +560,7 @@ map.setPitch(45);
 
 `map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
 
-Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `simple` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.
+Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });

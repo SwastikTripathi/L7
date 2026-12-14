@@ -101,7 +101,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>[longitude, latitude]</code> in a Web Mercator view</td>
 </tr>
 <tr>
-<td><code>{ type: &#39;simple&#39; }</code></td>
+<td><code>{ type: &#39;cartesian&#39; }</code></td>
 <td>Draw floor plans, exhibits, and other local data</td>
 <td><code>[x, y]</code>, with X pointing right and Y up</td>
 </tr>
@@ -121,17 +121,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Set by the provider, with Web Mercator as the default</td>
 </tr>
 </tbody></table>
-</div><p>The three built-in views accept <code>center</code>, <code>zoom</code>, <code>bearing</code>, and <code>pitch</code> and support panning and wheel zoom. The default center is <code>[0, 0]</code>. The default zoom is <code>3</code> for <code>none</code> and <code>0</code> for <code>simple</code> and <code>globe</code>.</p>
+</div><p>The three built-in views accept <code>center</code>, <code>zoom</code>, <code>bearing</code>, and <code>pitch</code> and support panning and wheel zoom. The default center is <code>[0, 0]</code>. The default zoom is <code>3</code> for <code>none</code> and <code>0</code> for <code>cartesian</code> and <code>globe</code>.</p>
 <h2 id="set-a-background-without-a-basemap"><a class="docs-heading-link" href="#set-a-background-without-a-basemap">Set a background without a basemap</a></h2><p>The <code>none</code> canvas is transparent by default. Set <code>backgroundColor</code> to a hex color or a 0–1 RGBA tuple to fill the canvas and include the color in exported PNGs. Use container CSS for a page-only background; CSS backgrounds are not exported.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, backgroundColor: </span><span style="color:#032F62">'#20242b'</span><span style="color:#24292E"> } });</span></span></code></pre></div><h2 id="draw-a-floor-plan-with-planar-coordinates"><a class="docs-heading-link" href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'simple'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'cartesian'</span><span style="color:#24292E">, maxBounds: [[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], [</span><span style="color:#005CC5">600</span><span style="color:#24292E">, </span><span style="color:#005CC5">400</span><span style="color:#24292E">]], metersPerUnit: </span><span style="color:#005CC5">0.02</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
-<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], [</span><span style="color:#005CC5">600</span><span style="color:#24292E">, </span><span style="color:#005CC5">400</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><p>Put your room outlines in <a href="/documentation/data/">GeoJSON polygons</a> using the same planar coordinates. With <code>simple</code> at <code>zoom: 0</code>, one coordinate unit corresponds to one CSS pixel. If your image coordinates increase downwards, flip Y first, for example with <code>y = imageHeight - y</code>.</p>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], [</span><span style="color:#005CC5">600</span><span style="color:#24292E">, </span><span style="color:#005CC5">400</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><p>Use <code>[x, y]</code> for <a href="/documentation/data/">GeoJSON overlays</a>. At <code>zoom: 0</code> one world unit is one CSS pixel, and each zoom step doubles the scale. Negative zoom levels let you fit larger plans.</p>
+<p>Use a <code>bitmap</code> layer with <code>bounds: [minX, minY, maxX, maxY]</code> to place a floor plan image. Its dimensions in pixels and its world bounds are independent. To align top-left-origin image annotations <code>[u, v]</code> with the image, map them to <code>[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]</code>. Pass the plan extent to <code>fitBounds</code> to frame it. Use <code>maxBounds</code> to limit where the camera center can move.</p>
+<p>Omit <code>metersPerUnit</code> for arbitrary local units. Set it to a positive number to enable the physical scale bar and convert metre-based layer heights and offsets to world units. To migrate V2 SIMPLE data, pass the original XY coordinates directly and use <code>fitBounds</code> to restore the framing. Geographic XYZ, MVT and DEM tile grids require a geographic view.</p>
 <h2 id="keep-a-fixed-longitude-range"><a class="docs-heading-link" href="#keep-a-fixed-longitude-range">Keep a fixed longitude range</a></h2><p>By default, <code>none</code> projects longitude to the nearest world copy. For a fixed world map, set <code>wrapLongitude: false</code> and split geometries that cross the antimeridian at ±180°. This option applies to <code>none</code>.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, wrapLongitude: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> } });</span></span></code></pre></div><p>In standalone views, drag with the primary mouse button or one finger to pan. Right-drag or Ctrl-drag to rotate and tilt. Use the wheel or double-click to zoom. On touchscreens, pinch to zoom, twist to rotate, slide two fingers vertically together to tilt, or double-tap to zoom.</p>
 <p>Set <code>interactive: false</code> in the <code>map</code> configuration to disable all gestures. To disable individual gestures, set <code>dragPan</code>, <code>dragRotate</code>, <code>scrollZoom</code>, <code>doubleClickZoom</code>, <code>touchZoomRotate</code>, or <code>touchPitch</code> to <code>false</code>. <code>doubleClickZoom</code> covers mouse double-clicks and touch double-taps.</p>
@@ -151,12 +153,12 @@ The `map` option of `Map` controls how coordinates are projected, how the view m
 | `map` input | Use it for | Coordinates |
 | --- | --- | --- |
 | `{ type: &#39;none&#39; }`, or omit `map` | Plot geographic data or display only your own layers | `[longitude, latitude]` in a Web Mercator view |
-| `{ type: &#39;simple&#39; }` | Draw floor plans, exhibits, and other local data | `[x, y]`, with X pointing right and Y up |
+| `{ type: &#39;cartesian&#39; }` | Draw floor plans, exhibits, and other local data | `[x, y]`, with X pointing right and Y up |
 | `{ type: &#39;globe&#39; }` | Show intercontinental routes or worldwide distributions | `[longitude, latitude]` projected onto a sphere |
 | Basemap factory or existing instance | Overlay data on a street, imagery, or terrain basemap | Follows the SDK’s coordinate conventions |
 | Custom `CameraProvider` | Synchronize L7 with an existing camera | Set by the provider, with Web Mercator as the default |
 
-The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `simple` and `globe`.
+The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `cartesian` and `globe`.
 
 ## Set a background without a basemap
 
@@ -173,14 +175,18 @@ import { Map } from &#39;@antv/l7&#39;;
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: { type: &#39;simple&#39; },
+  map: { type: &#39;cartesian&#39;, maxBounds: [[0, 0], [600, 400]], metersPerUnit: 0.02 },
 });
 
 await map.ready;
 map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 ```
 
-Put your room outlines in [GeoJSON polygons](/documentation/data/) using the same planar coordinates. With `simple` at `zoom: 0`, one coordinate unit corresponds to one CSS pixel. If your image coordinates increase downwards, flip Y first, for example with `y = imageHeight - y`.
+Use `[x, y]` for [GeoJSON overlays](/documentation/data/). At `zoom: 0` one world unit is one CSS pixel, and each zoom step doubles the scale. Negative zoom levels let you fit larger plans.
+
+Use a `bitmap` layer with `bounds: [minX, minY, maxX, maxY]` to place a floor plan image. Its dimensions in pixels and its world bounds are independent. To align top-left-origin image annotations `[u, v]` with the image, map them to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`. Pass the plan extent to `fitBounds` to frame it. Use `maxBounds` to limit where the camera center can move.
+
+Omit `metersPerUnit` for arbitrary local units. Set it to a positive number to enable the physical scale bar and convert metre-based layer heights and offsets to world units. To migrate V2 SIMPLE data, pass the original XY coordinates directly and use `fitBounds` to restore the framing. Geographic XYZ, MVT and DEM tile grids require a geographic view.
 
 ## Keep a fixed longitude range
 
