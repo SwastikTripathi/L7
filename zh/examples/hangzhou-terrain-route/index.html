@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-_4khto5Q.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BmuIZkkU.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-B26OQdQl.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -419,24 +419,27 @@ overview();
 let distance = 0;
 let frame = 0;
 let viewport;
-let projected = [];
-const pathData = (points) =&gt; &#39;M&#39; + points.map(([x, y]) =&gt; `${x.toFixed(2)},${y.toFixed(2)}`).join(&#39;L&#39;);
+const fullPath = element(&#39;full&#39;);
+const playedPath = element(&#39;played&#39;);
+let routePath = &#39;&#39;;
+let pathEnds = [];
+const formatPoint = ([x, y]) =&gt; `${x.toFixed(2)},${y.toFixed(2)}`;
 const setMarker = (id, [x, y]) =&gt; {
   element(id).setAttribute(&#39;cx&#39;, x);
   element(id).setAttribute(&#39;cy&#39;, y);
 };
-const project = (point, view, oblique) =&gt;
-  view.project(point, oblique ? (terrain.queryElevation(point) ?? 0) + 2 : 0)
-    .map((value) =&gt; value / view.dpr);
+const project = (point, view) =&gt;
+  terrain.projectOnTerrain(point, map.getPitch() === 0 ? 0 : 2)
+  ?? view.project(point).map((value) =&gt; value / view.dpr);
 function updatePosition() {
   const end = Math.max(1, samples.findIndex((sample) =&gt; sample.distance &gt;= distance));
   const a = samples[end - 1];
   const b = samples[end];
   const point = interpolate(a.point, b.point, (distance - a.distance) / (b.distance - a.distance));
   if (viewport) {
-    const head = project(point, viewport, map.getPitch() !== 0);
+    const head = project(point, viewport);
     setMarker(&#39;head&#39;, head);
-    element(&#39;played&#39;).setAttribute(&#39;d&#39;, pathData([...projected.slice(0, end), head]));
+    playedPath.setAttribute(&#39;d&#39;, routePath.slice(0, pathEnds[end - 1]) + &#39;L&#39; + formatPoint(head));
   }
   const km = `${(distance / 1000).toFixed(2)} / ${(total / 1000).toFixed(2)} km`;
   element(&#39;distance&#39;).textContent = km;
@@ -491,11 +494,14 @@ await map.addLayer({
   build() {},
   draw(_pass, view) {
     viewport = view;
-    const oblique = map.getPitch() !== 0;
-    projected = samples.map(({ point }) =&gt; project(point, view, oblique));
-    const path = pathData(projected);
-    element(&#39;outline&#39;).setAttribute(&#39;d&#39;, path);
-    element(&#39;full&#39;).setAttribute(&#39;d&#39;, path);
+    const projected = samples.map(({ point }) =&gt; project(point, view));
+    routePath = &#39;&#39;;
+    pathEnds = projected.map((point, index) =&gt; {
+      routePath += (index === 0 ? &#39;M&#39; : &#39;L&#39;) + formatPoint(point);
+      return routePath.length;
+    });
+    element(&#39;outline&#39;).setAttribute(&#39;d&#39;, routePath);
+    fullPath.setAttribute(&#39;d&#39;, routePath);
     setMarker(&#39;start&#39;, projected[0]);
     setMarker(&#39;end&#39;, projected.at(-1));
     updatePosition();

@@ -108,6 +108,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>terrain-tile</code> loads tiles for the camera in L7&#39;s built-in Mercator view (<code>map: { type: &#39;none&#39; }</code>). Use a Terrarium PNG XYZ URL template for <code>data</code> and an optional satellite imagery template in the same XYZ grid for <code>image</code>. <code>maxTileZoom</code> defaults to 15 and is the highest tile level supported by both sources. See <a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with satellite imagery</a>.</p>
+<p>Use <code>layer.projectOnTerrain([longitude, latitude], offset)</code> to position custom DOM or SVG overlays in CSS pixels relative to the map container. The optional offset adds meters above the rendered surface. The projection uses the rendered elevation scale and vertical reference and returns <code>null</code> when no rendered terrain covers the location. The Hangzhou roadbook uses it to position the route and playback marker.</p>
 <h2 id="models-and-point-clouds"><a class="docs-heading-link" href="#models-and-point-clouds">Models and point clouds</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -186,6 +187,8 @@ await map.addLayer({
 ```
 
 `terrain-tile` loads tiles for the camera in L7&#39;s built-in Mercator view (`map: { type: &#39;none&#39; }`). Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxTileZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
+
+Use `layer.projectOnTerrain([longitude, latitude], offset)` to position custom DOM or SVG overlays in CSS pixels relative to the map container. The optional offset adds meters above the rendered surface. The projection uses the rendered elevation scale and vertical reference and returns `null` when no rendered terrain covers the location. The Hangzhou roadbook uses it to position the route and playback marker.
 
 ## Models and point clouds
 
