@@ -810,8 +810,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>fill</code></td>
 <td>Color without imagery. Defaults to <code>#6c9f5d</code>.</td>
 </tr>
+<tr>
+<td><code>centerOnTerrain</code></td>
+<td>Defaults to <code>false</code>. Use the elevation of the rendered terrain at the camera center as the vertical reference.</td>
+</tr>
 </tbody></table>
-</div><h3 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h3><p><code>ModelLayerConfig</code></p>
+</div><p>After adding the layer, call <code>layer.setElevationScale(scale)</code> to change the elevation multiplier in place. Set it to 0 to keep the imagery flat.</p>
+<p><code>layer.queryElevation([longitude, latitude])</code> returns the raw elevation in meters from the currently rendered mesh, or <code>null</code> when no rendered tile covers the position. It does not apply the multiplier or vertical reference, and it does not request tiles.</p>
+<h3 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h3><p><code>ModelLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -1419,6 +1425,11 @@ await map.addLayer({
 | `maxTileZoom` | Highest tile level supported by both sources. Defaults to 15. |
 | `elevationScale` | Elevation multiplier. Defaults to 1. |
 | `fill` | Color without imagery. Defaults to `#6c9f5d`. |
+| `centerOnTerrain` | Defaults to `false`. Use the elevation of the rendered terrain at the camera center as the vertical reference. |
+
+After adding the layer, call `layer.setElevationScale(scale)` to change the elevation multiplier in place. Set it to 0 to keep the imagery flat.
+
+`layer.queryElevation([longitude, latitude])` returns the raw elevation in meters from the currently rendered mesh, or `null` when no rendered tile covers the position. It does not apply the multiplier or vertical reference, and it does not request tiles.
 
 ### `model`
 
