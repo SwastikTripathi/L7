@@ -128,7 +128,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>必填。<code>Point</code> 的 <code>DataInput</code>。</td>
+<td>必填。<code>Point</code> 的 <code>DataInput</code>。GeoJSON 点坐标可带第三项高度，地理视图中单位为米，省略时为 0。</td>
 </tr>
 <tr>
 <td><code>shape</code></td>
@@ -166,7 +166,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>必填。<code>LineString</code> 或 <code>MultiLineString</code>。</td>
+<td>必填。<code>LineString</code> 或 <code>MultiLineString</code>。GeoJSON 路径顶点可带第三项高度，地理视图中单位为米，省略时为 0。</td>
 </tr>
 <tr>
 <td><code>strokeWidth</code></td>
@@ -206,7 +206,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>必填。<code>LineString</code> 或 <code>MultiLineString</code>，相邻点通过大圆路径连接。</td>
+<td>必填。<code>LineString</code> 或 <code>MultiLineString</code>，相邻点通过大圆路径连接。坐标第三项是端点高度，单位为米，省略时为 0。</td>
+</tr>
+<tr>
+<td><code>arcHeight</code></td>
+<td>每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米，默认 0。</td>
+</tr>
+<tr>
+<td><code>arcHeightScale</code></td>
+<td>与 deck.gl <code>getHeight</code> 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 <code>arcHeight</code>，设为 0 时按两端高度线性过渡。</td>
 </tr>
 <tr>
 <td><code>strokeWidth</code></td>
@@ -225,9 +233,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>同 <a href="#line"><code>line</code></a>。</td>
 </tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。</p>
+<p>两端等高时，<code>arcHeightScale: 1</code> 的中点抬升量为大圆距离的一半。两种弧高模式都支持 Mercator 和独立 Globe。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'arc-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  arcHeightScale: </span><span style="color:#005CC5">0.5</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: { type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features: [{ geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">139.69</span><span style="color:#24292E">, </span><span style="color:#005CC5">35.69</span><span style="color:#24292E">]] } }] },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="polygon"><a class="docs-heading-link" href="#polygon"><code>polygon</code></a></h3><p><code>PolygonLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
@@ -262,7 +273,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>是否绘制顶面与侧墙。提供 <code>elevation</code> 时默认开启。</td>
 </tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>挤出面的拾取覆盖顶面和侧墙。Globe 中跨日期变更线的面沿短经度方向连接，孔洞与外环一起展开。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'polygon-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/countries.geojson'</span><span style="color:#24292E">,</span></span>
@@ -802,7 +814,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain-tile"><a class="docs-heading-link" href="#terrain-tile"><code>terrain-tile</code></a></h3><p><code>TerrainTileLayerConfig</code> 在 Web Mercator 视图中渲染 XYZ 地形网格。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain-tile"><a class="docs-heading-link" href="#terrain-tile"><code>terrain-tile</code></a></h3><p><code>TerrainTileLayerConfig</code> 在内置 Globe 和 Web Mercator 视图中渲染 XYZ 地形网格。</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -829,6 +841,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>fill</code></td>
 <td>无影像时的颜色，默认 <code>#6c9f5d</code>。</td>
+</tr>
+<tr>
+<td><code>depthWrite</code></td>
+<td>默认 <code>true</code>。设为 <code>false</code> 时，后绘制的图层可叠加在地形上。</td>
 </tr>
 <tr>
 <td><code>centerOnTerrain</code></td>
@@ -1030,7 +1046,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。`Point` 的 `DataInput`。 |
+| `data` | 必填。`Point` 的 `DataInput`。GeoJSON 点坐标可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `shape` | `circle`（默认）、`square` 或 `diamond`。 |
 | `radius` | 半径，CSS 像素。默认 5。 |
 | `fill` | 填充色，默认 `#3873d9`。 |
@@ -1052,7 +1068,7 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。`LineString` 或 `MultiLineString`。 |
+| `data` | 必填。`LineString` 或 `MultiLineString`。GeoJSON 路径顶点可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `strokeWidth` | 线宽，CSS 像素。默认 1。 |
 | `stroke` | 线色，默认 `#1890ff`。 |
 | `strokeDasharray` | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
@@ -1077,16 +1093,23 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。 |
+| `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。坐标第三项是端点高度，单位为米，省略时为 0。 |
+| `arcHeight` | 每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米，默认 0。 |
+| `arcHeightScale` | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
 | `strokeWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `stroke` | 同 [`line`](#line)，默认 `#1890ff`。 |
 | `strokeDasharray` | 同 [`line`](#line)，默认实线。 |
 | `strokeLinecap`、`strokeLinejoin` | 同 [`line`](#line)。 |
 
+在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
+
+两端等高时，`arcHeightScale: 1` 的中点抬升量为大圆距离的一半。两种弧高模式都支持 Mercator 和独立 Globe。
+
 ```typescript
 await map.addLayer({
   id: &#39;arc-example&#39;,
   type: &#39;arc&#39;,
+  arcHeightScale: 0.5,
   data: { type: &#39;FeatureCollection&#39;, features: [{ geometry: { type: &#39;LineString&#39;, coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -1103,6 +1126,8 @@ await map.addLayer({
 | `fillPatternUrl`、`fillPatternSize` | 平面多边形的图案 URL 与重复尺寸 `[宽, 高]`，单位为 CSS 像素。默认采用图案的原始尺寸。图案在屏幕空间重复，可通过 `fill` 着色。 |
 | `elevation` | 顶面高程，单位为米，默认 0。底面固定在 `Z=0`。 |
 | `extruded` | 是否绘制顶面与侧墙。提供 `elevation` 时默认开启。 |
+
+挤出面的拾取覆盖顶面和侧墙。Globe 中跨日期变更线的面沿短经度方向连接，孔洞与外环一起展开。
 
 ```typescript
 await map.addLayer({
@@ -1466,7 +1491,7 @@ await map.addLayer({
 
 ### `terrain-tile`
 
-`TerrainTileLayerConfig` 在 Web Mercator 视图中渲染 XYZ 地形网格。
+`TerrainTileLayerConfig` 在内置 Globe 和 Web Mercator 视图中渲染 XYZ 地形网格。
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
@@ -1475,6 +1500,7 @@ await map.addLayer({
 | `maxTileZoom` | 两个数据源共同支持的最高瓦片层级，默认 15。 |
 | `elevationScale` | 高程倍率，默认 1。 |
 | `fill` | 无影像时的颜色，默认 `#6c9f5d`。 |
+| `depthWrite` | 默认 `true`。设为 `false` 时，后绘制的图层可叠加在地形上。 |
 | `centerOnTerrain` | 默认 `false`。开启后用相机中心处已绘制地形的高程作为垂直基准。 |
 
 添加图层后，调用 `layer.setElevationScale(scale)` 可直接调整地形倍率。设为 0 时保留平面影像。

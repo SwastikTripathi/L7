@@ -128,7 +128,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>Required. <code>DataInput</code> with points.</td>
+<td>Required. <code>DataInput</code> with points. GeoJSON points accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0.</td>
 </tr>
 <tr>
 <td><code>shape</code></td>
@@ -166,7 +166,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>Required. <code>LineString</code> or <code>MultiLineString</code>.</td>
+<td>Required. <code>LineString</code> or <code>MultiLineString</code>. GeoJSON vertices accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0.</td>
 </tr>
 <tr>
 <td><code>strokeWidth</code></td>
@@ -206,7 +206,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>Required. <code>LineString</code> or <code>MultiLineString</code>. Consecutive points are joined along great circles.</td>
+<td>Required. <code>LineString</code> or <code>MultiLineString</code>. Consecutive points are joined along great circles. A third coordinate sets waypoint elevation in meters and defaults to 0.</td>
+</tr>
+<tr>
+<td><code>arcHeight</code></td>
+<td>Midpoint lift above the linearly interpolated endpoint elevations, in meters. Defaults to 0.</td>
+</tr>
+<tr>
+<td><code>arcHeightScale</code></td>
+<td>Relative height multiplier matching deck.gl <code>getHeight</code> in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over <code>arcHeight</code>. Zero interpolates linearly between endpoint elevations.</td>
 </tr>
 <tr>
 <td><code>strokeWidth</code></td>
@@ -225,9 +233,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Same as <a href="#line"><code>line</code></a>.</td>
 </tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.</p>
+<p>With equal endpoint elevations, <code>arcHeightScale: 1</code> lifts the midpoint by half the great-circle distance. Both height modes work in Mercator and standalone Globe.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'arc-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  arcHeightScale: </span><span style="color:#005CC5">0.5</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: { type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features: [{ geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">139.69</span><span style="color:#24292E">, </span><span style="color:#005CC5">35.69</span><span style="color:#24292E">]] } }] },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="polygon"><a class="docs-heading-link" href="#polygon"><code>polygon</code></a></h3><p><code>PolygonLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
@@ -262,7 +273,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Whether to draw tops and walls. Enabled by default when <code>elevation</code> is specified.</td>
 </tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'polygon-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/countries.geojson'</span><span style="color:#24292E">,</span></span>
@@ -802,7 +814,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain-tile"><a class="docs-heading-link" href="#terrain-tile"><code>terrain-tile</code></a></h3><p><code>TerrainTileLayerConfig</code> renders XYZ terrain meshes in a Web Mercator view.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain-tile"><a class="docs-heading-link" href="#terrain-tile"><code>terrain-tile</code></a></h3><p><code>TerrainTileLayerConfig</code> renders XYZ terrain meshes in the built-in Globe and Web Mercator views.</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -829,6 +841,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>fill</code></td>
 <td>Color without imagery. Defaults to <code>#6c9f5d</code>.</td>
+</tr>
+<tr>
+<td><code>depthWrite</code></td>
+<td>Defaults to <code>true</code>. Set to <code>false</code> to draw later layers over the terrain.</td>
 </tr>
 <tr>
 <td><code>centerOnTerrain</code></td>
@@ -1030,7 +1046,7 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `DataInput` with points. |
+| `data` | Required. `DataInput` with points. GeoJSON points accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `shape` | `circle`, `square`, or `diamond`. Defaults to `circle`. |
 | `radius` | Radius in CSS pixels. Defaults to 5. |
 | `fill` | Fill color. Defaults to `#3873d9`. |
@@ -1052,7 +1068,7 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `LineString` or `MultiLineString`. |
+| `data` | Required. `LineString` or `MultiLineString`. GeoJSON vertices accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `strokeWidth` | Line width in CSS pixels. Defaults to 1. |
 | `stroke` | Line color. Defaults to `#1890ff`. |
 | `strokeDasharray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
@@ -1077,16 +1093,23 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
+| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. A third coordinate sets waypoint elevation in meters and defaults to 0. |
+| `arcHeight` | Midpoint lift above the linearly interpolated endpoint elevations, in meters. Defaults to 0. |
+| `arcHeightScale` | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
 | `strokeWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `stroke` | Same as [`line`](#line). Defaults to `#1890ff`. |
 | `strokeDasharray` | Same as [`line`](#line). Defaults to a solid line. |
 | `strokeLinecap`, `strokeLinejoin` | Same as [`line`](#line). |
 
+Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
+
+With equal endpoint elevations, `arcHeightScale: 1` lifts the midpoint by half the great-circle distance. Both height modes work in Mercator and standalone Globe.
+
 ```typescript
 await map.addLayer({
   id: &#39;arc-example&#39;,
   type: &#39;arc&#39;,
+  arcHeightScale: 0.5,
   data: { type: &#39;FeatureCollection&#39;, features: [{ geometry: { type: &#39;LineString&#39;, coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -1103,6 +1126,8 @@ await map.addLayer({
 | `fillPatternUrl`, `fillPatternSize` | Image URL and optional repeat size `[width, height]` in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses `fill` as a tint when supplied. |
 | `elevation` | Top elevation in meters. The base is fixed at `Z=0`. Defaults to 0. |
 | `extruded` | Whether to draw tops and walls. Enabled by default when `elevation` is specified. |
+
+Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.
 
 ```typescript
 await map.addLayer({
@@ -1466,7 +1491,7 @@ await map.addLayer({
 
 ### `terrain-tile`
 
-`TerrainTileLayerConfig` renders XYZ terrain meshes in a Web Mercator view.
+`TerrainTileLayerConfig` renders XYZ terrain meshes in the built-in Globe and Web Mercator views.
 
 | Field | Constraints and default |
 | --- | --- |
@@ -1475,6 +1500,7 @@ await map.addLayer({
 | `maxTileZoom` | Highest tile level supported by both sources. Defaults to 15. |
 | `elevationScale` | Elevation multiplier. Defaults to 1. |
 | `fill` | Color without imagery. Defaults to `#6c9f5d`. |
+| `depthWrite` | Defaults to `true`. Set to `false` to draw later layers over the terrain. |
 | `centerOnTerrain` | Defaults to `false`. Use the elevation of the rendered terrain at the camera center as the vertical reference. |
 
 After adding the layer, call `layer.setElevationScale(scale)` to change the elevation multiplier in place. Set it to 0 to keep the imagery flat.
