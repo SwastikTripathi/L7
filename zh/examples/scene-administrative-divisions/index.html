@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-_4khto5Q.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BrHbGupV.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CapnvTqp.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -343,6 +343,7 @@ const labelCoordinates = {
 const map = new Map({
   container: &#39;map&#39;,
   map: { type: &#39;none&#39;, backgroundColor: &#39;#f0eff7&#39;, wrapLongitude: false, dragRotate: false, touchPitch: false },
+  tooltip: ({ layer, properties }) =&gt; layer.id === &#39;provinces&#39; ? String(properties?.name ?? &#39;&#39;) : null,
 });
 await map.ready;
 const bounds = [[73, 3], [135.5, 54]];
@@ -359,10 +360,6 @@ await map.addLayer({
   fill: ({ properties: { gb } }) =&gt; colors[Number(gb.slice(3, 5)) % colors.length],
   stroke: &#39;#697b96&#39;,
   strokeWidth: 1,
-});
-
-map.addFeatureInteraction(&#39;provinces&#39;, {
-  tooltip: &#39;name&#39;,
   hover: { fill: &#39;#f6d5a5&#39;, stroke: &#39;#ad6d35&#39; },
   selection: { fill: &#39;#ffb347&#39;, stroke: &#39;#994a12&#39; },
 });
