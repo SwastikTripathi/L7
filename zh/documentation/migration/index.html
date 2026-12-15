@@ -132,7 +132,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E"> });</span></span>
 <span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points, radius: </span><span style="color:#005CC5">5</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="上线前核对"><a class="docs-heading-link" href="#上线前核对">上线前核对</a></h2><p>先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。用 <code>zIndex</code> 控制图层叠放，同值时按添加顺序。框架组件卸载时调用 <code>map.destroy()</code>。使用外部底图 SDK 时，按应用的生命周期处理底图实例。</p>
-<p>迁移前对照 <a href="/zh/api/">API 参考</a>和<a href="/zh/api/layers/">图层选项</a>，核对项目所用的方法和配置，尤其是图例、DOM 标记和地图事件订阅。</p>
+<p>迁移前对照 <a href="/zh/api/">API 参考</a>和<a href="/zh/api/layers/">图层选项</a>，核对项目所用的方法和配置，尤其是图例和地图事件订阅。</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/migration.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
       <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/api/components/"><span>上一页</span><strong>组件 API</strong></a><a href="/zh/documentation/faq/" class="docs-next"><span>下一页</span><strong>常见问题</strong></a></nav>
@@ -167,7 +167,7 @@ await map.addLayer({ id: &#39;places&#39;, type: &#39;point&#39;, data: points, 
 
 先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。用 `zIndex` 控制图层叠放，同值时按添加顺序。框架组件卸载时调用 `map.destroy()`。使用外部底图 SDK 时，按应用的生命周期处理底图实例。
 
-迁移前对照 [API 参考](/api/)和[图层选项](/api/layers/)，核对项目所用的方法和配置，尤其是图例、DOM 标记和地图事件订阅。</textarea>
+迁移前对照 [API 参考](/api/)和[图层选项](/api/layers/)，核对项目所用的方法和配置，尤其是图例和地图事件订阅。</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="本页内容">

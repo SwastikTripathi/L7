@@ -132,7 +132,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E"> });</span></span>
 <span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points, radius: </span><span style="color:#005CC5">5</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="verify-before-rolling-out"><a class="docs-heading-link" href="#verify-before-rolling-out">Verify before rolling out</a></h2><p>Check container dimensions and the coordinate system first, then compare layer colors, sizes, and opacity. Use <code>zIndex</code> to stack layers. Layers with the same value follow their add order. Call <code>map.destroy()</code> when the UI component unmounts and manage external basemap instances in your application.</p>
-<p>Check the <a href="/api/">API reference</a> and <a href="/api/layers/">layer options</a> against the methods and configuration your project uses, especially legends, DOM markers, and map event subscriptions.</p>
+<p>Check the <a href="/api/">API reference</a> and <a href="/api/layers/">layer options</a> against the methods and configuration your project uses, especially legends and map event subscriptions.</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/migration.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
       <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/api/components/"><span>Previous</span><strong>Component API</strong></a><a href="/documentation/faq/" class="docs-next"><span>Next</span><strong>Troubleshooting</strong></a></nav>
@@ -167,7 +167,7 @@ await map.addLayer({ id: &#39;places&#39;, type: &#39;point&#39;, data: points, 
 
 Check container dimensions and the coordinate system first, then compare layer colors, sizes, and opacity. Use `zIndex` to stack layers. Layers with the same value follow their add order. Call `map.destroy()` when the UI component unmounts and manage external basemap instances in your application.
 
-Check the [API reference](/api/) and [layer options](/api/layers/) against the methods and configuration your project uses, especially legends, DOM markers, and map event subscriptions.</textarea>
+Check the [API reference](/api/) and [layer options](/api/layers/) against the methods and configuration your project uses, especially legends and map event subscriptions.</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="On this page">

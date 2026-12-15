@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>地图组件 · L7 3.0 文档</title>
-  <meta name="description" content="用 map.addComponent(config) 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
+  <meta name="description" content="map.addComponent(config) 支持三种组件：控件（control）、弹窗（popup）和比例尺（scale）。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/components/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="地图组件 · L7 3.0 文档">
-  <meta property="og:description" content="用 map.addComponent(config) 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
+  <meta property="og:description" content="map.addComponent(config) 支持三种组件：控件（control）、弹窗（popup）和比例尺（scale）。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
   <meta property="og:url" content="https://l7.antv.vision/zh/documentation/components/">
   <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta property="og:image:alt" content="使用 AntV L7 渲染的交互式地球">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="地图组件 · L7 3.0 文档">
-  <meta name="twitter:description" content="用 map.addComponent(config) 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
+  <meta name="twitter:description" content="map.addComponent(config) 支持三种组件：控件（control）、弹窗（popup）和比例尺（scale）。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="使用 AntV L7 渲染的交互式地球">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"地图组件","item":"https://l7.antv.vision/zh/documentation/components/"}]}</script>
@@ -82,7 +82,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
       </div>
       <h1>地图组件</h1>
-      <p class="docs-description">用 <code>map.addComponent(config)</code> 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 <code>id</code>，可随时更新或移除。</p>
+      <p class="docs-description"><code>map.addComponent(config)</code> 支持三种组件：控件（<code>control</code>）、弹窗（<code>popup</code>）和比例尺（<code>scale</code>）。组件是地图上的 DOM 元素，有独立的 <code>id</code>，可随时更新或移除。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
         <nav aria-label="本页内容"><a href="#缩放与重置按钮">缩放与重置按钮</a><a href="#显示弹窗">显示弹窗</a><a href="#添加比例尺">添加比例尺</a><a href="#更新与移除">更新与移除</a></nav>
@@ -121,7 +121,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># 地图组件
 
-用 `map.addComponent(config)` 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 `id`，可随时更新或移除。
+`map.addComponent(config)` 支持三种组件：控件（`control`）、弹窗（`popup`）和比例尺（`scale`）。组件是地图上的 DOM 元素，有独立的 `id`，可随时更新或移除。
 
 ## 缩放与重置按钮
 
