@@ -102,8 +102,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>map?: MapInput</code></td>
 <td><a href="#map-inputs">Choose a built-in view or connect an external map or camera</a>.</td>
 </tr>
+<tr>
+<td><code>onClick?: (event: MapPointerEvent) =&gt; void</code></td>
+<td>Map clicks, including empty space.</td>
+</tr>
+<tr>
+<td><code>onPointerMove?: (event: MapPointerEvent) =&gt; void</code></td>
+<td>Mouse movement on the map, including within a single feature.</td>
+</tr>
 </tbody></table>
-</div><p><code>new Map(options)</code> returns the instance synchronously. The page needs a <code>#map</code> element with a height.</p>
+</div><p><code>MapPointerEvent</code> provides container-relative CSS coordinates in <code>pixel</code>, nullable map coordinates in <code>coordinate</code>, the hit in <code>pickInfo</code>, and the browser event in <code>originalEvent</code>. <code>pickInfo</code> is null when there is no hit.</p>
+<p><code>new Map(options)</code> returns the instance synchronously. The page needs a <code>#map</code> element with a height.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
@@ -290,6 +299,10 @@ Import `Map` from `@antv/l7` to manage a basemap, camera, layers, and components
 | --- | --- |
 | `container?: string \| HTMLElement` | A container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
 | `map?: MapInput` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
+| `onClick?: (event: MapPointerEvent) =&gt; void` | Map clicks, including empty space. |
+| `onPointerMove?: (event: MapPointerEvent) =&gt; void` | Mouse movement on the map, including within a single feature. |
+
+`MapPointerEvent` provides container-relative CSS coordinates in `pixel`, nullable map coordinates in `coordinate`, the hit in `pickInfo`, and the browser event in `originalEvent`. `pickInfo` is null when there is no hit.
 
 `new Map(options)` returns the instance synchronously. The page needs a `#map` element with a height.
 

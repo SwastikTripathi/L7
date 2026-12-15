@@ -102,8 +102,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>map?: MapInput</code></td>
 <td><a href="#map-%E7%9A%84%E4%BC%A0%E5%85%A5%E6%96%B9%E5%BC%8F">选择内置视图，或接入外部底图或相机</a>。</td>
 </tr>
+<tr>
+<td><code>onClick?: (event: MapPointerEvent) =&gt; void</code></td>
+<td>地图点击，包括空白处。</td>
+</tr>
+<tr>
+<td><code>onPointerMove?: (event: MapPointerEvent) =&gt; void</code></td>
+<td>鼠标在地图内连续移动，包括同一要素内。</td>
+</tr>
 </tbody></table>
-</div><p>调用 <code>new Map(options)</code> 同步取得实例。下面假设页面有一个带高度的 <code>#map</code> 容器。</p>
+</div><p><code>MapPointerEvent</code> 包含容器内 CSS 像素 <code>pixel</code>、可为空的地图坐标 <code>coordinate</code>、命中结果 <code>pickInfo</code> 和原始事件 <code>originalEvent</code>。无命中时 <code>pickInfo</code> 为 <code>null</code>。</p>
+<p>调用 <code>new Map(options)</code> 同步取得实例。下面假设页面有一个带高度的 <code>#map</code> 容器。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
@@ -290,6 +299,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | --- | --- |
 | `container?: string \| HTMLElement` | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
 | `map?: MapInput` | [选择内置视图，或接入外部底图或相机](#map-的传入方式)。 |
+| `onClick?: (event: MapPointerEvent) =&gt; void` | 地图点击，包括空白处。 |
+| `onPointerMove?: (event: MapPointerEvent) =&gt; void` | 鼠标在地图内连续移动，包括同一要素内。 |
+
+`MapPointerEvent` 包含容器内 CSS 像素 `pixel`、可为空的地图坐标 `coordinate`、命中结果 `pickInfo` 和原始事件 `originalEvent`。无命中时 `pickInfo` 为 `null`。
 
 调用 `new Map(options)` 同步取得实例。下面假设页面有一个带高度的 `#map` 容器。
 

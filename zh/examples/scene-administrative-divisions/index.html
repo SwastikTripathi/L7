@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>全国行政区划地图 · L7 示例</title>
-  <meta name="description" content="在高德底图上按省级行政区着色，查看中国各省级行政区的边界。">
+  <meta name="description" content="使用天地图数据按省级行政区着色，并绘制行政边界。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/examples/scene-administrative-divisions/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/scene-administrative-divisions/">
@@ -17,20 +17,20 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="全国行政区划地图 · L7 示例">
-  <meta property="og:description" content="在高德底图上按省级行政区着色，查看中国各省级行政区的边界。">
+  <meta property="og:description" content="使用天地图数据按省级行政区着色，并绘制行政边界。">
   <meta property="og:url" content="https://l7.antv.vision/zh/examples/scene-administrative-divisions/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-administrative-divisions.webp">
   <meta property="og:image:alt" content="全国行政区划地图">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="全国行政区划地图 · L7 示例">
-  <meta name="twitter:description" content="在高德底图上按省级行政区着色，查看中国各省级行政区的边界。">
+  <meta name="twitter:description" content="使用天地图数据按省级行政区着色，并绘制行政边界。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-administrative-divisions.webp">
   <meta name="twitter:image:alt" content="全国行政区划地图">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"全国行政区划地图","item":"https://l7.antv.vision/zh/examples/scene-administrative-divisions/"}]}</script>
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-_4khto5Q.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-uyBA4Obi.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-naLIXpAa.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -289,10 +289,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">场景地图</span>
               <h1>全国行政区划地图</h1>
             </div>
-            <p class="example-description">在高德底图上按省级行政区着色，查看中国各省级行政区的边界。</p>
+            <p class="example-description">使用天地图数据按省级行政区着色，并绘制行政边界。</p>
             <details class="example-data">
     <summary>数据来源</summary>
-    <ul><li><a href="https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer">AMap JS API · DistrictLayer</a></li><li><a href="https://lbs.amap.com/home/terms/">AMap Service Terms</a></li></ul>
+    <ul><li><a href="https://cloudcenter.tianditu.gov.cn/administrativeDivision/">天地图 · Tianditu</a></li><li><a href="https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/provinces.json">Province GeoJSON</a></li></ul>
     
   </details>
           </div>
@@ -305,7 +305,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="全国行政区划地图" data-example-frame style="background-color: #f0eff7" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="全国行政区划地图" data-example-frame style="background-color: #f0eff7" data-attribution="© &lt;a href=&quot;https://www.tianditu.gov.cn/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;天地图&lt;/a&gt;" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -320,38 +320,77 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
-// 独立运行时请先加载高德 JS API，生产环境请切换为自己的 Key 和对应的安全配置。
-const { AMap } = window;
-const colors = [&#39;#bbc9ea&#39;, &#39;#abd8d0&#39;, &#39;#f3cdab&#39;, &#39;#cdc0eb&#39;, &#39;#cbdba9&#39;, &#39;#f1bec1&#39;];
-const provinces = new AMap.DistrictLayer.Country({
-  SOC: &#39;CHN&#39;,
-  depth: 1,
-  zIndex: 12,
-  styles: {
-    &#39;nation-stroke&#39;: &#39;#485875&#39;,
-    &#39;coastline-stroke&#39;: &#39;#637b99&#39;,
-    &#39;province-stroke&#39;: &#39;#697b96&#39;,
-    fill: ({ adcode_pro }) =&gt; colors[Math.floor(adcode_pro / 10000) % colors.length],
-  },
-});
+// 天地图行政区域可视化导出的 CGCS2000 经纬度，GeoJSON 通过 TopThink CDN 加载。
+const response = await fetch(&#39;https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/provinces.json&#39;);
+if (!response.ok) throw new Error(`加载天地图行政区划失败（HTTP ${response.status}）`);
+const { features } = await response.json();
+const districts = features.filter(({ geometry }) =&gt; geometry.type === &#39;MultiPolygon&#39;);
+const labelCoordinates = {
+  &#39;河南省&#39;: [113.624, 33.923], &#39;浙江省&#39;: [119.942, 29.04], &#39;海南省&#39;: [109.67, 19.118],
+  &#39;台湾省&#39;: [120.805, 23.479], &#39;甘肃省&#39;: [95.572, 39.991], &#39;湖北省&#39;: [112.474, 31.037],
+  &#39;天津市&#39;: [117.334, 39.235], &#39;内蒙古自治区&#39;: [121.541, 49.565], &#39;广西壮族自治区&#39;: [109.189, 23.604],
+  &#39;江苏省&#39;: [120.088, 32.136], &#39;山东省&#39;: [117.738, 36.276], &#39;北京市&#39;: [116.398, 40.289],
+  &#39;西藏自治区&#39;: [86.522, 32.091], &#39;青海省&#39;: [93.96, 35.506], &#39;重庆市&#39;: [106.306, 29.545],
+  &#39;澳门特别行政区&#39;: [113.568, 22.147], &#39;吉林省&#39;: [126.481, 43.208], &#39;福建省&#39;: [118.153, 26.366],
+  &#39;广东省&#39;: [113.076, 23.746], &#39;上海市&#39;: [121.396, 31.096], &#39;江西省&#39;: [115.674, 28.173],
+  &#39;香港特别行政区&#39;: [114.114, 22.446], &#39;黑龙江省&#39;: [128.496, 47.004], &#39;山西省&#39;: [112.258, 37.551],
+  &#39;云南省&#39;: [101.019, 24.298], &#39;四川省&#39;: [101.858, 30.226], &#39;安徽省&#39;: [117.323, 31.202],
+  &#39;宁夏回族自治区&#39;: [105.894, 37.123], &#39;辽宁省&#39;: [123.512, 41.337], &#39;湖南省&#39;: [111.233, 28.107],
+  &#39;陕西省&#39;: [108.179, 33.661], &#39;河北省&#39;: [115.35, 38.368], &#39;新疆维吾尔自治区&#39;: [85.869, 41.319],
+  &#39;贵州省&#39;: [107.414, 26.97],
+};
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: (container) =&gt; {
-    const basemap = new AMap.Map(container, {
-      center: [104.2, 32],
-      zoom: 3,
-      viewMode: &#39;2D&#39;,
-      mapStyle: &#39;amap://styles/whitesmoke&#39;,
-    });
-    basemap.add(provinces);
-    return basemap;
-  },
+  map: { type: &#39;none&#39;, backgroundColor: &#39;#f0eff7&#39;, wrapLongitude: false, dragRotate: false, touchPitch: false },
 });
 await map.ready;
 const bounds = [[73, 3], [135.5, 54]];
 const fit = () =&gt; map.fitBounds(bounds, { padding: 24 });
 fit();
+
+const colors = [&#39;#bbc9ea&#39;, &#39;#abd8d0&#39;, &#39;#f3cdab&#39;, &#39;#cdc0eb&#39;, &#39;#cbdba9&#39;, &#39;#f1bec1&#39;];
+await map.addLayer({
+  id: &#39;provinces&#39;,
+  type: &#39;polygon&#39;,
+  featureId: { field: &#39;gb&#39; },
+  pickable: true,
+  data: { type: &#39;FeatureCollection&#39;, features: districts },
+  fill: ({ properties: { gb } }) =&gt; colors[Number(gb.slice(3, 5)) % colors.length],
+  stroke: &#39;#697b96&#39;,
+  strokeWidth: 1,
+});
+
+map.addFeatureInteraction(&#39;provinces&#39;, {
+  tooltip: &#39;name&#39;,
+  hover: { fill: &#39;#f6d5a5&#39;, stroke: &#39;#ad6d35&#39; },
+  selection: { fill: &#39;#ffb347&#39;, stroke: &#39;#994a12&#39; },
+});
+
+await map.addLayer({
+  id: &#39;boundary-lines&#39;,
+  type: &#39;line&#39;,
+  data: { type: &#39;FeatureCollection&#39;, features: features.filter(({ geometry }) =&gt; geometry.type === &#39;MultiLineString&#39;) },
+  stroke: &#39;#637b99&#39;,
+  strokeWidth: 1,
+});
+
+await map.addLayer({
+  id: &#39;district-labels&#39;,
+  type: &#39;text&#39;,
+  data: {
+    type: &#39;FeatureCollection&#39;,
+    features: Object.entries(labelCoordinates).map(([name, coordinates]) =&gt; ({
+      type: &#39;Feature&#39;, properties: { name }, geometry: { type: &#39;Point&#39;, coordinates },
+    })),
+  },
+  text: { field: &#39;name&#39; },
+  fontSize: 12,
+  fontWeight: &#39;600&#39;,
+  fill: &#39;#23364c&#39;,
+  haloColor: &#39;#ffffff&#39;,
+  collision: true,
+});
 
 await map.addComponent({
   id: &#39;navigation&#39;,

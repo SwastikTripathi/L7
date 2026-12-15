@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Hangzhou’s county-level divisions · L7 Examples</title>
-  <meta name="description" content="Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap.">
+  <meta name="description" content="Explore Hangzhou’s districts, counties, and county-level city using Tianditu GeoJSON.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/scene-hangzhou-districts/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/scene-hangzhou-districts/">
@@ -17,20 +17,20 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Hangzhou’s county-level divisions · L7 Examples">
-  <meta property="og:description" content="Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap.">
+  <meta property="og:description" content="Explore Hangzhou’s districts, counties, and county-level city using Tianditu GeoJSON.">
   <meta property="og:url" content="https://l7.antv.vision/examples/scene-hangzhou-districts/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-hangzhou-districts.webp">
   <meta property="og:image:alt" content="Hangzhou’s county-level divisions">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hangzhou’s county-level divisions · L7 Examples">
-  <meta name="twitter:description" content="Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap.">
+  <meta name="twitter:description" content="Explore Hangzhou’s districts, counties, and county-level city using Tianditu GeoJSON.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-hangzhou-districts.webp">
   <meta name="twitter:image:alt" content="Hangzhou’s county-level divisions">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Hangzhou’s county-level divisions","item":"https://l7.antv.vision/examples/scene-hangzhou-districts/"}]}</script>
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-_4khto5Q.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-uyBA4Obi.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-naLIXpAa.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -289,10 +289,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">Map scenes</span>
               <h1>Hangzhou’s county-level divisions</h1>
             </div>
-            <p class="example-description">Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap.</p>
+            <p class="example-description">Explore Hangzhou’s districts, counties, and county-level city using Tianditu GeoJSON.</p>
             <details class="example-data">
     <summary>Data sources</summary>
-    <ul><li><a href="https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer">AMap JS API · DistrictLayer</a></li><li><a href="https://lbs.amap.com/home/terms/">AMap Service Terms</a></li></ul>
+    <ul><li><a href="https://cloudcenter.tianditu.gov.cn/administrativeDivision/">天地图 · Tianditu</a></li><li><a href="https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/cities/330100/counties.json">Hangzhou county GeoJSON</a></li></ul>
     
   </details>
           </div>
@@ -305,7 +305,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Hangzhou’s county-level divisions" data-example-frame style="background-color: #eef4f8" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Hangzhou’s county-level divisions" data-example-frame style="background-color: #eef4f8" data-attribution="© &lt;a href=&quot;https://www.tianditu.gov.cn/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;天地图&lt;/a&gt;" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -320,39 +320,61 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
-// 独立运行时请先加载高德 JS API，生产环境请切换为自己的 Key 和对应的安全配置。
-const { AMap } = window;
-const colors = [
-  &#39;rgba(133, 116, 198, 0.36)&#39;, &#39;rgba(75, 143, 190, 0.36)&#39;,
-  &#39;rgba(58, 158, 150, 0.36)&#39;, &#39;rgba(225, 156, 96, 0.38)&#39;,
-];
-const districts = new AMap.DistrictLayer.Province({
-  adcode: [&#39;330000&#39;],
-  depth: 2,
-  zIndex: 12,
-  styles: {
-    &#39;city-stroke&#39;: &#39;#3d5884&#39;,
-    &#39;county-stroke&#39;: &#39;#526c91&#39;,
-    fill: ({ adcode, adcode_cit }) =&gt; adcode_cit === 330100 ? colors[adcode % colors.length] : &#39;&#39;,
-  },
-});
+// 天地图行政区域可视化导出的 CGCS2000 经纬度，GeoJSON 通过 TopThink CDN 加载。
+const response = await fetch(&#39;https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/cities/330100/counties.json&#39;);
+if (!response.ok) throw new Error(`加载天地图行政区划失败（HTTP ${response.status}）`);
+const { features: districts } = await response.json();
+const labelCoordinates = {
+  &#39;建德市&#39;: [119.492, 29.57], &#39;上城区&#39;: [120.233, 30.307], &#39;萧山区&#39;: [120.228, 30.035],
+  &#39;拱墅区&#39;: [120.165, 30.339], &#39;西湖区&#39;: [120.067, 30.149], &#39;滨江区&#39;: [120.186, 30.181],
+  &#39;桐庐县&#39;: [119.47, 29.876], &#39;淳安县&#39;: [118.989, 29.682], &#39;临安区&#39;: [119.187, 30.146],
+  &#39;临平区&#39;: [120.262, 30.446], &#39;钱塘区&#39;: [120.509, 30.325], &#39;余杭区&#39;: [119.925, 30.344],
+  &#39;富阳区&#39;: [119.914, 29.991],
+};
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: (container) =&gt; {
-    const basemap = new AMap.Map(container, {
-      center: [119.54, 29.91],
-      zoom: 8,
-      viewMode: &#39;2D&#39;,
-      mapStyle: &#39;amap://styles/whitesmoke&#39;,
-    });
-    basemap.add(districts);
-    return basemap;
-  },
+  map: { type: &#39;none&#39;, backgroundColor: &#39;#eef4f8&#39;, wrapLongitude: false, dragRotate: false, touchPitch: false },
 });
 await map.ready;
 const bounds = [[118.3, 29.15], [120.75, 30.58]];
-map.fitBounds(bounds, { padding: 32 });
+const fit = () =&gt; map.fitBounds(bounds, { padding: 32 });
+fit();
+
+const colors = [&#39;#c9c2e7&#39;, &#39;#bdd6e9&#39;, &#39;#b4d8d1&#39;, &#39;#ead0b6&#39;];
+await map.addLayer({
+  id: &#39;districts&#39;,
+  type: &#39;polygon&#39;,
+  featureId: { field: &#39;gb&#39; },
+  pickable: true,
+  data: { type: &#39;FeatureCollection&#39;, features: districts },
+  fill: ({ properties: { gb } }) =&gt; colors[Number(gb.slice(-2)) % colors.length],
+  stroke: &#39;#526c91&#39;,
+  strokeWidth: 1,
+});
+
+map.addFeatureInteraction(&#39;districts&#39;, {
+  tooltip: &#39;name&#39;,
+  hover: { fill: &#39;#f6d5a5&#39;, stroke: &#39;#ad6d35&#39; },
+  selection: { fill: &#39;#ffb347&#39;, stroke: &#39;#994a12&#39; },
+});
+
+await map.addLayer({
+  id: &#39;district-labels&#39;,
+  type: &#39;text&#39;,
+  data: {
+    type: &#39;FeatureCollection&#39;,
+    features: Object.entries(labelCoordinates).map(([name, coordinates]) =&gt; ({
+      type: &#39;Feature&#39;, properties: { name }, geometry: { type: &#39;Point&#39;, coordinates },
+    })),
+  },
+  text: { field: &#39;name&#39; },
+  fontSize: 13,
+  fontWeight: &#39;600&#39;,
+  fill: &#39;#23364c&#39;,
+  haloColor: &#39;#ffffff&#39;,
+  collision: true,
+});
 
 await map.addComponent({
   id: &#39;navigation&#39;,
@@ -363,7 +385,7 @@ await map.addComponent({
   buttons: [
     &#39;zoom-in&#39;,
     &#39;zoom-out&#39;,
-    { id: &#39;fit&#39;, label: &#39;返回区划全景&#39;, icon: &#39;↺&#39;, onClick: () =&gt; map.fitBounds(bounds, { padding: 32 }) },
+    { id: &#39;fit&#39;, label: &#39;返回区划全景&#39;, icon: &#39;↺&#39;, onClick: fit },
   ],
 });
 </code></pre>

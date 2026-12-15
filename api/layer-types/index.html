@@ -662,6 +662,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>A source-layer name or array. Includes all by default.</td>
 </tr>
 <tr>
+<td><code>promoteId</code></td>
+<td>Property name for stable IDs, or a map of source-layer names to properties. Defaults to the tile feature ID.</td>
+</tr>
+<tr>
 <td><code>minTileZoom</code></td>
 <td>Minimum tile level. Defaults to 0.</td>
 </tr>
@@ -693,8 +697,13 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>polygonFill</code></td>
 <td>Polygon fill. Defaults to <code>#6f8faf</code>.</td>
 </tr>
+<tr>
+<td><code>polygonStroke</code>, <code>polygonStrokeWidth</code></td>
+<td>Polygon outline color and width in CSS pixels. Set a width to enable outlines.</td>
+</tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>Use <code>PickInfo.featureId</code> to update MVT feature state. The ID combines the source layer name and the original ID. Features without a stable ID can still be picked.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
@@ -1372,6 +1381,7 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
 | `sourceLayer` | A source-layer name or array. Includes all by default. |
+| `promoteId` | Property name for stable IDs, or a map of source-layer names to properties. Defaults to the tile feature ID. |
 | `minTileZoom` | Minimum tile level. Defaults to 0. |
 | `maxTileZoom` | Maximum tile level. Defaults to 20. |
 | `maxCacheSize` | Tile cache size. Defaults to 64. |
@@ -1380,6 +1390,9 @@ await map.addLayer({
 | `lineStrokeWidth` | Line width. Defaults to 1 CSS pixel. |
 | `lineStroke` | Line color. Defaults to `#667788`. |
 | `polygonFill` | Polygon fill. Defaults to `#6f8faf`. |
+| `polygonStroke`, `polygonStrokeWidth` | Polygon outline color and width in CSS pixels. Set a width to enable outlines. |
+
+Use `PickInfo.featureId` to update MVT feature state. The ID combines the source layer name and the original ID. Features without a stable ID can still be picked.
 
 ```typescript
 await map.addLayer({
