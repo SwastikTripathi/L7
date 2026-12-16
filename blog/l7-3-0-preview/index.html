@@ -27,11 +27,11 @@
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
   <meta name="twitter:image:alt" content="City migration arcs drawn over an AMap basemap">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://l7.antv.vision/blog/"},{"@type":"ListItem","position":3,"name":"L7 3.0 is coming: Why we rebuilt it and what we kept","item":"https://l7.antv.vision/blog/l7-3-0-preview/"}]}</script>
-  <script type="module" crossorigin src="/assets/index-DpmdR2of.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/header-C6gmSd1x.js">
-  <link rel="modulepreload" crossorigin href="/assets/docs-HEV99pEN.js">
-  <link rel="modulepreload" crossorigin href="/assets/shell-_4khto5Q.js">
-  <link rel="stylesheet" crossorigin href="/assets/blog-DJaErolC.css">
+  <script type="module" crossorigin src="/assets/index-B8SplVql.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/header-eaFGaeaX.js">
+  <link rel="modulepreload" crossorigin href="/assets/docs-B4RQ5M9T.js">
+  <link rel="modulepreload" crossorigin href="/assets/shell-DqA4dCib.js">
+  <link rel="stylesheet" crossorigin href="/assets/blog-D75ObcMJ.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -46,7 +46,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
     <img src="/antv.svg" width="38" height="34" alt="" />
     <span>L7</span>
   </a>
-        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/" aria-current="page">Blog</a></nav>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/" aria-current="page">Blog</a></nav>
         <div class="header-actions">
           <a class="header-icon" href="/zh/blog/l7-3-0-preview/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -62,7 +62,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
           </a>
           <details class="mobile-nav">
             <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
-            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/" aria-current="page">Blog</a></nav>
+            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/" aria-current="page">Blog</a></nav>
           </details>
           <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
         </div>
@@ -101,7 +101,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <li><strong>Use one npm package for common features.</strong> Create a map and add its layers and components from <code>@antv/l7</code>. Loaders for COG, 3D models, and point clouds are available through optional imports from the same package, so apps don&#39;t pay for dependencies they don&#39;t use.</li>
 <li><strong>Build on the open-source ecosystem and focus on geospatial visualization.</strong> L7 3.0 uses luma.gl for WebGL 2 resources instead of using AntV G as its rendering foundation. It works with existing basemap SDKs: the app manages styles, credentials, and lifecycle, and L7 follows the basemap&#39;s camera and draws data layers. It also has built-in views for apps without a basemap service.</li>
 <li><strong>Make the API, docs, and examples accessible to AI assistants.</strong> Configuration objects make data and styles explicit. Searchable docs, an <a href="/llms.txt">llms.txt</a> index, and an <a href="/documentation/skill/">Agent Skill</a> help assistants avoid mixing 2.x and 3.x APIs. Developers still have to validate the coordinates and application behavior.</li>
-<li><strong>Prioritize requirements for maps in China.</strong> Design for integrations with services such as AMap and Tianditu from the start, so their backgrounds and labels can sit below application layers. Apps still need to check coordinate systems, provider terms, and attribution. L7 offers the integration, not a guarantee of compliance. See <a href="/documentation/basemaps/providers/">basemap providers</a>.</li>
+<li><strong>Prioritize requirements for maps in China.</strong> Design for integrations with services such as AMap and Tianditu from the start, so their backgrounds and labels can sit below application layers. Apps still need to check coordinate systems, provider terms, and attribution. L7 offers the integration, not a guarantee of compliance. See <a href="/documentation/basemaps/">basemap providers</a>.</li>
 <li><strong>Don&#39;t carry over 2.x API compatibility.</strong> Maintaining the old <code>Scene</code> and chained calls would mean keeping two sets of concepts for users to learn and for maintainers to test. L7 3.0 adopts <code>Map</code> and layer configuration as its API, at the cost of an explicit migration.</li>
 </ol>
 <h2>From Scene to Map: a different way to put a map together</h2>

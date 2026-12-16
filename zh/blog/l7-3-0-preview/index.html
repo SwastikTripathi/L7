@@ -27,11 +27,11 @@
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
   <meta name="twitter:image:alt" content="在高德底图上绘制的城市迁徙弧线">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://l7.antv.vision/zh/blog/"},{"@type":"ListItem","position":3,"name":"L7 3.0 发布在即：为什么重做，又保留了什么？","item":"https://l7.antv.vision/zh/blog/l7-3-0-preview/"}]}</script>
-  <script type="module" crossorigin src="/assets/index-BJaXBE7Z.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/header-C6gmSd1x.js">
-  <link rel="modulepreload" crossorigin href="/assets/docs-HEV99pEN.js">
-  <link rel="modulepreload" crossorigin href="/assets/shell-_4khto5Q.js">
-  <link rel="stylesheet" crossorigin href="/assets/blog-DJaErolC.css">
+  <script type="module" crossorigin src="/assets/index-Bpxb18xV.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/header-eaFGaeaX.js">
+  <link rel="modulepreload" crossorigin href="/assets/docs-B4RQ5M9T.js">
+  <link rel="modulepreload" crossorigin href="/assets/shell-DqA4dCib.js">
+  <link rel="stylesheet" crossorigin href="/assets/blog-D75ObcMJ.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -46,7 +46,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
     <img src="/antv.svg" width="38" height="34" alt="" />
     <span>L7</span>
   </a>
-        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
         <div class="header-actions">
           <a class="header-icon" href="/blog/l7-3-0-preview/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -62,7 +62,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
           </a>
           <details class="mobile-nav">
             <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
-            <nav aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
+            <nav aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
           </details>
           <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
         </div>
@@ -101,7 +101,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <li><strong>常用能力只从一个 npm 包导入。</strong> 用 <code>@antv/l7</code> 就能创建地图、添加图层和组件。COG、模型和点云等解码能力通过同一个包的子路径按需加载，不让所有项目都承担可选依赖的成本。</li>
 <li><strong>拥抱社区生态，专注地理可视化。</strong> 3.0 不把 AntV G 作为底层渲染引擎，而是用 luma.gl 管理 WebGL 2 渲染资源，复用现有底图 SDK。应用仍负责底图的样式、密钥和生命周期；L7 跟随底图视角绘制业务图层。没有底图服务时，也可以用内置视图。</li>
 <li><strong>让 API、文档和示例对 AI 友好。</strong> 用清晰的配置对象表达数据和样式，配合官网可检索的文档、<a href="/llms.txt">llms.txt</a> 和 <a href="/zh/documentation/skill/">Agent Skill</a>，减少助手混用 2.x 和 3.x 写法的机会。坐标和业务逻辑是否正确，仍由开发者验证。</li>
-<li><strong>国内地图合规优先。</strong> 从一开始就考虑如何接入高德、天地图等服务，在其底图和注记之上叠加业务数据。项目仍需核对坐标基准，按部署用途确认授权并保留服务方标识。L7 提供接入能力，不替应用完成合规判断。具体接法见<a href="/zh/documentation/basemaps/providers/">底图服务</a>。</li>
+<li><strong>国内地图合规优先。</strong> 从一开始就考虑如何接入高德、天地图等服务，在其底图和注记之上叠加业务数据。项目仍需核对坐标基准，按部署用途确认授权并保留服务方标识。L7 提供接入能力，不替应用完成合规判断。具体接法见<a href="/zh/documentation/basemaps/">底图服务</a>。</li>
 <li><strong>不追求兼容 2.x API。</strong> 如果继续保留旧的 <code>Scene</code> 和链式接口，新旧两套概念仍要一起理解、测试和维护。3.0 选择以 <code>Map</code> 和图层配置重新组织 API，接受需要主动迁移的代价。</li>
 </ol>
 <h2>从 Scene 到 Map，变的是组织方式</h2>

@@ -27,9 +27,9 @@
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="使用 AntV L7 渲染的交互式地球">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"快速开始","item":"https://l7.antv.vision/zh/documentation/quickstart/"}]}</script>
-  <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
-  <script type="module" crossorigin src="/assets/docs-HEV99pEN.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/docs-NVn8VFzK.css">
+  <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
+  <script type="module" crossorigin src="/assets/docs-B4RQ5M9T.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-BRVMlA2L.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -44,7 +44,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
     <img src="/antv.svg" width="38" height="34" alt="" />
     <span>L7</span>
   </a>
-        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
         <div class="header-actions">
           <a class="header-icon" href="/documentation/quickstart/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -60,7 +60,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
           </a>
           <details class="mobile-nav">
             <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
-            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
           </details>
           <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
         </div>
@@ -68,27 +68,32 @@ gtag('config', 'G-VNKSY21YXT');</script>
     </header>
   <details class="docs-mobile-nav">
     <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
-    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/" aria-current="page">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/" aria-current="page">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
   </details>
   <div class="docs-layout">
     <aside class="docs-sidebar">
       <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
-      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/" aria-current="page">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/" aria-current="page">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
       <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
     </aside>
     <main class="docs-main" id="docs-content">
       <div class="docs-page-toolbar">
         <div class="docs-eyebrow">开始使用</div>
-        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/quickstart.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <h1>快速开始</h1>
       <p class="docs-description">用 L7 在地图上标出西湖的位置。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#准备容器">准备容器</a><a href="#准备数据">准备数据</a><a href="#实例化底图">实例化底图</a><a href="#增加图层">增加图层</a></nav>
+        <nav aria-label="本页内容"><a href="#安装-l7">安装 L7</a><a href="#准备容器">准备容器</a><a href="#准备数据">准备数据</a><a href="#实例化底图">实例化底图</a><a href="#增加图层">增加图层</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="准备容器"><a class="docs-heading-link" href="#准备容器">准备容器</a></h2><p>在页面上放一个 HTML 元素作为地图容器，并设置高度。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>html</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"map"</span><span style="color:#6F42C1"> style</span><span style="color:#24292E">=</span><span style="color:#032F62">"height: 400px; background: #edf4f7"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span></code></pre></div><h2 id="准备数据"><a class="docs-heading-link" href="#准备数据">准备数据</a></h2><p>用 GeoJSON 的 <code>Point</code> 表示西湖，坐标顺序为 <code>[经度, 纬度]</code>。将点放进 <code>FeatureCollection</code> 后，就可以交给点图层。更多几何类型见 <a href="/zh/documentation/data/">GeoJSON 与表格数据</a>。</p>
+      <article class="docs-prose"><h2 id="安装-l7"><a class="docs-heading-link" href="#安装-l7">安装 L7</a></h2><p>在使用 Vite 等 npm 构建工具的浏览器项目中，安装 L7 3.0：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>sh</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span>npm install @antv/l7@^3</span></span></code></pre></div><p>把下面的 JavaScript 片段放在同一个入口模块里。这个例子使用 L7 内置视图，不需要底图 SDK 或 Key。</p>
+<h2 id="准备容器"><a class="docs-heading-link" href="#准备容器">准备容器</a></h2><p>在页面上放一个 HTML 元素作为地图容器，并设置高度。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>html</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"map"</span><span style="color:#6F42C1"> style</span><span style="color:#24292E">=</span><span style="color:#032F62">"height: 400px; background: #edf4f7"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span></code></pre></div><h2 id="准备数据"><a class="docs-heading-link" href="#准备数据">准备数据</a></h2><p>用 GeoJSON 的 <code>Point</code> 表示西湖，坐标顺序为 <code>[经度, 纬度]</code>。将点放进 <code>FeatureCollection</code> 后，就可以交给点图层。更多几何类型见 <a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">];</span></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> places</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
@@ -97,7 +102,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">    geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates },</span></span>
 <span class="line"><span style="color:#24292E">    properties: { name: </span><span style="color:#032F62">'西湖'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">  }],</span></span>
-<span class="line"><span style="color:#24292E">};</span></span></code></pre></div><h2 id="实例化底图"><a class="docs-heading-link" href="#实例化底图">实例化底图</a></h2><p>容器挂载后，在 JavaScript 模块中创建 <code>Map</code>。这里使用 L7 自带的 <code>none</code> 视图，以西湖为中心。需要街道和地名时，参见<a href="/zh/documentation/basemaps/providers/">接入底图服务</a>。</p>
+<span class="line"><span style="color:#24292E">};</span></span></code></pre></div><h2 id="实例化底图"><a class="docs-heading-link" href="#实例化底图">实例化底图</a></h2><p>容器挂载后，在 JavaScript 模块中创建 <code>Map</code>。这里使用 L7 自带的 <code>none</code> 视图，以西湖为中心。需要街道和地名时，参见<a href="/zh/documentation/basemaps/#%E6%8E%A5%E5%85%A5%E6%88%96%E5%A4%8D%E7%94%A8-sdk-%E5%BA%95%E5%9B%BE">接入底图 SDK</a>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
@@ -110,14 +115,23 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  data: places,</span></span>
 <span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>用文件 URL 添加 <code>cog</code>、<code>terrain</code>、<code>model</code> 或 <code>point-cloud</code> 图层时，请<a href="/zh/documentation/data/formats/">按需启用对应的解析器</a>。如果用 <code>&lt;script&gt;</code> 加载 <code>l7.min.js</code>，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>用文件 URL 添加 <code>cog</code>、<code>terrain</code>、<code>model</code> 或 <code>point-cloud</code> 图层时，请<a href="/zh/documentation/data/#%E6%8C%89%E9%9C%80%E5%90%AF%E7%94%A8%E6%96%87%E4%BB%B6%E8%A7%A3%E6%9E%90%E5%99%A8">按需启用对应的解析器</a>。如果用 <code>&lt;script&gt;</code> 加载 <code>l7.min.js</code>，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。</p>
 </article>
-      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/quickstart.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
-      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/"><span>上一页</span><strong>认识 L7</strong></a><a href="/zh/documentation/frameworks/" class="docs-next"><span>下一页</span><strong>在 React 和 Vue 中使用</strong></a></nav>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/"><span>上一页</span><strong>认识 L7</strong></a><a href="/zh/documentation/skill/" class="docs-next"><span>下一页</span><strong>Agent Skill</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># 快速开始
 
 用 L7 在地图上标出西湖的位置。
+
+## 安装 L7
+
+在使用 Vite 等 npm 构建工具的浏览器项目中，安装 L7 3.0：
+
+```sh
+npm install @antv/l7@^3
+```
+
+把下面的 JavaScript 片段放在同一个入口模块里。这个例子使用 L7 内置视图，不需要底图 SDK 或 Key。
 
 ## 准备容器
 
@@ -129,7 +143,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 ## 准备数据
 
-用 GeoJSON 的 `Point` 表示西湖，坐标顺序为 `[经度, 纬度]`。将点放进 `FeatureCollection` 后，就可以交给点图层。更多几何类型见 [GeoJSON 与表格数据](/documentation/data/)。
+用 GeoJSON 的 `Point` 表示西湖，坐标顺序为 `[经度, 纬度]`。将点放进 `FeatureCollection` 后，就可以交给点图层。更多几何类型见 [GeoJSON 与表格数据](/documentation/data/geojson/)。
 
 ```javascript
 const coordinates = [120.148, 30.249];
@@ -145,7 +159,7 @@ const places = {
 
 ## 实例化底图
 
-容器挂载后，在 JavaScript 模块中创建 `Map`。这里使用 L7 自带的 `none` 视图，以西湖为中心。需要街道和地名时，参见[接入底图服务](/documentation/basemaps/providers/)。
+容器挂载后，在 JavaScript 模块中创建 `Map`。这里使用 L7 自带的 `none` 视图，以西湖为中心。需要街道和地名时，参见[接入底图 SDK](/documentation/basemaps/#接入或复用-sdk-底图)。
 
 ```javascript
 import { Map } from &#39;@antv/l7&#39;;
@@ -170,12 +184,12 @@ await map.addLayer({
 });
 ```
 
-用文件 URL 添加 `cog`、`terrain`、`model` 或 `point-cloud` 图层时，请[按需启用对应的解析器](/documentation/data/formats/)。如果用 `&lt;script&gt;` 加载 `l7.min.js`，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。</textarea>
+用文件 URL 添加 `cog`、`terrain`、`model` 或 `point-cloud` 图层时，请[按需启用对应的解析器](/documentation/data/#按需启用文件解析器)。如果用 `&lt;script&gt;` 加载 `l7.min.js`，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#准备容器">准备容器</a><a href="#准备数据">准备数据</a><a href="#实例化底图">实例化底图</a><a href="#增加图层">增加图层</a>
+        <a href="#安装-l7">安装 L7</a><a href="#准备容器">准备容器</a><a href="#准备数据">准备数据</a><a href="#实例化底图">实例化底图</a><a href="#增加图层">增加图层</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

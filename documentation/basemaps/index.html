@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
-  <title>Built-in views and basemaps · L7 3.0 Docs</title>
-  <meta name="description" content="The map option of Map controls how coordinates are projected, how the view moves, and whether there is a basemap behind your layers.">
+  <title>Basemap overview · L7 3.0 Docs</title>
+  <meta name="description" content="Choose the view or basemap that L7 follows. The basemap provides geographic context; L7 layers draw your data above it.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/documentation/basemaps/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/basemaps/">
@@ -16,20 +16,20 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:title" content="Built-in views and basemaps · L7 3.0 Docs">
-  <meta property="og:description" content="The map option of Map controls how coordinates are projected, how the view moves, and whether there is a basemap behind your layers.">
+  <meta property="og:title" content="Basemap overview · L7 3.0 Docs">
+  <meta property="og:description" content="Choose the view or basemap that L7 follows. The basemap provides geographic context; L7 layers draw your data above it.">
   <meta property="og:url" content="https://l7.antv.vision/documentation/basemaps/">
   <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta property="og:image:alt" content="Interactive globe rendered with AntV L7">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Built-in views and basemaps · L7 3.0 Docs">
-  <meta name="twitter:description" content="The map option of Map controls how coordinates are projected, how the view moves, and whether there is a basemap behind your layers.">
+  <meta name="twitter:title" content="Basemap overview · L7 3.0 Docs">
+  <meta name="twitter:description" content="Choose the view or basemap that L7 follows. The basemap provides geographic context; L7 layers draw your data above it.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="Interactive globe rendered with AntV L7">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Built-in views and basemaps","item":"https://l7.antv.vision/documentation/basemaps/"}]}</script>
-  <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
-  <script type="module" crossorigin src="/assets/docs-HEV99pEN.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/docs-NVn8VFzK.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Basemap overview","item":"https://l7.antv.vision/documentation/basemaps/"}]}</script>
+  <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
+  <script type="module" crossorigin src="/assets/docs-B4RQ5M9T.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-BRVMlA2L.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -44,7 +44,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
     <img src="/antv.svg" width="38" height="34" alt="" />
     <span>L7</span>
   </a>
-        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
         <div class="header-actions">
           <a class="header-icon" href="/zh/documentation/basemaps/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -60,7 +60,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
           </a>
           <details class="mobile-nav">
             <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
-            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
           </details>
           <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
         </div>
@@ -68,148 +68,253 @@ gtag('config', 'G-VNKSY21YXT');</script>
     </header>
   <details class="docs-mobile-nav">
     <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
-    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/" aria-current="page">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/" aria-current="page">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
   </details>
   <div class="docs-layout">
     <aside class="docs-sidebar">
       <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
-      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/" aria-current="page">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/" aria-current="page">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
       <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
     </aside>
     <main class="docs-main" id="docs-content">
       <div class="docs-page-toolbar">
         <div class="docs-eyebrow">Basemaps</div>
-        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/basemaps.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <h1>Built-in views and basemaps</h1>
-      <p class="docs-description">The <code>map</code> option of <code>Map</code> controls how coordinates are projected, how the view moves, and whether there is a basemap behind your layers.</p>
+      <h1>Basemap overview</h1>
+      <p class="docs-description">Choose the view or basemap that L7 follows. The basemap provides geographic context; L7 layers draw your data above it.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#choose-a-view">Choose a view</a><a href="#set-a-background-without-a-basemap">Set a background without a basemap</a><a href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a><a href="#keep-a-fixed-longitude-range">Keep a fixed longitude range</a></nav>
+        <nav aria-label="On this page"><a href="#minimal-example">Minimal example</a><a href="#choose-a-view-or-provider">Choose a view or provider</a><a href="#connect-or-reuse-an-sdk-map">Connect or reuse an SDK map</a><a href="#custom-cameraprovider">Custom CameraProvider</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="choose-a-view"><a class="docs-heading-link" href="#choose-a-view">Choose a view</a></h2><div class="docs-table" tabindex="0"><table>
+      <article class="docs-prose"><h2 id="minimal-example"><a class="docs-heading-link" href="#minimal-example">Minimal example</a></h2><p>With a <code>#map</code> element that has a height, set <code>map</code> when constructing <a href="/documentation/map/"><code>Map</code></a> to select the view. This example uses the built-in view without a basemap:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E"> } });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><h2 id="choose-a-view-or-provider"><a class="docs-heading-link" href="#choose-a-view-or-provider">Choose a view or provider</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
 <th><code>map</code> input</th>
 <th>Use it for</th>
-<th>Coordinates</th>
+<th>Example and configuration</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>{ type: &#39;none&#39; }</code>, or omit <code>map</code></td>
-<td>Plot geographic data or display only your own layers</td>
-<td><code>[longitude, latitude]</code> in a Web Mercator view</td>
+<td><code>{ type: &#39;none&#39; }</code> or omit <code>map</code></td>
+<td>Show only L7 layers on Web Mercator</td>
+<td><a href="/documentation/basemaps/configuration/#no-basemap-mercator">No basemap</a></td>
 </tr>
 <tr>
 <td><code>{ type: &#39;cartesian&#39; }</code></td>
-<td>Draw floor plans, exhibits, and other local data</td>
-<td><code>[x, y]</code>, with X pointing right and Y up</td>
+<td>Draw a floor plan or other local XY data</td>
+<td><a href="/documentation/basemaps/configuration/#cartesian-view">Cartesian view</a></td>
 </tr>
 <tr>
 <td><code>{ type: &#39;globe&#39; }</code></td>
-<td>Show intercontinental routes or worldwide distributions</td>
-<td><code>[longitude, latitude]</code> projected onto a sphere</td>
+<td>Show geographic data on a sphere</td>
+<td><a href="/documentation/basemaps/configuration/#globe-view">Globe view</a></td>
 </tr>
 <tr>
-<td>Basemap factory or existing instance</td>
-<td>Overlay data on a street, imagery, or terrain basemap</td>
-<td>Follows the SDK’s coordinate conventions</td>
+<td>An SDK instance or a factory</td>
+<td>Add streets, imagery or terrain</td>
+<td><a href="#connect-or-reuse-an-sdk-map">Connect or reuse an SDK map</a></td>
 </tr>
 <tr>
-<td>Custom <code>CameraProvider</code></td>
-<td>Synchronize L7 with an existing camera</td>
-<td>Set by the provider, with Web Mercator as the default</td>
+<td>A <code>CameraProvider</code></td>
+<td>Use an application-managed camera</td>
+<td><a href="#custom-cameraprovider">Custom CameraProvider</a></td>
 </tr>
 </tbody></table>
-</div><p>The three built-in views accept <code>center</code>, <code>zoom</code>, <code>bearing</code>, and <code>pitch</code> and support panning and wheel zoom. The default center is <code>[0, 0]</code>. The default zoom is <code>3</code> for <code>none</code> and <code>0</code> for <code>cartesian</code> and <code>globe</code>.</p>
-<h2 id="set-a-background-without-a-basemap"><a class="docs-heading-link" href="#set-a-background-without-a-basemap">Set a background without a basemap</a></h2><p>The <code>none</code> canvas is transparent by default. Set <code>backgroundColor</code> to a hex color or a 0–1 RGBA tuple to fill the canvas and include the color in exported PNGs. Use container CSS for a page-only background; CSS backgrounds are not exported.</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, backgroundColor: </span><span style="color:#032F62">'#20242b'</span><span style="color:#24292E"> } });</span></span></code></pre></div><h2 id="draw-a-floor-plan-with-planar-coordinates"><a class="docs-heading-link" href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+</div><p>If an image or tile set is data you want to style, reorder or hide as part of the visualization, use an L7 <a href="/documentation/layers/">layer</a> rather than putting it in the SDK style.</p>
+<h2 id="connect-or-reuse-an-sdk-map"><a class="docs-heading-link" href="#connect-or-reuse-an-sdk-map">Connect or reuse an SDK map</a></h2><ul>
+<li><strong>China compliance</strong>: <a href="/documentation/basemaps/configuration/#tianditu">Tianditu</a> (via MapLibre), <a href="/documentation/basemaps/configuration/#amap">AMap</a>, <a href="/documentation/basemaps/configuration/#baidu-maps">Baidu Maps</a>, and <a href="/documentation/basemaps/configuration/#tencent-maps">Tencent Maps</a>.</li>
+<li><strong>Other SDKs</strong>: <a href="/documentation/basemaps/configuration/#maplibre-gl">MapLibre</a>, <a href="/documentation/basemaps/configuration/#mapbox-gl-js">Mapbox</a>, and <a href="/documentation/basemaps/configuration/#google-maps">Google Maps</a>.</li>
+</ul>
+<p>The China compliance label identifies domestic basemap services, not a compliance determination for your application. Before public display, check service terms and attribution and confirm any map review and approval-number requirements under the <a href="https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html">Regulations on Map Management</a>.</p>
+<p>Install <code>maplibre-gl</code> to try this with a public demo style. No key is required:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map </span><span style="color:#D73A49">as</span><span style="color:#24292E"> MapLibreMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'maplibre-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'maplibre-gl/dist/maplibre-gl.css'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'cartesian'</span><span style="color:#24292E">, maxBounds: [[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], [</span><span style="color:#005CC5">600</span><span style="color:#24292E">, </span><span style="color:#005CC5">400</span><span style="color:#24292E">]], metersPerUnit: </span><span style="color:#005CC5">0.02</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MapLibreMap</span><span style="color:#24292E">({ container, style: </span><span style="color:#032F62">'https://demotiles.maplibre.org/style.json'</span><span style="color:#24292E"> }),</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>The factory receives L7&#39;s container and can return a Promise. For an already mounted SDK map, use <code>new Map({ map: existingMap })</code>; L7 uses its container.</p>
+<p>Read <code>map.instance</code> after <code>await map.ready</code> to access the SDK instance. The app manages SDK credentials, attribution, styles, gestures and lifecycle. To remove both maps, call <code>map.destroy()</code> first, then the SDK&#39;s teardown method. Match data coordinates to the SDK before overlaying layers.</p>
+<h2 id="custom-cameraprovider"><a class="docs-heading-link" href="#custom-cameraprovider">Custom CameraProvider</a></h2><p>Keep L7 synchronized with a camera managed by your application. Use this for a custom renderer or view controller when you already have a camera and do not need an SDK adapter.</p>
+<p><strong>Minimal example</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map, </span><span style="color:#D73A49">type</span><span style="color:#24292E"> CameraProvider, </span><span style="color:#D73A49">type</span><span style="color:#24292E"> CameraState } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
-<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], [</span><span style="color:#005CC5">600</span><span style="color:#24292E">, </span><span style="color:#005CC5">400</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><p>Use <code>[x, y]</code> for <a href="/documentation/data/">GeoJSON overlays</a>. At <code>zoom: 0</code> one world unit is one CSS pixel, and each zoom step doubles the scale. Negative zoom levels let you fit larger plans.</p>
-<p>Use a <code>bitmap</code> layer with <code>bounds: [minX, minY, maxX, maxY]</code> to place a floor plan image. Its dimensions in pixels and its world bounds are independent. To align top-left-origin image annotations <code>[u, v]</code> with the image, map them to <code>[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]</code>. Pass the plan extent to <code>fitBounds</code> to frame it. Use <code>maxBounds</code> to limit where the camera center can move.</p>
-<p>Omit <code>metersPerUnit</code> for arbitrary local units. Set it to a positive number to enable the physical scale bar and convert metre-based layer heights and offsets to world units. To migrate V2 SIMPLE data, pass the original XY coordinates directly and use <code>fitBounds</code> to restore the framing. Geographic XYZ, MVT and DEM tile grids require a geographic view.</p>
-<h2 id="keep-a-fixed-longitude-range"><a class="docs-heading-link" href="#keep-a-fixed-longitude-range">Keep a fixed longitude range</a></h2><p>By default, <code>none</code> projects longitude to the nearest world copy. For a fixed world map, set <code>wrapLongitude: false</code> and split geometries that cross the antimeridian at ±180°. This option applies to <code>none</code>.</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, wrapLongitude: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> } });</span></span></code></pre></div><p>In standalone views, drag with the primary mouse button or one finger to pan. Right-drag or Ctrl-drag to rotate and tilt. Use the wheel or double-click to zoom. On touchscreens, pinch to zoom, twist to rotate, slide two fingers vertically together to tilt, or double-tap to zoom.</p>
-<p>Set <code>interactive: false</code> in the <code>map</code> configuration to disable all gestures. To disable individual gestures, set <code>dragPan</code>, <code>dragRotate</code>, <code>scrollZoom</code>, <code>doubleClickZoom</code>, <code>touchZoomRotate</code>, or <code>touchPitch</code> to <code>false</code>. <code>doubleClickZoom</code> covers mouse double-clicks and touch double-taps.</p>
-<p>Set <code>cooperativeGestures: true</code> on scrollable pages to keep unmodified wheel scrolling and one-finger swipes available to the page. Hold Ctrl or ⌘ to zoom with the wheel, or use two fingers to drag the map on touchscreens. Add <code>data-l7-no-gesture</code> to a custom overlay, such as a playback panel, to keep its input separate from map gestures.</p>
-<p>To add streets and labels, see <a href="/documentation/basemaps/providers/">basemap providers</a>. To set the view or convert a point to pixels, see <a href="/documentation/basemaps/camera/">camera and coordinate conversion</a>.</p>
-<p>Try the <a href="/examples/floor-plan/">floor plan</a> and <a href="/examples/globe/">interactive globe</a> examples.</p>
+<span class="line"><span style="color:#D73A49">let</span><span style="color:#24292E"> camera</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraState</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { longitude: </span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, latitude: </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, bearing: </span><span style="color:#005CC5">0</span><span style="color:#24292E">, pitch: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> };</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> listeners</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Set</span><span style="color:#24292E">&#x3C;(</span><span style="color:#E36209">state</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraState</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#005CC5"> void</span><span style="color:#24292E">>();</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> provider</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraProvider</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">  getCameraState</span><span style="color:#24292E">: () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> camera,</span></span>
+<span class="line"><span style="color:#6F42C1">  onCameraChange</span><span style="color:#24292E">: (</span><span style="color:#E36209">listener</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> { listeners.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">(listener); },</span></span>
+<span class="line"><span style="color:#6F42C1">  offCameraChange</span><span style="color:#24292E">: (</span><span style="color:#E36209">listener</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> { listeners.</span><span style="color:#6F42C1">delete</span><span style="color:#24292E">(listener); },</span></span>
+<span class="line"><span style="color:#6F42C1">  setCameraState</span><span style="color:#24292E">(</span><span style="color:#E36209">patch</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#24292E">    camera </span><span style="color:#D73A49">=</span><span style="color:#24292E"> { </span><span style="color:#D73A49">...</span><span style="color:#24292E">camera, </span><span style="color:#D73A49">...</span><span style="color:#24292E">patch };</span></span>
+<span class="line"><span style="color:#D73A49">    for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#005CC5"> listener</span><span style="color:#D73A49"> of</span><span style="color:#24292E"> listeners) </span><span style="color:#6F42C1">listener</span><span style="color:#24292E">(camera);</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">};</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> customMap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: provider });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> customMap.ready;</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<p>Pass the provider object as <code>map</code> and supply a separate L7 <code>container</code>.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getCameraState</code></td>
+<td><code>() =&gt; CameraState</code></td>
+<td>-</td>
+<td>Required. Returns the current camera state.</td>
+</tr>
+<tr>
+<td><code>onCameraChange</code></td>
+<td><code>(callback: (state: CameraState) =&gt; void) =&gt; void</code></td>
+<td>-</td>
+<td>Required. Subscribe to camera changes.</td>
+</tr>
+<tr>
+<td><code>offCameraChange</code></td>
+<td><code>(callback: (state: CameraState) =&gt; void) =&gt; void</code></td>
+<td>-</td>
+<td>Required. Unsubscribe the same callback.</td>
+</tr>
+<tr>
+<td><code>setCameraState</code></td>
+<td><code>(patch: Partial&lt;CameraState&gt;) =&gt; void</code></td>
+<td>-</td>
+<td>Optional. Required for L7 setters and built-in camera buttons. Notify listeners after writing.</td>
+</tr>
+<tr>
+<td><code>createViewport</code></td>
+<td><code>NonNullable&lt;CameraProvider[&#39;createViewport&#39;]&gt;</code></td>
+<td>-</td>
+<td>Optional. Receives <code>(width, height, dpr)</code>, with width and height in physical pixels. Returns a viewport with projection methods, <code>zoom</code>, <code>viewProjectionMatrix</code>, <code>centerWorld</code>, and <code>unitsPerMeter</code>. Omit it to use L7&#39;s default Web Mercator viewport.</td>
+</tr>
+<tr>
+<td><code>getCanvas</code></td>
+<td><code>() =&gt; HTMLCanvasElement | undefined</code></td>
+<td>-</td>
+<td>Optional. Supplies a readable basemap canvas for PNG export.</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td><code>() =&gt; void</code></td>
+<td>-</td>
+<td>Optional. Dispose a caller-owned provider in your app; L7 does not call this hook for a provider passed to <code>Map</code>.</td>
+</tr>
+</tbody></table>
+</div><p>The app owns the provider. Notify subscribed listeners whenever the camera changes. See <a href="/documentation/map/#getcamera">Map</a> for the camera fields.</p>
 </article>
-      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/basemaps.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
-      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/data/china-city-coordinates/"><span>Previous</span><strong>China city coordinates (sample data)</strong></a><a href="/documentation/basemaps/providers/" class="docs-next"><span>Next</span><strong>Basemap providers</strong></a></nav>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/map/"><span>Previous</span><strong>Map</strong></a><a href="/documentation/basemaps/configuration/" class="docs-next"><span>Next</span><strong>Basemap configuration</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
-      <textarea id="docs-markdown" hidden># Built-in views and basemaps
+      <textarea id="docs-markdown" hidden># Basemap overview
 
-The `map` option of `Map` controls how coordinates are projected, how the view moves, and whether there is a basemap behind your layers.
+Choose the view or basemap that L7 follows. The basemap provides geographic context; L7 layers draw your data above it.
 
-## Choose a view
+## Minimal example
 
-| `map` input | Use it for | Coordinates |
-| --- | --- | --- |
-| `{ type: &#39;none&#39; }`, or omit `map` | Plot geographic data or display only your own layers | `[longitude, latitude]` in a Web Mercator view |
-| `{ type: &#39;cartesian&#39; }` | Draw floor plans, exhibits, and other local data | `[x, y]`, with X pointing right and Y up |
-| `{ type: &#39;globe&#39; }` | Show intercontinental routes or worldwide distributions | `[longitude, latitude]` projected onto a sphere |
-| Basemap factory or existing instance | Overlay data on a street, imagery, or terrain basemap | Follows the SDK’s coordinate conventions |
-| Custom `CameraProvider` | Synchronize L7 with an existing camera | Set by the provider, with Web Mercator as the default |
+With a `#map` element that has a height, set `map` when constructing [`Map`](/documentation/map/) to select the view. This example uses the built-in view without a basemap:
 
-The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `cartesian` and `globe`.
+```typescript
+import { Map } from &#39;@antv/l7&#39;;
 
-## Set a background without a basemap
-
-The `none` canvas is transparent by default. Set `backgroundColor` to a hex color or a 0–1 RGBA tuple to fill the canvas and include the color in exported PNGs. Use container CSS for a page-only background; CSS backgrounds are not exported.
-
-```javascript
-const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39;, backgroundColor: &#39;#20242b&#39; } });
+const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39; } });
+await map.ready;
 ```
 
-## Draw a floor plan with planar coordinates
+## Choose a view or provider
 
-```javascript
+| `map` input | Use it for | Example and configuration |
+| --- | --- | --- |
+| `{ type: &#39;none&#39; }` or omit `map` | Show only L7 layers on Web Mercator | [No basemap](/documentation/basemaps/configuration/#no-basemap-mercator) |
+| `{ type: &#39;cartesian&#39; }` | Draw a floor plan or other local XY data | [Cartesian view](/documentation/basemaps/configuration/#cartesian-view) |
+| `{ type: &#39;globe&#39; }` | Show geographic data on a sphere | [Globe view](/documentation/basemaps/configuration/#globe-view) |
+| An SDK instance or a factory | Add streets, imagery or terrain | [Connect or reuse an SDK map](#connect-or-reuse-an-sdk-map) |
+| A `CameraProvider` | Use an application-managed camera | [Custom CameraProvider](#custom-cameraprovider) |
+
+If an image or tile set is data you want to style, reorder or hide as part of the visualization, use an L7 [layer](/documentation/layers/) rather than putting it in the SDK style.
+
+## Connect or reuse an SDK map
+
+- **China compliance**: [Tianditu](/documentation/basemaps/configuration/#tianditu) (via MapLibre), [AMap](/documentation/basemaps/configuration/#amap), [Baidu Maps](/documentation/basemaps/configuration/#baidu-maps), and [Tencent Maps](/documentation/basemaps/configuration/#tencent-maps).
+- **Other SDKs**: [MapLibre](/documentation/basemaps/configuration/#maplibre-gl), [Mapbox](/documentation/basemaps/configuration/#mapbox-gl-js), and [Google Maps](/documentation/basemaps/configuration/#google-maps).
+
+The China compliance label identifies domestic basemap services, not a compliance determination for your application. Before public display, check service terms and attribution and confirm any map review and approval-number requirements under the [Regulations on Map Management](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html).
+
+Install `maplibre-gl` to try this with a public demo style. No key is required:
+
+```typescript
 import { Map } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+import &#39;maplibre-gl/dist/maplibre-gl.css&#39;;
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: { type: &#39;cartesian&#39;, maxBounds: [[0, 0], [600, 400]], metersPerUnit: 0.02 },
+  map: (container) =&gt; new MapLibreMap({ container, style: &#39;https://demotiles.maplibre.org/style.json&#39; }),
 });
-
 await map.ready;
-map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 ```
 
-Use `[x, y]` for [GeoJSON overlays](/documentation/data/). At `zoom: 0` one world unit is one CSS pixel, and each zoom step doubles the scale. Negative zoom levels let you fit larger plans.
+The factory receives L7&#39;s container and can return a Promise. For an already mounted SDK map, use `new Map({ map: existingMap })`; L7 uses its container.
 
-Use a `bitmap` layer with `bounds: [minX, minY, maxX, maxY]` to place a floor plan image. Its dimensions in pixels and its world bounds are independent. To align top-left-origin image annotations `[u, v]` with the image, map them to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`. Pass the plan extent to `fitBounds` to frame it. Use `maxBounds` to limit where the camera center can move.
+Read `map.instance` after `await map.ready` to access the SDK instance. The app manages SDK credentials, attribution, styles, gestures and lifecycle. To remove both maps, call `map.destroy()` first, then the SDK&#39;s teardown method. Match data coordinates to the SDK before overlaying layers.
 
-Omit `metersPerUnit` for arbitrary local units. Set it to a positive number to enable the physical scale bar and convert metre-based layer heights and offsets to world units. To migrate V2 SIMPLE data, pass the original XY coordinates directly and use `fitBounds` to restore the framing. Geographic XYZ, MVT and DEM tile grids require a geographic view.
+## Custom CameraProvider
 
-## Keep a fixed longitude range
+Keep L7 synchronized with a camera managed by your application. Use this for a custom renderer or view controller when you already have a camera and do not need an SDK adapter.
 
-By default, `none` projects longitude to the nearest world copy. For a fixed world map, set `wrapLongitude: false` and split geometries that cross the antimeridian at ±180°. This option applies to `none`.
+**Minimal example**
 
-```javascript
-const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39;, wrapLongitude: false } });
+```typescript
+import { Map, type CameraProvider, type CameraState } from &#39;@antv/l7&#39;;
+
+let camera: CameraState = { longitude: 120.148, latitude: 30.249, zoom: 12, bearing: 0, pitch: 0 };
+const listeners = new Set&lt;(state: CameraState) =&gt; void&gt;();
+const provider: CameraProvider = {
+  getCameraState: () =&gt; camera,
+  onCameraChange: (listener) =&gt; { listeners.add(listener); },
+  offCameraChange: (listener) =&gt; { listeners.delete(listener); },
+  setCameraState(patch) {
+    camera = { ...camera, ...patch };
+    for (const listener of listeners) listener(camera);
+  },
+};
+const customMap = new Map({ container: &#39;map&#39;, map: provider });
+await customMap.ready;
 ```
 
-In standalone views, drag with the primary mouse button or one finger to pan. Right-drag or Ctrl-drag to rotate and tilt. Use the wheel or double-click to zoom. On touchscreens, pinch to zoom, twist to rotate, slide two fingers vertically together to tilt, or double-tap to zoom.
+**Configuration**
 
-Set `interactive: false` in the `map` configuration to disable all gestures. To disable individual gestures, set `dragPan`, `dragRotate`, `scrollZoom`, `doubleClickZoom`, `touchZoomRotate`, or `touchPitch` to `false`. `doubleClickZoom` covers mouse double-clicks and touch double-taps.
+Pass the provider object as `map` and supply a separate L7 `container`.
 
-Set `cooperativeGestures: true` on scrollable pages to keep unmodified wheel scrolling and one-finger swipes available to the page. Hold Ctrl or ⌘ to zoom with the wheel, or use two fingers to drag the map on touchscreens. Add `data-l7-no-gesture` to a custom overlay, such as a playback panel, to keep its input separate from map gestures.
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `getCameraState` | `() =&gt; CameraState` | - | Required. Returns the current camera state. |
+| `onCameraChange` | `(callback: (state: CameraState) =&gt; void) =&gt; void` | - | Required. Subscribe to camera changes. |
+| `offCameraChange` | `(callback: (state: CameraState) =&gt; void) =&gt; void` | - | Required. Unsubscribe the same callback. |
+| `setCameraState` | `(patch: Partial&lt;CameraState&gt;) =&gt; void` | - | Optional. Required for L7 setters and built-in camera buttons. Notify listeners after writing. |
+| `createViewport` | `NonNullable&lt;CameraProvider[&#39;createViewport&#39;]&gt;` | - | Optional. Receives `(width, height, dpr)`, with width and height in physical pixels. Returns a viewport with projection methods, `zoom`, `viewProjectionMatrix`, `centerWorld`, and `unitsPerMeter`. Omit it to use L7&#39;s default Web Mercator viewport. |
+| `getCanvas` | `() =&gt; HTMLCanvasElement \| undefined` | - | Optional. Supplies a readable basemap canvas for PNG export. |
+| `destroy` | `() =&gt; void` | - | Optional. Dispose a caller-owned provider in your app; L7 does not call this hook for a provider passed to `Map`. |
 
-To add streets and labels, see [basemap providers](/documentation/basemaps/providers/). To set the view or convert a point to pixels, see [camera and coordinate conversion](/documentation/basemaps/camera/).
-
-Try the [floor plan](/examples/floor-plan/) and [interactive globe](/examples/globe/) examples.</textarea>
+The app owns the provider. Notify subscribed listeners whenever the camera changes. See [Map](/documentation/map/#getcamera) for the camera fields.</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#choose-a-view">Choose a view</a><a href="#set-a-background-without-a-basemap">Set a background without a basemap</a><a href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a><a href="#keep-a-fixed-longitude-range">Keep a fixed longitude range</a>
+        <a href="#minimal-example">Minimal example</a><a href="#choose-a-view-or-provider">Choose a view or provider</a><a href="#connect-or-reuse-an-sdk-map">Connect or reuse an SDK map</a><a href="#custom-cameraprovider">Custom CameraProvider</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

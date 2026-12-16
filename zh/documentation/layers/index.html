@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>图层总览 · L7 3.0 文档</title>
-  <meta name="description" content="一个图层负责绘制一种表达。同一份站点数据可以加成散点，也可以在另一个图层里画成热力图。">
+  <meta name="description" content="比较 L7 的 22 种内置图层，按绘制目标选择点、线、面、热力图、矢量瓦片或地形等图层。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/layers/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/">
@@ -17,19 +17,19 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="图层总览 · L7 3.0 文档">
-  <meta property="og:description" content="一个图层负责绘制一种表达。同一份站点数据可以加成散点，也可以在另一个图层里画成热力图。">
+  <meta property="og:description" content="比较 L7 的 22 种内置图层，按绘制目标选择点、线、面、热力图、矢量瓦片或地形等图层。">
   <meta property="og:url" content="https://l7.antv.vision/zh/documentation/layers/">
   <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta property="og:image:alt" content="使用 AntV L7 渲染的交互式地球">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="图层总览 · L7 3.0 文档">
-  <meta name="twitter:description" content="一个图层负责绘制一种表达。同一份站点数据可以加成散点，也可以在另一个图层里画成热力图。">
+  <meta name="twitter:description" content="比较 L7 的 22 种内置图层，按绘制目标选择点、线、面、热力图、矢量瓦片或地形等图层。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="使用 AntV L7 渲染的交互式地球">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"图层总览","item":"https://l7.antv.vision/zh/documentation/layers/"}]}</script>
-  <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
-  <script type="module" crossorigin src="/assets/docs-HEV99pEN.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/docs-NVn8VFzK.css">
+  <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
+  <script type="module" crossorigin src="/assets/docs-B4RQ5M9T.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-BRVMlA2L.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -44,7 +44,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
     <img src="/antv.svg" width="38" height="34" alt="" />
     <span>L7</span>
   </a>
-        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
         <div class="header-actions">
           <a class="header-icon" href="/documentation/layers/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -60,7 +60,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
           </a>
           <details class="mobile-nav">
             <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
-            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
           </details>
           <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
         </div>
@@ -68,106 +68,229 @@ gtag('config', 'G-VNKSY21YXT');</script>
     </header>
   <details class="docs-mobile-nav">
     <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
-    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/" aria-current="page">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/" aria-current="page">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
   </details>
   <div class="docs-layout">
     <aside class="docs-sidebar">
       <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
-      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/" aria-current="page">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/" aria-current="page">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
       <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
     </aside>
     <main class="docs-main" id="docs-content">
       <div class="docs-page-toolbar">
         <div class="docs-eyebrow">图层</div>
-        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <h1>图层总览</h1>
-      <p class="docs-description">一个图层负责绘制一种表达。同一份站点数据可以加成散点，也可以在另一个图层里画成热力图。</p>
+      <p class="docs-description">比较 L7 的 22 种内置图层，按绘制目标选择点、线、面、热力图、矢量瓦片或地形等图层。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#选择图层">选择图层</a><a href="#添加-更新和移除">添加、更新和移除</a></nav>
+        <nav aria-label="本页内容"><a href="#选择图层">选择图层</a><a href="#使用图层">使用图层</a></nav>
       </details>
       <article class="docs-prose"><h2 id="选择图层"><a class="docs-heading-link" href="#选择图层">选择图层</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
-<th>我想绘制</th>
-<th><code>type</code></th>
-<th>指南</th>
+<th>图层</th>
+<th>绘制内容</th>
+<th>使用场景</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>位置、道路、航线、区域</td>
-<td><code>point</code>、<code>line</code>、<code>arc</code>、<code>polygon</code></td>
-<td><a href="/zh/documentation/layers/vector/">点线面与标注</a></td>
+<td><a href="/zh/documentation/layers/configuration/#point"><code>point</code></a></td>
+<td>固定屏幕尺寸的点标记</td>
+<td>标记门店、站点或观测位置</td>
 </tr>
 <tr>
-<td>图标、文字、区域遮罩</td>
-<td><code>icon</code>、<code>text</code>、<code>mask</code></td>
-<td><a href="/zh/documentation/layers/vector/">点线面与标注</a></td>
+<td><a href="/zh/documentation/layers/configuration/#line"><code>line</code></a></td>
+<td>实线或虚线路径</td>
+<td>绘制道路、河流或沿已知坐标经过的路线</td>
 </tr>
 <tr>
-<td>密度、格网统计、缩放聚类</td>
-<td><code>heatmap</code>、<code>grid</code>、<code>hexagon</code>、<code>cluster</code></td>
-<td><a href="/zh/documentation/layers/aggregation/">空间聚合</a></td>
+<td><a href="/zh/documentation/layers/configuration/#arc"><code>arc</code></a></td>
+<td>可带高度的大圆弧线</td>
+<td>展示跨洲航线和远距离流向</td>
 </tr>
 <tr>
-<td>单张影像、栅格和矢量瓦片、遥感影像</td>
-<td><code>bitmap</code>、<code>raster-tile</code>、<code>mvt</code>、<code>cog</code></td>
-<td><a href="/zh/documentation/layers/imagery/">影像与瓦片</a></td>
+<td><a href="/zh/documentation/layers/configuration/#polygon"><code>polygon</code></a></td>
+<td>填充区域或拉伸后的立体区域</td>
+<td>展示行政区、土地利用或建筑轮廓</td>
 </tr>
 <tr>
-<td>统计柱、地形、模型、点云</td>
-<td><code>column</code>、<code>terrain</code>、<code>terrain-tile</code>、<code>model</code>、<code>point-cloud</code></td>
-<td><a href="/zh/documentation/layers/3d/">三维图层</a></td>
+<td><a href="/zh/documentation/layers/configuration/#icon"><code>icon</code></a></td>
+<td>放在点位上的图片符号</td>
+<td>区分设施、交通站点等类别</td>
 </tr>
 <tr>
-<td>时间轨迹和风场</td>
-<td><code>trips</code>、<code>wind</code></td>
-<td><a href="/zh/documentation/layers/animation/">轨迹与风场</a></td>
+<td><a href="/zh/documentation/layers/configuration/#text"><code>text</code></a></td>
+<td>点位或路径上的文字</td>
+<td>标注地名、道路名，并减少文字重叠</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#mask"><code>mask</code></a></td>
+<td>区域裁剪或外部遮盖</td>
+<td>限定分析范围或突出选中的区域</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#heatmap"><code>heatmap</code></a></td>
+<td>连续的密度色带</td>
+<td>不逐点展示，直接观察活动热点</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#grid"><code>grid</code></a></td>
+<td>按点数或权重统计的方格</td>
+<td>按规则方格比较数量或权重</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#hexagon"><code>hexagon</code></a></td>
+<td>按点数或权重统计的六边形</td>
+<td>用六边形网格比较空间聚合结果</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#cluster"><code>cluster</code></a></td>
+<td>随缩放变化的邻近点簇</td>
+<td>密集点位在缩小时聚合，放大后查看细节</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#bitmap"><code>bitmap</code></a></td>
+<td>一张按范围或角点定位的图片</td>
+<td>叠加室内图、扫描地图或单张影像</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#raster-tile"><code>raster-tile</code></a></td>
+<td>XYZ 栅格影像瓦片</td>
+<td>分块加载大范围影像或专题栅格数据</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#mvt"><code>mvt</code></a></td>
+<td>矢量瓦片中的点、线和面</td>
+<td>对大规模分块要素单独设样式或拾取</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#cog"><code>cog</code></a></td>
+<td>COG 影像和波段计算结果</td>
+<td>展示遥感影像、计算波段或查询像元</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#column"><code>column</code></a></td>
+<td>点位上的三维柱体</td>
+<td>用柱高比较各地点的数值</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#terrain"><code>terrain</code></a></td>
+<td>由单个高程数据集生成的地形</td>
+<td>展示局部高程网格或 DEM 文件的起伏</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#terrain-tile"><code>terrain-tile</code></a></td>
+<td>由高程瓦片拼接的地形</td>
+<td>按缩放浏览大范围地形</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#model"><code>model</code></a></td>
+<td>锚定在地图位置的三维模型</td>
+<td>放置建筑、车辆或 glTF 模型</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#point-cloud"><code>point-cloud</code></a></td>
+<td>独立的三维采样点</td>
+<td>直接展示激光雷达测量或点云扫描结果</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#trips"><code>trips</code></a></td>
+<td>沿时间戳路径移动的尾迹</td>
+<td>回放车辆行程或其他带时间的移动轨迹</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#wind"><code>wind</code></a></td>
+<td>在风场中运动的粒子</td>
+<td>展示区域内不同位置的风向和风速</td>
 </tr>
 </tbody></table>
-</div><h2 id="添加-更新和移除"><a class="docs-heading-link" href="#添加-更新和移除">添加、更新和移除</a></h2><p>在<a href="/zh/documentation/quickstart/">快速开始</a>中，<code>map.addLayer(config)</code> 接收包含唯一 <code>id</code> 和 <code>type</code> 的配置。每种图层有自己的数据和样式选项，例如点的 <code>radius</code>、图片的 <code>image</code>。图层按添加顺序构建，绘制时 <code>zIndex</code> 越大越靠上，同值时后添加的图层靠上。参见<a href="/zh/examples/layer-order-zoom/">图层顺序与缩放示例</a>。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { radius: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, opacity: </span><span style="color:#005CC5">0.75</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span></code></pre></div><p><code>visible</code> 默认是 <code>true</code>，<code>opacity</code> 默认是 <code>1</code>。隐藏的图层不参与渲染或拾取。要替换数据，可以用 <code>await map.setData(&#39;places&#39;, nextData)</code>；如果数据入口是 <code>image</code>，用 <code>updateLayer</code> 更新它。更新会重新构建图层，成功后在原位置替换实例，所以请以更新方法的返回值为准。完全移除时调用 <code>map.removeLayer(&#39;places&#39;)</code>。</p>
-<p>你也可以通过实例形式添加图层。两种形式的更新方式见<a href="/zh/api/layers/">图层 API</a>。想用同一图层按字段绘制不同样式，可继续看<a href="/zh/documentation/layers/style/">数据驱动样式</a>。</p>
+</div><h2 id="使用图层"><a class="docs-heading-link" href="#使用图层">使用图层</a></h2><p>沿用<a href="/zh/documentation/quickstart/">快速开始</a>创建的 <code>map</code>，用 <code>map.addLayer({ id, type, ...options })</code> 在西湖位置绘制一个点。每个图层的 <code>id</code> 在同一张地图内必须唯一。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'west-lake'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: {</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    features: [{</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">      properties: {},</span></span>
+<span class="line"><span style="color:#24292E">    }],</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><ul>
+<li><a href="/zh/documentation/layers/configuration/">图层配置</a>：按类型查最简案例、完整配置和专属方法。</li>
+<li><a href="/zh/documentation/map/#map-%E4%B8%8A%E7%9A%84%E5%9B%BE%E5%B1%82%E6%96%B9%E6%B3%95">Map 上的图层方法</a>：添加、查找、更新、拾取和移除图层。</li>
+<li><a href="/zh/documentation/layers/style/">数据驱动样式</a>：将数据字段映射为视觉属性。</li>
+<li><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a>：响应指针命中的要素。</li>
+<li><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a>：用 JSON 保存和恢复图层。</li>
+</ul>
 </article>
-      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
-      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/basemaps/camera/"><span>上一页</span><strong>相机与坐标转换</strong></a><a href="/zh/documentation/layers/style/" class="docs-next"><span>下一页</span><strong>数据驱动样式</strong></a></nav>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/data/china-city-coordinates/"><span>上一页</span><strong>中国城市经纬度（示例数据）</strong></a><a href="/zh/documentation/layers/configuration/" class="docs-next"><span>下一页</span><strong>图层配置</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># 图层总览
 
-一个图层负责绘制一种表达。同一份站点数据可以加成散点，也可以在另一个图层里画成热力图。
+比较 L7 的 22 种内置图层，按绘制目标选择点、线、面、热力图、矢量瓦片或地形等图层。
 
 ## 选择图层
 
-| 我想绘制 | `type` | 指南 |
+| 图层 | 绘制内容 | 使用场景 |
 | --- | --- | --- |
-| 位置、道路、航线、区域 | `point`、`line`、`arc`、`polygon` | [点线面与标注](/documentation/layers/vector/) |
-| 图标、文字、区域遮罩 | `icon`、`text`、`mask` | [点线面与标注](/documentation/layers/vector/) |
-| 密度、格网统计、缩放聚类 | `heatmap`、`grid`、`hexagon`、`cluster` | [空间聚合](/documentation/layers/aggregation/) |
-| 单张影像、栅格和矢量瓦片、遥感影像 | `bitmap`、`raster-tile`、`mvt`、`cog` | [影像与瓦片](/documentation/layers/imagery/) |
-| 统计柱、地形、模型、点云 | `column`、`terrain`、`terrain-tile`、`model`、`point-cloud` | [三维图层](/documentation/layers/3d/) |
-| 时间轨迹和风场 | `trips`、`wind` | [轨迹与风场](/documentation/layers/animation/) |
+| [`point`](/documentation/layers/configuration/#point) | 固定屏幕尺寸的点标记 | 标记门店、站点或观测位置 |
+| [`line`](/documentation/layers/configuration/#line) | 实线或虚线路径 | 绘制道路、河流或沿已知坐标经过的路线 |
+| [`arc`](/documentation/layers/configuration/#arc) | 可带高度的大圆弧线 | 展示跨洲航线和远距离流向 |
+| [`polygon`](/documentation/layers/configuration/#polygon) | 填充区域或拉伸后的立体区域 | 展示行政区、土地利用或建筑轮廓 |
+| [`icon`](/documentation/layers/configuration/#icon) | 放在点位上的图片符号 | 区分设施、交通站点等类别 |
+| [`text`](/documentation/layers/configuration/#text) | 点位或路径上的文字 | 标注地名、道路名，并减少文字重叠 |
+| [`mask`](/documentation/layers/configuration/#mask) | 区域裁剪或外部遮盖 | 限定分析范围或突出选中的区域 |
+| [`heatmap`](/documentation/layers/configuration/#heatmap) | 连续的密度色带 | 不逐点展示，直接观察活动热点 |
+| [`grid`](/documentation/layers/configuration/#grid) | 按点数或权重统计的方格 | 按规则方格比较数量或权重 |
+| [`hexagon`](/documentation/layers/configuration/#hexagon) | 按点数或权重统计的六边形 | 用六边形网格比较空间聚合结果 |
+| [`cluster`](/documentation/layers/configuration/#cluster) | 随缩放变化的邻近点簇 | 密集点位在缩小时聚合，放大后查看细节 |
+| [`bitmap`](/documentation/layers/configuration/#bitmap) | 一张按范围或角点定位的图片 | 叠加室内图、扫描地图或单张影像 |
+| [`raster-tile`](/documentation/layers/configuration/#raster-tile) | XYZ 栅格影像瓦片 | 分块加载大范围影像或专题栅格数据 |
+| [`mvt`](/documentation/layers/configuration/#mvt) | 矢量瓦片中的点、线和面 | 对大规模分块要素单独设样式或拾取 |
+| [`cog`](/documentation/layers/configuration/#cog) | COG 影像和波段计算结果 | 展示遥感影像、计算波段或查询像元 |
+| [`column`](/documentation/layers/configuration/#column) | 点位上的三维柱体 | 用柱高比较各地点的数值 |
+| [`terrain`](/documentation/layers/configuration/#terrain) | 由单个高程数据集生成的地形 | 展示局部高程网格或 DEM 文件的起伏 |
+| [`terrain-tile`](/documentation/layers/configuration/#terrain-tile) | 由高程瓦片拼接的地形 | 按缩放浏览大范围地形 |
+| [`model`](/documentation/layers/configuration/#model) | 锚定在地图位置的三维模型 | 放置建筑、车辆或 glTF 模型 |
+| [`point-cloud`](/documentation/layers/configuration/#point-cloud) | 独立的三维采样点 | 直接展示激光雷达测量或点云扫描结果 |
+| [`trips`](/documentation/layers/configuration/#trips) | 沿时间戳路径移动的尾迹 | 回放车辆行程或其他带时间的移动轨迹 |
+| [`wind`](/documentation/layers/configuration/#wind) | 在风场中运动的粒子 | 展示区域内不同位置的风向和风速 |
 
-## 添加、更新和移除
+## 使用图层
 
-在[快速开始](/documentation/quickstart/)中，`map.addLayer(config)` 接收包含唯一 `id` 和 `type` 的配置。每种图层有自己的数据和样式选项，例如点的 `radius`、图片的 `image`。图层按添加顺序构建，绘制时 `zIndex` 越大越靠上，同值时后添加的图层靠上。参见[图层顺序与缩放示例](/examples/layer-order-zoom/)。
+沿用[快速开始](/documentation/quickstart/)创建的 `map`，用 `map.addLayer({ id, type, ...options })` 在西湖位置绘制一个点。每个图层的 `id` 在同一张地图内必须唯一。
 
-```javascript
-await map.updateLayer(&#39;places&#39;, { radius: 12, opacity: 0.75 });
-await map.updateLayer(&#39;places&#39;, { visible: false });
-await map.updateLayer(&#39;places&#39;, { visible: true });
+```typescript
+await map.addLayer({
+  id: &#39;west-lake&#39;,
+  type: &#39;point&#39;,
+  data: {
+    type: &#39;FeatureCollection&#39;,
+    features: [{
+      type: &#39;Feature&#39;,
+      geometry: { type: &#39;Point&#39;, coordinates: [120.148, 30.249] },
+      properties: {},
+    }],
+  },
+});
 ```
 
-`visible` 默认是 `true`，`opacity` 默认是 `1`。隐藏的图层不参与渲染或拾取。要替换数据，可以用 `await map.setData(&#39;places&#39;, nextData)`；如果数据入口是 `image`，用 `updateLayer` 更新它。更新会重新构建图层，成功后在原位置替换实例，所以请以更新方法的返回值为准。完全移除时调用 `map.removeLayer(&#39;places&#39;)`。
-
-你也可以通过实例形式添加图层。两种形式的更新方式见[图层 API](/api/layers/)。想用同一图层按字段绘制不同样式，可继续看[数据驱动样式](/documentation/layers/style/)。</textarea>
+- [图层配置](/documentation/layers/configuration/)：按类型查最简案例、完整配置和专属方法。
+- [Map 上的图层方法](/documentation/map/#map-上的图层方法)：添加、查找、更新、拾取和移除图层。
+- [数据驱动样式](/documentation/layers/style/)：将数据字段映射为视觉属性。
+- [拾取与图层交互](/documentation/advanced/picking/)：响应指针命中的要素。
+- [可序列化图层](/documentation/advanced/layer-spec/)：用 JSON 保存和恢复图层。</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#选择图层">选择图层</a><a href="#添加-更新和移除">添加、更新和移除</a>
+        <a href="#选择图层">选择图层</a><a href="#使用图层">使用图层</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

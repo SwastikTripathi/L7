@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
-  <title>地图组件 · L7 3.0 文档</title>
-  <meta name="description" content="map.addComponent(config) 支持三种组件：控件（control）、弹窗（popup）和比例尺（scale）。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
+  <title>组件总览 · L7 3.0 文档</title>
+  <meta name="description" content="组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/components/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/">
@@ -16,20 +16,20 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="地图组件 · L7 3.0 文档">
-  <meta property="og:description" content="map.addComponent(config) 支持三种组件：控件（control）、弹窗（popup）和比例尺（scale）。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
+  <meta property="og:title" content="组件总览 · L7 3.0 文档">
+  <meta property="og:description" content="组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。">
   <meta property="og:url" content="https://l7.antv.vision/zh/documentation/components/">
   <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta property="og:image:alt" content="使用 AntV L7 渲染的交互式地球">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="地图组件 · L7 3.0 文档">
-  <meta name="twitter:description" content="map.addComponent(config) 支持三种组件：控件（control）、弹窗（popup）和比例尺（scale）。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
+  <meta name="twitter:title" content="组件总览 · L7 3.0 文档">
+  <meta name="twitter:description" content="组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="使用 AntV L7 渲染的交互式地球">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"地图组件","item":"https://l7.antv.vision/zh/documentation/components/"}]}</script>
-  <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
-  <script type="module" crossorigin src="/assets/docs-HEV99pEN.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/docs-NVn8VFzK.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"组件总览","item":"https://l7.antv.vision/zh/documentation/components/"}]}</script>
+  <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
+  <script type="module" crossorigin src="/assets/docs-B4RQ5M9T.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-BRVMlA2L.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -44,7 +44,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
     <img src="/antv.svg" width="38" height="34" alt="" />
     <span>L7</span>
   </a>
-        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
         <div class="header-actions">
           <a class="header-icon" href="/documentation/components/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -60,7 +60,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
           </a>
           <details class="mobile-nav">
             <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
-            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
           </details>
           <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
         </div>
@@ -68,122 +68,95 @@ gtag('config', 'G-VNKSY21YXT');</script>
     </header>
   <details class="docs-mobile-nav">
     <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
-    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
   </details>
   <div class="docs-layout">
     <aside class="docs-sidebar">
       <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
-      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
       <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
     </aside>
     <main class="docs-main" id="docs-content">
       <div class="docs-page-toolbar">
         <div class="docs-eyebrow">组件</div>
-        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/components.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <h1>地图组件</h1>
-      <p class="docs-description"><code>map.addComponent(config)</code> 支持三种组件：控件（<code>control</code>）、弹窗（<code>popup</code>）和比例尺（<code>scale</code>）。组件是地图上的 DOM 元素，有独立的 <code>id</code>，可随时更新或移除。</p>
+      <h1>组件总览</h1>
+      <p class="docs-description">组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#缩放与重置按钮">缩放与重置按钮</a><a href="#显示弹窗">显示弹窗</a><a href="#添加比例尺">添加比例尺</a><a href="#更新与移除">更新与移除</a></nav>
+        <nav aria-label="本页内容"><a href="#选择组件">选择组件</a><a href="#使用组件">使用组件</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="缩放与重置按钮"><a class="docs-heading-link" href="#缩放与重置按钮">缩放与重置按钮</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+      <article class="docs-prose"><h2 id="选择组件"><a class="docs-heading-link" href="#选择组件">选择组件</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>显示内容</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/zh/documentation/components/configuration/#control"><code>control</code></a></td>
+<td>缩放、复位或自定义按钮</td>
+<td>给地图提供常用操作入口</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/components/configuration/#popup"><code>popup</code></a></td>
+<td>锚定到地图坐标的文本或 DOM 内容</td>
+<td>展示地标信息或被点击要素的详情</td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/components/configuration/#scale"><code>scale</code></a></td>
+<td>屏幕长度代表的实际距离</td>
+<td>帮助读者判断地图上的距离</td>
+</tr>
+</tbody></table>
+</div><h2 id="使用组件"><a class="docs-heading-link" href="#使用组件">使用组件</a></h2><p>沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。在右上角放两组按钮：一组缩放，一组复位。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  position: </span><span style="color:#032F62">'right-top'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  offsetX: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  buttons: [[</span><span style="color:#032F62">'zoom-in'</span><span style="color:#24292E">, </span><span style="color:#032F62">'zoom-out'</span><span style="color:#24292E">], [</span><span style="color:#032F62">'reset-view'</span><span style="color:#24292E">]],</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>buttons</code> 可以是一组按钮，也可以是多组。默认显示放大和缩小，每次改变一级。<code>reset-view</code> 恢复 L7 初始化完成时的视角。自定义按钮用 <code>{ id, label, icon, onClick }</code>，其中 <code>icon</code> 可以是文字或 DOM 元素，回调收到 <code>{ map, event }</code>。</p>
-<p>默认位置为 <code>top-right</code>。用 <code>left</code> 或 <code>right</code> 开头的位置时按钮纵向排列，用 <code>top</code> 或 <code>bottom</code> 开头时横向排列。偏移量使用 CSS 像素，向右、向下为正。全部位置见 <a href="/zh/api/components/">组件 API</a>。</p>
-<h2 id="显示弹窗"><a class="docs-heading-link" href="#显示弹窗">显示弹窗</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
-<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'popup'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
-<span class="line"><span style="color:#24292E">  content: </span><span style="color:#032F62">'西湖'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  closeButton: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>弹窗跟随 <code>coordinates</code> 对应的地图位置。关闭按钮会隐藏弹窗，保留它的 ID 和配置。之后可用 <code>await map.updateComponent(&#39;place-popup&#39;, { visible: true })</code> 重新打开。字符串按纯文本显示。需要图片、链接或按钮时，传入组装好的 <code>HTMLElement</code>。点击图层后打开弹窗的例子见<a href="/zh/documentation/advanced/picking/">拾取</a>。</p>
-<h2 id="添加比例尺"><a class="docs-heading-link" href="#添加比例尺">添加比例尺</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
-<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'distance'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'scale'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  position: </span><span style="color:#032F62">'bottom-left'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  offsetX: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  unit: </span><span style="color:#032F62">'metric'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  maxWidth: </span><span style="color:#005CC5">100</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>metric</code> 显示米或千米，<code>imperial</code> 显示英尺或英里。比例尺根据当前视角更新。<code>cartesian</code> 视图配置 <code>metersPerUnit</code> 后显示比例尺。<code>maxWidth</code> 表示比例尺的最大 CSS 像素长度，纵向时限制高度。</p>
-<h2 id="更新与移除"><a class="docs-heading-link" href="#更新与移除">更新与移除</a></h2><p><code>addComponent</code> 会等待地图就绪。用 <code>getComponent(id)</code> 查找组件，<code>updateComponent(id, patch)</code> 修改可更新字段，<code>removeComponent(id)</code> 将其从地图移除。调用 <code>map.destroy()</code> 时，地图会移除所有组件。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">removeComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">);</span></span></code></pre></div></article>
-      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/components.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
-      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/layers/animation/"><span>上一页</span><strong>轨迹与风场</strong></a><a href="/zh/documentation/advanced/picking/" class="docs-next"><span>下一页</span><strong>拾取与图层交互</strong></a></nav>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><ul>
+<li><a href="/zh/documentation/components/configuration/">组件配置</a>：按类型查最简案例、配置和默认值。</li>
+<li><a href="/zh/documentation/map/#map-%E4%B8%8A%E7%9A%84%E7%BB%84%E4%BB%B6%E6%96%B9%E6%B3%95">Map 上的组件方法</a>：按 ID 添加、查询、更新和移除组件。</li>
+</ul>
+</article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/layers/style/"><span>上一页</span><strong>数据驱动样式</strong></a><a href="/zh/documentation/components/configuration/" class="docs-next"><span>下一页</span><strong>组件配置</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
-      <textarea id="docs-markdown" hidden># 地图组件
+      <textarea id="docs-markdown" hidden># 组件总览
 
-`map.addComponent(config)` 支持三种组件：控件（`control`）、弹窗（`popup`）和比例尺（`scale`）。组件是地图上的 DOM 元素，有独立的 `id`，可随时更新或移除。
+组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。
 
-## 缩放与重置按钮
+## 选择组件
 
-```javascript
+| 组件 | 显示内容 | 使用场景 |
+| --- | --- | --- |
+| [`control`](/documentation/components/configuration/#control) | 缩放、复位或自定义按钮 | 给地图提供常用操作入口 |
+| [`popup`](/documentation/components/configuration/#popup) | 锚定到地图坐标的文本或 DOM 内容 | 展示地标信息或被点击要素的详情 |
+| [`scale`](/documentation/components/configuration/#scale) | 屏幕长度代表的实际距离 | 帮助读者判断地图上的距离 |
+
+## 使用组件
+
+沿用[快速开始](/documentation/quickstart/)中的 `map`。在右上角放两组按钮：一组缩放，一组复位。
+
+```typescript
 await map.addComponent({
   id: &#39;navigation&#39;,
   type: &#39;control&#39;,
-  position: &#39;right-top&#39;,
-  offsetX: -12,
-  offsetY: 12,
   buttons: [[&#39;zoom-in&#39;, &#39;zoom-out&#39;], [&#39;reset-view&#39;]],
 });
 ```
 
-`buttons` 可以是一组按钮，也可以是多组。默认显示放大和缩小，每次改变一级。`reset-view` 恢复 L7 初始化完成时的视角。自定义按钮用 `{ id, label, icon, onClick }`，其中 `icon` 可以是文字或 DOM 元素，回调收到 `{ map, event }`。
-
-默认位置为 `top-right`。用 `left` 或 `right` 开头的位置时按钮纵向排列，用 `top` 或 `bottom` 开头时横向排列。偏移量使用 CSS 像素，向右、向下为正。全部位置见 [组件 API](/api/components/)。
-
-## 显示弹窗
-
-```javascript
-await map.addComponent({
-  id: &#39;place-popup&#39;,
-  type: &#39;popup&#39;,
-  coordinates: [120.148, 30.249],
-  content: &#39;西湖&#39;,
-  offsetY: -12,
-  closeButton: true,
-});
-```
-
-弹窗跟随 `coordinates` 对应的地图位置。关闭按钮会隐藏弹窗，保留它的 ID 和配置。之后可用 `await map.updateComponent(&#39;place-popup&#39;, { visible: true })` 重新打开。字符串按纯文本显示。需要图片、链接或按钮时，传入组装好的 `HTMLElement`。点击图层后打开弹窗的例子见[拾取](/documentation/advanced/picking/)。
-
-## 添加比例尺
-
-```javascript
-await map.addComponent({
-  id: &#39;distance&#39;,
-  type: &#39;scale&#39;,
-  position: &#39;bottom-left&#39;,
-  offsetX: 12,
-  offsetY: -12,
-  unit: &#39;metric&#39;,
-  maxWidth: 100,
-});
-```
-
-`metric` 显示米或千米，`imperial` 显示英尺或英里。比例尺根据当前视角更新。`cartesian` 视图配置 `metersPerUnit` 后显示比例尺。`maxWidth` 表示比例尺的最大 CSS 像素长度，纵向时限制高度。
-
-## 更新与移除
-
-`addComponent` 会等待地图就绪。用 `getComponent(id)` 查找组件，`updateComponent(id, patch)` 修改可更新字段，`removeComponent(id)` 将其从地图移除。调用 `map.destroy()` 时，地图会移除所有组件。
-
-```javascript
-await map.updateComponent(&#39;place-popup&#39;, { visible: true });
-map.removeComponent(&#39;place-popup&#39;);
-```</textarea>
+- [组件配置](/documentation/components/configuration/)：按类型查最简案例、配置和默认值。
+- [Map 上的组件方法](/documentation/map/#map-上的组件方法)：按 ID 添加、查询、更新和移除组件。</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#缩放与重置按钮">缩放与重置按钮</a><a href="#显示弹窗">显示弹窗</a><a href="#添加比例尺">添加比例尺</a><a href="#更新与移除">更新与移除</a>
+        <a href="#选择组件">选择组件</a><a href="#使用组件">使用组件</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>
