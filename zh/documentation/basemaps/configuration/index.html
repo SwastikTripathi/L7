@@ -19,13 +19,13 @@
   <meta property="og:title" content="底图配置 · L7 3.0 文档">
   <meta property="og:description" content="配置 L7 的墨卡托、平面和球面视图，或接入 MapLibre、Mapbox、天地图、高德地图、百度地图、腾讯地图和 Google 地图。">
   <meta property="og:url" content="https://l7.antv.vision/zh/documentation/basemaps/configuration/">
-  <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
-  <meta property="og:image:alt" content="使用 AntV L7 渲染的交互式地球">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="底图配置 · L7 3.0 文档">
   <meta name="twitter:description" content="配置 L7 的墨卡托、平面和球面视图，或接入 MapLibre、Mapbox、天地图、高德地图、百度地图、腾讯地图和 Google 地图。">
-  <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
-  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的交互式地球">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"底图配置","item":"https://l7.antv.vision/zh/documentation/basemaps/configuration/"}]}</script>
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/docs-B4RQ5M9T.js"></script>
@@ -88,7 +88,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">配置 L7 的墨卡托、平面和球面视图，或接入 MapLibre、Mapbox、天地图、高德地图、百度地图、腾讯地图和 Google 地图。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#无底图-墨卡托">无底图（墨卡托）</a><a href="#平面视图">平面视图</a><a href="#放置与取景" class="docs-toc-nested">放置与取景</a><a href="#地球视图">地球视图</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#天地图">天地图</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#高德地图">高德地图</a><a href="#百度地图">百度地图</a><a href="#腾讯地图">腾讯地图</a><a href="#google-地图">Google 地图</a></nav>
+        <nav aria-label="本页内容"><a href="#无底图-墨卡托">无底图（墨卡托）</a><a href="#平面视图">平面视图</a><a href="#放置与取景" class="docs-toc-nested">放置与取景</a><a href="#地球视图">地球视图</a><a href="#地球大气光环" class="docs-toc-nested">地球大气光环</a><a href="#桌面和移动端手势">桌面和移动端手势</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#天地图">天地图</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#高德地图">高德地图</a><a href="#百度地图">百度地图</a><a href="#腾讯地图">腾讯地图</a><a href="#google-地图">Google 地图</a></nav>
       </details>
       <article class="docs-prose"><p>运行案例前先设置 <code>#map</code> 容器的高度。SDK 表格只列出与 L7 接入相关的配置。实例复用和销毁顺序见<a href="/zh/documentation/basemaps/">底图总览</a>。</p>
 <h2 id="无底图-墨卡托"><a class="docs-heading-link" href="#无底图-墨卡托">无底图（墨卡托）</a></h2><p>使用没有底图的 Web 墨卡托视图。适合只展示业务图层的专题图，也适合不想依赖底图 SDK 的原型。省略 <code>map</code> 时默认进入此视图。</p>
@@ -390,6 +390,64 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>用 <a href="/zh/documentation/map/#setprojection"><code>map.setProjection</code></a> 切换到墨卡托投影，已有图层会保留。需要动画时用 <a href="/zh/documentation/map/#flyto"><code>map.flyTo</code></a>。对球体背面的点调用 <a href="/zh/documentation/map/#project"><code>map.project</code></a> 会返回 <code>null</code>。参见<a href="/zh/examples/globe/">交互地球示例</a>。</p>
+<h3 id="地球大气光环"><a class="docs-heading-link" href="#地球大气光环">地球大气光环</a></h3><p>内置 <code>globe</code> 支持从球缘平滑向外衰减的大气光环。设为 <code>atmosphere: true</code> 使用默认效果，也可以传入样式对象。省略或设为 <code>false</code> 时关闭。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'globe'</span><span style="color:#24292E">, atmosphere: { color: </span><span style="color:#032F62">'#76b8ff'</span><span style="color:#24292E">, thickness: </span><span style="color:#005CC5">0.04</span><span style="color:#24292E">, opacity: </span><span style="color:#005CC5">0.65</span><span style="color:#24292E"> } },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>thickness</code> 是光环宽度占屏幕上地球半径的比例，默认 0.04。<code>opacity</code> 是边缘透明度，默认 0.65。颜色默认 <code>#76b8ff</code>。光环随 Globe 向墨卡托投影过渡淡出。</p>
+<p>如需在布局中调整内置 <code>globe</code> 的屏幕位置，用 <code>map: { type: &#39;globe&#39;, globeOffset: [120, 0] }</code> 设置初始偏移，或用 <code>map.setCamera({ globeOffset: [0, 0] })</code> 回到画布中心。偏移以 CSS 像素计，向右、向下为正。</p>
+<h2 id="桌面和移动端手势"><a class="docs-heading-link" href="#桌面和移动端手势">桌面和移动端手势</a></h2><p><code>none</code>（无底图 Mercator）、<code>cartesian</code>（平面坐标）和 <code>globe</code>（独立地球）使用同一套手势。默认启用下表各项，可在 <code>map</code> 配置中分别设为 <code>false</code>，或用 <code>interactive: false</code> 关闭全部手势。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>桌面端</th>
+<th>移动端触屏</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dragPan</code></td>
+<td>左键拖动平移</td>
+<td>单指拖动平移，也可双指拖动</td>
+</tr>
+<tr>
+<td><code>dragRotate</code></td>
+<td>右键拖动或 Ctrl＋左键拖动旋转、倾斜</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>scrollZoom</code></td>
+<td>鼠标滚轮或触控板滚动缩放</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>doubleClickZoom</code></td>
+<td>双击放大，Shift＋双击缩小</td>
+<td>双击放大</td>
+</tr>
+<tr>
+<td><code>boxZoom</code></td>
+<td>Shift＋左键拖动框选缩放，Esc 取消</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>keyboard</code></td>
+<td>聚焦后，方向键平移，Shift＋方向键旋转或倾斜，<code>+</code>、<code>=</code>、<code>-</code> 缩放，按住 Shift 时缩放两级</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>touchZoomRotate</code></td>
+<td>—</td>
+<td>双指捏合缩放、扭转旋转</td>
+</tr>
+<tr>
+<td><code>touchPitch</code></td>
+<td>—</td>
+<td>双指平行上下滑动倾斜</td>
+</tr>
+</tbody></table>
+</div><p>在可滚动页面中设置 <code>cooperativeGestures: true</code>。普通滚动和单指滑动交给页面，Ctrl 或 ⌘＋滚动缩放地图，双指拖动平移，三指上下滑动倾斜。双指捏合和扭转仍可用。</p>
+<p>自定义播放面板等覆盖在地图上的界面可添加 <code>data-l7-no-gesture</code>，使面板上的输入不触发地图手势。外置底图实例的手势通过对应 SDK 配置。</p>
 <h2 id="maplibre-gl"><a class="docs-heading-link" href="#maplibre-gl">MapLibre GL</a></h2><p>使用 MapLibre GL 作为底图，在其地图样式上方绘制 L7 图层。适合自带样式和瓦片服务，或项目希望使用开源底图 SDK 的场景。</p>
 <p><strong>最简案例</strong></p>
 <p>安装 <code>maplibre-gl</code>。下面的公开示例样式不需要 Key。</p>
@@ -884,6 +942,40 @@ await map.ready;
 
 用 [`map.setProjection`](/documentation/map/#setprojection) 切换到墨卡托投影，已有图层会保留。需要动画时用 [`map.flyTo`](/documentation/map/#flyto)。对球体背面的点调用 [`map.project`](/documentation/map/#project) 会返回 `null`。参见[交互地球示例](/examples/globe/)。
 
+### 地球大气光环
+
+内置 `globe` 支持从球缘平滑向外衰减的大气光环。设为 `atmosphere: true` 使用默认效果，也可以传入样式对象。省略或设为 `false` 时关闭。
+
+```javascript
+const map = new Map({
+  container: &#39;map&#39;,
+  map: { type: &#39;globe&#39;, atmosphere: { color: &#39;#76b8ff&#39;, thickness: 0.04, opacity: 0.65 } },
+});
+```
+
+`thickness` 是光环宽度占屏幕上地球半径的比例，默认 0.04。`opacity` 是边缘透明度，默认 0.65。颜色默认 `#76b8ff`。光环随 Globe 向墨卡托投影过渡淡出。
+
+如需在布局中调整内置 `globe` 的屏幕位置，用 `map: { type: &#39;globe&#39;, globeOffset: [120, 0] }` 设置初始偏移，或用 `map.setCamera({ globeOffset: [0, 0] })` 回到画布中心。偏移以 CSS 像素计，向右、向下为正。
+
+## 桌面和移动端手势
+
+`none`（无底图 Mercator）、`cartesian`（平面坐标）和 `globe`（独立地球）使用同一套手势。默认启用下表各项，可在 `map` 配置中分别设为 `false`，或用 `interactive: false` 关闭全部手势。
+
+| 配置 | 桌面端 | 移动端触屏 |
+| --- | --- | --- |
+| `dragPan` | 左键拖动平移 | 单指拖动平移，也可双指拖动 |
+| `dragRotate` | 右键拖动或 Ctrl＋左键拖动旋转、倾斜 | — |
+| `scrollZoom` | 鼠标滚轮或触控板滚动缩放 | — |
+| `doubleClickZoom` | 双击放大，Shift＋双击缩小 | 双击放大 |
+| `boxZoom` | Shift＋左键拖动框选缩放，Esc 取消 | — |
+| `keyboard` | 聚焦后，方向键平移，Shift＋方向键旋转或倾斜，`+`、`=`、`-` 缩放，按住 Shift 时缩放两级 | — |
+| `touchZoomRotate` | — | 双指捏合缩放、扭转旋转 |
+| `touchPitch` | — | 双指平行上下滑动倾斜 |
+
+在可滚动页面中设置 `cooperativeGestures: true`。普通滚动和单指滑动交给页面，Ctrl 或 ⌘＋滚动缩放地图，双指拖动平移，三指上下滑动倾斜。双指捏合和扭转仍可用。
+
+自定义播放面板等覆盖在地图上的界面可添加 `data-l7-no-gesture`，使面板上的输入不触发地图手势。外置底图实例的手势通过对应 SDK 配置。
+
 ## MapLibre GL
 
 使用 MapLibre GL 作为底图，在其地图样式上方绘制 L7 图层。适合自带样式和瓦片服务，或项目希望使用开源底图 SDK 的场景。
@@ -1120,7 +1212,7 @@ await map.ready;
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#无底图-墨卡托">无底图（墨卡托）</a><a href="#平面视图">平面视图</a><a href="#放置与取景" class="docs-toc-nested">放置与取景</a><a href="#地球视图">地球视图</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#天地图">天地图</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#高德地图">高德地图</a><a href="#百度地图">百度地图</a><a href="#腾讯地图">腾讯地图</a><a href="#google-地图">Google 地图</a>
+        <a href="#无底图-墨卡托">无底图（墨卡托）</a><a href="#平面视图">平面视图</a><a href="#放置与取景" class="docs-toc-nested">放置与取景</a><a href="#地球视图">地球视图</a><a href="#地球大气光环" class="docs-toc-nested">地球大气光环</a><a href="#桌面和移动端手势">桌面和移动端手势</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#天地图">天地图</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#高德地图">高德地图</a><a href="#百度地图">百度地图</a><a href="#腾讯地图">腾讯地图</a><a href="#google-地图">Google 地图</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

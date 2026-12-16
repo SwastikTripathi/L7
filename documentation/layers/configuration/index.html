@@ -19,13 +19,13 @@
   <meta property="og:title" content="Layer configuration · L7 3.0 Docs">
   <meta property="og:description" content="Look up map.addLayer inputs, style options, defaults, and examples for points, lines, polygons, labels, tiles, terrain, and other L7 layers.">
   <meta property="og:url" content="https://l7.antv.vision/documentation/layers/configuration/">
-  <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
-  <meta property="og:image:alt" content="Interactive globe rendered with AntV L7">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Layer configuration · L7 3.0 Docs">
   <meta name="twitter:description" content="Look up map.addLayer inputs, style options, defaults, and examples for points, lines, polygons, labels, tiles, terrain, and other L7 layers.">
-  <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
-  <meta name="twitter:image:alt" content="Interactive globe rendered with AntV L7">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Layer configuration","item":"https://l7.antv.vision/documentation/layers/configuration/"}]}</script>
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/docs-B4RQ5M9T.js"></script>
@@ -88,7 +88,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Look up <code>map.addLayer</code> inputs, style options, defaults, and examples for points, lines, polygons, labels, tiles, terrain, and other L7 layers.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#point">point</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
+        <nav aria-label="On this page"><a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
       </details>
       <article class="docs-prose"><p>Use the <a href="/documentation/layers/#choose-a-layer">layer overview</a> to choose a layer. The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>.</p>
 <p><span id="accessorvalue"></span> A field typed as <code>AccessorValue&lt;T&gt;</code> accepts a plain constant <code>T</code>, a constant channel <code>{ value: T }</code>, a function <code>({ properties, index }) =&gt; value</code>, or a field channel <code>{ field, scale?, fallback? }</code>. A channel cannot contain both <code>value</code> and <code>field</code>. Constants and field channels can be serialized when their values are valid JSON. See <a href="/documentation/layers/style/">data-driven styling</a> for scale choices.</p>
@@ -161,6 +161,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Stroke color.</td>
 </tr>
 <tr>
+<td><code>glow</code></td>
+<td><code>GlowStyle</code></td>
+<td>Disabled</td>
+<td>Optional outer glow. See <a href="#outer-glow">Outer glow</a>.</td>
+</tr>
+<tr>
+<td><code>pulse</code></td>
+<td><code>{ duration: number; radiusScale?: number }</code></td>
+<td>-</td>
+<td>Optional <code>{ duration: number, radiusScale?: number }</code>. The point expands and fades each cycle. <code>duration</code> is the cycle length in milliseconds and the maximum radius is <code>radius × radiusScale</code> (defaults to twice the radius).</td>
+</tr>
+<tr>
 <td><code>visible</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
@@ -229,6 +241,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><p>For example, use <code>radius: { field: &#39;size&#39;, fallback: 5 }</code> to set point radius in CSS pixels.</p>
 <p><a href="/examples/point-major-airports/">Open the point layer example</a>.</p>
+<h3 id="outer-glow"><a class="docs-heading-link" href="#outer-glow">Outer glow</a></h3><p>Point, line, and arc layers support <code>glow: { radius: 6, color: &#39;#ffb45a&#39;, opacity: 0.6 }</code> in 2D and Globe. The radius is the distance beyond the point or stroke edge in CSS pixels and accepts a constant, field, or accessor. A radius of 0 disables glow for that feature. The color defaults to the point fill or line stroke. The opacity starts at 0.5 by default and fades to zero at the outer edge. Picking uses the original point or stroke geometry.</p>
 <h2 id="line"><a class="docs-heading-link" href="#line"><code>line</code></a></h2><p>Draw roads, boundaries, and paths with solid or dashed strokes.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -276,6 +289,36 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
 <td><code>#1890ff</code></td>
 <td>Line color.</td>
+</tr>
+<tr>
+<td><code>strokeEnd</code></td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td>-</td>
+<td>Optional end color. The stroke and its inherited glow interpolate by cumulative 3D distance in each path. Accepts a constant, field, or accessor.</td>
+</tr>
+<tr>
+<td><code>strokeAnimation</code></td>
+<td><code>{ duration: number; delay?: number }</code></td>
+<td>-</td>
+<td>Optional <code>{ duration: number, delay?: number }</code>. A highlight loops along the path. The cycle length and initial delay are in milliseconds.</td>
+</tr>
+<tr>
+<td><code>glow</code></td>
+<td><code>GlowStyle</code></td>
+<td>Disabled</td>
+<td>Optional outer glow. See <a href="#outer-glow">Outer glow</a>.</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td>The multiplier applies to path vertex elevations.</td>
+</tr>
+<tr>
+<td><code>transitions.elevationScale</code></td>
+<td><code>{ duration: number; from?: number }</code></td>
+<td>-</td>
+<td>See <a href="#column">column</a>.</td>
 </tr>
 <tr>
 <td><code>strokeDasharray</code></td>
@@ -423,6 +466,36 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
 <td><code>#1890ff</code></td>
 <td>Line color.</td>
+</tr>
+<tr>
+<td><code>strokeEnd</code></td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td>-</td>
+<td>Same as <a href="#line"><code>line</code></a>.</td>
+</tr>
+<tr>
+<td><code>strokeAnimation</code></td>
+<td><code>{ duration: number; delay?: number }</code></td>
+<td>-</td>
+<td>Same as <a href="#line"><code>line</code></a>.</td>
+</tr>
+<tr>
+<td><code>glow</code></td>
+<td><code>GlowStyle</code></td>
+<td>Disabled</td>
+<td>Optional outer glow. See <a href="#outer-glow">Outer glow</a>.</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td>The multiplier applies to waypoint and arc elevations.</td>
+</tr>
+<tr>
+<td><code>transitions.elevationScale</code></td>
+<td><code>{ duration: number; from?: number }</code></td>
+<td>-</td>
+<td>See <a href="#column">column</a>.</td>
 </tr>
 <tr>
 <td><code>strokeDasharray</code></td>
@@ -882,6 +955,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>ColorValue</code></td>
 <td>Transparent</td>
 <td>Outline color.</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td><code>TextBackgroundStyle</code></td>
+<td>-</td>
+<td>Optional point label background. Set <code>color</code>, <code>padding</code> ([horizontal, vertical]), <code>borderRadius</code>, <code>borderColor</code>, and <code>borderWidth</code>. Padding, radius, and width use CSS pixels. The padded bounds participate in collision and picking.</td>
 </tr>
 <tr>
 <td><code>anchor</code></td>
@@ -1924,13 +2003,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  analysis: { operation: </span><span style="color:#032F62">'normalizedDifference'</span><span style="color:#24292E">, bands: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">] },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
 <span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(raster.</span><span style="color:#6F42C1">queryPixel</span><span style="color:#24292E">([</span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">])?.value);</span></span></code></pre></div><p><a href="/examples/raster-ndvi/">Open the cog layer example</a>.</p>
-<h2 id="column"><a class="docs-heading-link" href="#column"><code>column</code></a></h2><p>Draw square-based 3D columns at point locations.</p>
+<h2 id="column"><a class="docs-heading-link" href="#column"><code>column</code></a></h2><p>Draw square or cylindrical 3D columns at point locations.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'column-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  elevation: </span><span style="color:#005CC5">5000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  transitions: { elevationScale: { from: </span><span style="color:#005CC5">0</span><span style="color:#24292E">, duration: </span><span style="color:#005CC5">1200</span><span style="color:#24292E"> } },</span></span>
 <span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">2500</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>Configuration</strong> · <code>ColumnLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
@@ -1961,16 +2041,34 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>Point</code>.</td>
 </tr>
 <tr>
+<td><code>shape</code></td>
+<td><code>&#39;square&#39; | &#39;cylinder&#39;</code></td>
+<td><code>square</code></td>
+<td><code>square</code> (default) or <code>cylinder</code>.</td>
+</tr>
+<tr>
 <td><code>elevation</code></td>
 <td><code>AccessorValue&lt;number&gt;</code></td>
 <td><code>100</code></td>
 <td>Column top elevation in meters. The base is fixed at <code>Z=0</code>.</td>
 </tr>
 <tr>
+<td><code>elevationScale</code></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td>Layer-wide elevation multiplier. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>transitions.elevationScale</code></td>
+<td><code>{ duration: number; from?: number }</code></td>
+<td>-</td>
+<td>Optional <code>{ duration: number, from?: number }</code>. Set <code>from</code> to animate from that multiplier on first draw. Updates via <code>map.updateLayer</code> transition from the last drawn multiplier. Duration is in milliseconds.</td>
+</tr>
+<tr>
 <td><code>radius</code></td>
 <td><code>AccessorValue&lt;number&gt;</code></td>
 <td><code>50</code></td>
-<td>Distance from the center of the square base to an edge, in meters.</td>
+<td>Distance from the center of a square base to an edge, or radius of a circular base, in meters.</td>
 </tr>
 <tr>
 <td><code>fill</code></td>
@@ -2742,6 +2840,8 @@ await map.addLayer({
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#3873d9` | Fill color. |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `0` | Inset stroke width in CSS pixels. |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#000000` | Stroke color. |
+| `glow` | `GlowStyle` | Disabled | Optional outer glow. See [Outer glow](#outer-glow). |
+| `pulse` | `{ duration: number; radiusScale?: number }` | - | Optional `{ duration: number, radiusScale?: number }`. The point expands and fades each cycle. `duration` is the cycle length in milliseconds and the maximum radius is `radius × radiusScale` (defaults to twice the radius). |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -2757,6 +2857,10 @@ await map.addLayer({
 For example, use `radius: { field: &#39;size&#39;, fallback: 5 }` to set point radius in CSS pixels.
 
 [Open the point layer example](/examples/point-major-airports/).
+
+### Outer glow
+
+Point, line, and arc layers support `glow: { radius: 6, color: &#39;#ffb45a&#39;, opacity: 0.6 }` in 2D and Globe. The radius is the distance beyond the point or stroke edge in CSS pixels and accepts a constant, field, or accessor. A radius of 0 disables glow for that feature. The color defaults to the point fill or line stroke. The opacity starts at 0.5 by default and fades to zero at the outer edge. Picking uses the original point or stroke geometry.
 
 ## `line`
 
@@ -2783,6 +2887,11 @@ await map.addLayer({
 | `data` | `DataInput` | - | Required. `LineString` or `MultiLineString`. GeoJSON vertices accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `1` | Line width in CSS pixels. |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Line color. |
+| `strokeEnd` | `AccessorValue&lt;ColorValue&gt;` | - | Optional end color. The stroke and its inherited glow interpolate by cumulative 3D distance in each path. Accepts a constant, field, or accessor. |
+| `strokeAnimation` | `{ duration: number; delay?: number }` | - | Optional `{ duration: number, delay?: number }`. A highlight loops along the path. The cycle length and initial delay are in milliseconds. |
+| `glow` | `GlowStyle` | Disabled | Optional outer glow. See [Outer glow](#outer-glow). |
+| `elevationScale` | `number` | `1` | The multiplier applies to path vertex elevations. |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | See [column](#column). |
 | `strokeDasharray` | `AccessorValue&lt;[number, number] \| null&gt;` | Solid | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. |
 | `strokeLinecap` | `&#39;butt&#39; \| &#39;square&#39; \| &#39;round&#39;` | `butt` | Shape of a path endpoint. |
 | `strokeLinejoin` | `&#39;miter&#39; \| &#39;bevel&#39; \| &#39;round&#39;` | `miter` | Shape of a path corner. Miter length is bounded. |
@@ -2830,6 +2939,11 @@ await map.addLayer({
 | `arcHeightScale` | `AccessorValue&lt;number&gt;` | - | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `1` | Line width in CSS pixels. |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Line color. |
+| `strokeEnd` | `AccessorValue&lt;ColorValue&gt;` | - | Same as [`line`](#line). |
+| `strokeAnimation` | `{ duration: number; delay?: number }` | - | Same as [`line`](#line). |
+| `glow` | `GlowStyle` | Disabled | Optional outer glow. See [Outer glow](#outer-glow). |
+| `elevationScale` | `number` | `1` | The multiplier applies to waypoint and arc elevations. |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | See [column](#column). |
 | `strokeDasharray` | `AccessorValue&lt;[number, number] \| null&gt;` | Solid | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. |
 | `strokeLinecap` | `&#39;butt&#39; \| &#39;square&#39; \| &#39;round&#39;` | `butt` | Shape of a path endpoint. |
 | `strokeLinejoin` | `&#39;miter&#39; \| &#39;bevel&#39; \| &#39;round&#39;` | `miter` | Shape of a path corner. Miter length is bounded. |
@@ -2974,6 +3088,7 @@ await map.addLayer({
 | `fontWeight` | `string` | `normal` | Font weight. |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#333333` | Text color. |
 | `haloColor` | `ColorValue` | Transparent | Outline color. |
+| `background` | `TextBackgroundStyle` | - | Optional point label background. Set `color`, `padding` ([horizontal, vertical]), `borderRadius`, `borderColor`, and `borderWidth`. Padding, radius, and width use CSS pixels. The padded bounds participate in collision and picking. |
 | `anchor` | `AccessorValue&lt;[number, number]&gt;` | `[0.5, 0.5]` | Normalized `[x, y]` anchor. `[0, 0]` places the top-left corner at the point. |
 | `offset` | `AccessorValue&lt;[number, number]&gt;` | `[0, 0]` | `[x, y]` offset in CSS pixels. Positive values move right and down. |
 | `collision` | `boolean` | `false` | Hides overlapping labels within the layer. |
@@ -3393,7 +3508,7 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 
 ## `column`
 
-Draw square-based 3D columns at point locations.
+Draw square or cylindrical 3D columns at point locations.
 
 **Minimal example**
 
@@ -3401,8 +3516,9 @@ Draw square-based 3D columns at point locations.
 await map.addLayer({
   id: &#39;column-example&#39;,
   type: &#39;column&#39;,
-  data: &#39;/example-data/cities.geojson&#39;,
+  data: &#39;https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr&#39;,
   elevation: 5000,
+  transitions: { elevationScale: { from: 0, duration: 1200 } },
   radius: 2500,
 });
 ```
@@ -3414,8 +3530,11 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `&#39;column&#39;` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
+| `shape` | `&#39;square&#39; \| &#39;cylinder&#39;` | `square` | `square` (default) or `cylinder`. |
 | `elevation` | `AccessorValue&lt;number&gt;` | `100` | Column top elevation in meters. The base is fixed at `Z=0`. |
-| `radius` | `AccessorValue&lt;number&gt;` | `50` | Distance from the center of the square base to an edge, in meters. |
+| `elevationScale` | `number` | `1` | Layer-wide elevation multiplier. Defaults to 1. |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | Optional `{ duration: number, from?: number }`. Set `from` to animate from that multiplier on first draw. Updates via `map.updateLayer` transition from the last drawn multiplier. Duration is in milliseconds. |
+| `radius` | `AccessorValue&lt;number&gt;` | `50` | Distance from the center of a square base to an edge, or radius of a circular base, in meters. |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Fill color. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
@@ -3691,7 +3810,7 @@ The grid needs at least two distinct longitudes, two distinct latitudes, and one
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#point">point</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
+        <a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

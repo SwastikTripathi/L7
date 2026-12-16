@@ -19,13 +19,13 @@
   <meta property="og:title" content="图层配置 · L7 3.0 文档">
   <meta property="og:description" content="查阅点、线、面、标注、瓦片、地形等 L7 图层的 map.addLayer 数据输入、样式配置、默认值和示例。">
   <meta property="og:url" content="https://l7.antv.vision/zh/documentation/layers/configuration/">
-  <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
-  <meta property="og:image:alt" content="使用 AntV L7 渲染的交互式地球">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="图层配置 · L7 3.0 文档">
   <meta name="twitter:description" content="查阅点、线、面、标注、瓦片、地形等 L7 图层的 map.addLayer 数据输入、样式配置、默认值和示例。">
-  <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
-  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的交互式地球">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"图层配置","item":"https://l7.antv.vision/zh/documentation/layers/configuration/"}]}</script>
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/docs-B4RQ5M9T.js"></script>
@@ -88,7 +88,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">查阅点、线、面、标注、瓦片、地形等 L7 图层的 <code>map.addLayer</code> 数据输入、样式配置、默认值和示例。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#point">point</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
+        <nav aria-label="本页内容"><a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
       </details>
       <article class="docs-prose"><p>选型见<a href="/zh/documentation/layers/#%E9%80%89%E6%8B%A9%E5%9B%BE%E5%B1%82">图层总览</a>，案例沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。</p>
 <p><span id="accessorvalue"></span> 表格中标为 <code>AccessorValue&lt;T&gt;</code> 的字段可接受 <code>T</code> 类型的常量、常量通道 <code>{ value: T }</code>、<code>({ properties, index }) =&gt; value</code> 函数，或字段通道 <code>{ field, scale?, fallback? }</code>。通道不能同时包含 <code>value</code> 和 <code>field</code>。常量和字段通道的值符合 JSON 格式时可序列化。比例尺选型见<a href="/zh/documentation/layers/style/">数据驱动样式</a>。</p>
@@ -161,6 +161,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>描边颜色。</td>
 </tr>
 <tr>
+<td><code>glow</code></td>
+<td><code>GlowStyle</code></td>
+<td>关闭</td>
+<td>可选外发光，见<a href="#%E5%A4%96%E5%8F%91%E5%85%89">外发光</a>。</td>
+</tr>
+<tr>
+<td><code>pulse</code></td>
+<td><code>{ duration: number; radiusScale?: number }</code></td>
+<td>-</td>
+<td>可选 <code>{ duration: number, radiusScale?: number }</code>。每轮从 <code>radius</code> 扩张并淡出，<code>duration</code> 为周期毫秒数，最大半径为 <code>radius × radiusScale</code>（默认 2 倍）。</td>
+</tr>
+<tr>
 <td><code>visible</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
@@ -229,6 +241,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><p>例如，设置 <code>radius: { field: &#39;size&#39;, fallback: 5 }</code> 可按 CSS 像素设置点的半径。</p>
 <p><a href="/zh/examples/point-major-airports/">打开点图层示例</a>。</p>
+<h3 id="外发光"><a class="docs-heading-link" href="#外发光">外发光</a></h3><p>点、线和弧线图层在 2D 和 Globe 中都可以使用 <code>glow: { radius: 6, color: &#39;#ffb45a&#39;, opacity: 0.6 }</code>。半径是从点或线条的边缘向外延伸的 CSS 像素距离，支持常量、字段映射或函数。半径为 0 时关闭对应要素的发光。颜色默认沿用点的填色或线的描边色。发光透明度默认从 0.5 渐变到 0，拾取沿用原有点线几何。</p>
 <h2 id="line"><a class="docs-heading-link" href="#line"><code>line</code></a></h2><p>使用实线或虚线绘制道路、边界和路径。</p>
 <p><strong>最简案例</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -276,6 +289,36 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
 <td><code>#1890ff</code></td>
 <td>线色。</td>
+</tr>
+<tr>
+<td><code>strokeEnd</code></td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td>-</td>
+<td>可选终点色。从 <code>stroke</code> 按每条子路径的累计 3D 长度插值，沿用线色的外发光也会渐变。支持常量、字段映射或函数。</td>
+</tr>
+<tr>
+<td><code>strokeAnimation</code></td>
+<td><code>{ duration: number; delay?: number }</code></td>
+<td>-</td>
+<td>可选 <code>{ duration: number, delay?: number }</code>。光带沿路径循环移动，周期和起播延迟均为毫秒。</td>
+</tr>
+<tr>
+<td><code>glow</code></td>
+<td><code>GlowStyle</code></td>
+<td>关闭</td>
+<td>可选外发光，见<a href="#%E5%A4%96%E5%8F%91%E5%85%89">外发光</a>。</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td>倍率作用于路径顶点的高度。</td>
+</tr>
+<tr>
+<td><code>transitions.elevationScale</code></td>
+<td><code>{ duration: number; from?: number }</code></td>
+<td>-</td>
+<td>见 <a href="#column">column</a>。</td>
 </tr>
 <tr>
 <td><code>strokeDasharray</code></td>
@@ -423,6 +466,36 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
 <td><code>#1890ff</code></td>
 <td>线色。</td>
+</tr>
+<tr>
+<td><code>strokeEnd</code></td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td>-</td>
+<td>同 <a href="#line"><code>line</code></a>。</td>
+</tr>
+<tr>
+<td><code>strokeAnimation</code></td>
+<td><code>{ duration: number; delay?: number }</code></td>
+<td>-</td>
+<td>同 <a href="#line"><code>line</code></a>。</td>
+</tr>
+<tr>
+<td><code>glow</code></td>
+<td><code>GlowStyle</code></td>
+<td>关闭</td>
+<td>可选外发光，见<a href="#%E5%A4%96%E5%8F%91%E5%85%89">外发光</a>。</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td>倍率作用于端点和弧身高度。</td>
+</tr>
+<tr>
+<td><code>transitions.elevationScale</code></td>
+<td><code>{ duration: number; from?: number }</code></td>
+<td>-</td>
+<td>见 <a href="#column">column</a>。</td>
 </tr>
 <tr>
 <td><code>strokeDasharray</code></td>
@@ -882,6 +955,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>ColorValue</code></td>
 <td>透明</td>
 <td>描边颜色。</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td><code>TextBackgroundStyle</code></td>
+<td>-</td>
+<td>可选点标注背景，支持 <code>color</code>、<code>padding</code>（[水平, 垂直]）、<code>borderRadius</code>、<code>borderColor</code>、<code>borderWidth</code>。尺寸单位为 CSS 像素，背景范围参与避让和拾取。</td>
 </tr>
 <tr>
 <td><code>anchor</code></td>
@@ -1924,13 +2003,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  analysis: { operation: </span><span style="color:#032F62">'normalizedDifference'</span><span style="color:#24292E">, bands: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">] },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
 <span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(raster.</span><span style="color:#6F42C1">queryPixel</span><span style="color:#24292E">([</span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">])?.value);</span></span></code></pre></div><p><a href="/zh/examples/raster-ndvi/">打开 COG 图层示例</a>。</p>
-<h2 id="column"><a class="docs-heading-link" href="#column"><code>column</code></a></h2><p>在点位绘制方形底面的三维柱体。</p>
+<h2 id="column"><a class="docs-heading-link" href="#column"><code>column</code></a></h2><p>在点位绘制方柱或圆柱。</p>
 <p><strong>最简案例</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'column-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  elevation: </span><span style="color:#005CC5">5000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  transitions: { elevationScale: { from: </span><span style="color:#005CC5">0</span><span style="color:#24292E">, duration: </span><span style="color:#005CC5">1200</span><span style="color:#24292E"> } },</span></span>
 <span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">2500</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>配置</strong> · <code>ColumnLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
@@ -1961,16 +2041,34 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>必填。<code>Point</code>。</td>
 </tr>
 <tr>
+<td><code>shape</code></td>
+<td><code>&#39;square&#39; | &#39;cylinder&#39;</code></td>
+<td><code>square</code></td>
+<td><code>square</code>（默认）或 <code>cylinder</code>。</td>
+</tr>
+<tr>
 <td><code>elevation</code></td>
 <td><code>AccessorValue&lt;number&gt;</code></td>
 <td><code>100</code></td>
-<td>方柱顶面高程，单位为米。底面固定在 <code>Z=0</code>。</td>
+<td>柱体顶面高程，单位为米。底面固定在 <code>Z=0</code>。</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td>整层高度倍率，默认 1。</td>
+</tr>
+<tr>
+<td><code>transitions.elevationScale</code></td>
+<td><code>{ duration: number; from?: number }</code></td>
+<td>-</td>
+<td>可选 <code>{ duration: number, from?: number }</code>。设置 <code>from</code> 时，首次绘制从该倍率过渡到 <code>elevationScale</code>。通过 <code>map.updateLayer</code> 修改倍率时，从当前画面中的倍率继续过渡。周期以毫秒计。</td>
 </tr>
 <tr>
 <td><code>radius</code></td>
 <td><code>AccessorValue&lt;number&gt;</code></td>
 <td><code>50</code></td>
-<td>方形底面从中心到边的距离，单位为米。</td>
+<td>方形底面从中心到边的距离，或圆形底面的半径，单位为米。</td>
 </tr>
 <tr>
 <td><code>fill</code></td>
@@ -2742,6 +2840,8 @@ await map.addLayer({
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#3873d9` | 填充色。 |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `0` | 向内绘制的描边宽度，单位为 CSS 像素。 |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#000000` | 描边颜色。 |
+| `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
+| `pulse` | `{ duration: number; radiusScale?: number }` | - | 可选 `{ duration: number, radiusScale?: number }`。每轮从 `radius` 扩张并淡出，`duration` 为周期毫秒数，最大半径为 `radius × radiusScale`（默认 2 倍）。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -2757,6 +2857,10 @@ await map.addLayer({
 例如，设置 `radius: { field: &#39;size&#39;, fallback: 5 }` 可按 CSS 像素设置点的半径。
 
 [打开点图层示例](/examples/point-major-airports/)。
+
+### 外发光
+
+点、线和弧线图层在 2D 和 Globe 中都可以使用 `glow: { radius: 6, color: &#39;#ffb45a&#39;, opacity: 0.6 }`。半径是从点或线条的边缘向外延伸的 CSS 像素距离，支持常量、字段映射或函数。半径为 0 时关闭对应要素的发光。颜色默认沿用点的填色或线的描边色。发光透明度默认从 0.5 渐变到 0，拾取沿用原有点线几何。
 
 ## `line`
 
@@ -2783,6 +2887,11 @@ await map.addLayer({
 | `data` | `DataInput` | - | 必填。`LineString` 或 `MultiLineString`。GeoJSON 路径顶点可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `1` | 线宽，CSS 像素。 |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 线色。 |
+| `strokeEnd` | `AccessorValue&lt;ColorValue&gt;` | - | 可选终点色。从 `stroke` 按每条子路径的累计 3D 长度插值，沿用线色的外发光也会渐变。支持常量、字段映射或函数。 |
+| `strokeAnimation` | `{ duration: number; delay?: number }` | - | 可选 `{ duration: number, delay?: number }`。光带沿路径循环移动，周期和起播延迟均为毫秒。 |
+| `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
+| `elevationScale` | `number` | `1` | 倍率作用于路径顶点的高度。 |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | 见 [column](#column)。 |
 | `strokeDasharray` | `AccessorValue&lt;[number, number] \| null&gt;` | 实线 | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
 | `strokeLinecap` | `&#39;butt&#39; \| &#39;square&#39; \| &#39;round&#39;` | `butt` | 路径端点的形状。 |
 | `strokeLinejoin` | `&#39;miter&#39; \| &#39;bevel&#39; \| &#39;round&#39;` | `miter` | 路径拐角的形状。尖角的延伸长度有限制。 |
@@ -2830,6 +2939,11 @@ await map.addLayer({
 | `arcHeightScale` | `AccessorValue&lt;number&gt;` | - | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `1` | 线宽，CSS 像素。 |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 线色。 |
+| `strokeEnd` | `AccessorValue&lt;ColorValue&gt;` | - | 同 [`line`](#line)。 |
+| `strokeAnimation` | `{ duration: number; delay?: number }` | - | 同 [`line`](#line)。 |
+| `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
+| `elevationScale` | `number` | `1` | 倍率作用于端点和弧身高度。 |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | 见 [column](#column)。 |
 | `strokeDasharray` | `AccessorValue&lt;[number, number] \| null&gt;` | 实线 | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
 | `strokeLinecap` | `&#39;butt&#39; \| &#39;square&#39; \| &#39;round&#39;` | `butt` | 路径端点的形状。 |
 | `strokeLinejoin` | `&#39;miter&#39; \| &#39;bevel&#39; \| &#39;round&#39;` | `miter` | 路径拐角的形状。尖角的延伸长度有限制。 |
@@ -2974,6 +3088,7 @@ await map.addLayer({
 | `fontWeight` | `string` | `normal` | 字重。 |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#333333` | 文字颜色。 |
 | `haloColor` | `ColorValue` | 透明 | 描边颜色。 |
+| `background` | `TextBackgroundStyle` | - | 可选点标注背景，支持 `color`、`padding`（[水平, 垂直]）、`borderRadius`、`borderColor`、`borderWidth`。尺寸单位为 CSS 像素，背景范围参与避让和拾取。 |
 | `anchor` | `AccessorValue&lt;[number, number]&gt;` | `[0.5, 0.5]` | 归一化 `[x, y]` 锚点。`[0, 0]` 将文字左上角对齐到点位。 |
 | `offset` | `AccessorValue&lt;[number, number]&gt;` | `[0, 0]` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正。 |
 | `collision` | `boolean` | `false` | 同一图层内隐藏相互重叠的文字。 |
@@ -3393,7 +3508,7 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 
 ## `column`
 
-在点位绘制方形底面的三维柱体。
+在点位绘制方柱或圆柱。
 
 **最简案例**
 
@@ -3401,8 +3516,9 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 await map.addLayer({
   id: &#39;column-example&#39;,
   type: &#39;column&#39;,
-  data: &#39;/example-data/cities.geojson&#39;,
+  data: &#39;https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr&#39;,
   elevation: 5000,
+  transitions: { elevationScale: { from: 0, duration: 1200 } },
   radius: 2500,
 });
 ```
@@ -3414,8 +3530,11 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `&#39;column&#39;` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `elevation` | `AccessorValue&lt;number&gt;` | `100` | 方柱顶面高程，单位为米。底面固定在 `Z=0`。 |
-| `radius` | `AccessorValue&lt;number&gt;` | `50` | 方形底面从中心到边的距离，单位为米。 |
+| `shape` | `&#39;square&#39; \| &#39;cylinder&#39;` | `square` | `square`（默认）或 `cylinder`。 |
+| `elevation` | `AccessorValue&lt;number&gt;` | `100` | 柱体顶面高程，单位为米。底面固定在 `Z=0`。 |
+| `elevationScale` | `number` | `1` | 整层高度倍率，默认 1。 |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | 可选 `{ duration: number, from?: number }`。设置 `from` 时，首次绘制从该倍率过渡到 `elevationScale`。通过 `map.updateLayer` 修改倍率时，从当前画面中的倍率继续过渡。周期以毫秒计。 |
+| `radius` | `AccessorValue&lt;number&gt;` | `50` | 方形底面从中心到边的距离，或圆形底面的半径，单位为米。 |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 填充色。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
@@ -3691,7 +3810,7 @@ await map.addLayer({
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#point">point</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
+        <a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>
