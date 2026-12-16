@@ -84,6 +84,9 @@
   <url><loc>https://l7.antv.vision/examples/grid-city-population/</loc></url>
   <url><loc>https://l7.antv.vision/examples/grid-ports/</loc></url>
   <url><loc>https://l7.antv.vision/examples/hangzhou-terrain-route/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/heatmap-basic/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/heatmap-grid-3d/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/heatmap-hexagon/</loc></url>
   <url><loc>https://l7.antv.vision/examples/heatmap-quake-frequency/</loc></url>
   <url><loc>https://l7.antv.vision/examples/heatmap-quake-weight/</loc></url>
   <url><loc>https://l7.antv.vision/examples/hexbin-airports/</loc></url>
@@ -91,6 +94,7 @@
   <url><loc>https://l7.antv.vision/examples/icon-airport-atlas/</loc></url>
   <url><loc>https://l7.antv.vision/examples/icon-airport-symbols/</loc></url>
   <url><loc>https://l7.antv.vision/examples/icon-text-airports/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/indoor-hysan-place/</loc></url>
   <url><loc>https://l7.antv.vision/examples/json-row-data/</loc></url>
   <url><loc>https://l7.antv.vision/examples/layer-class-point/</loc></url>
   <url><loc>https://l7.antv.vision/examples/layer-class-trips/</loc></url>
@@ -117,6 +121,7 @@
   <url><loc>https://l7.antv.vision/examples/model-animated-ant/</loc></url>
   <url><loc>https://l7.antv.vision/examples/model-binary-gltf/</loc></url>
   <url><loc>https://l7.antv.vision/examples/model-rotation/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/model-shanghai-lujiazui/</loc></url>
   <url><loc>https://l7.antv.vision/examples/mvt-city-picking/</loc></url>
   <url><loc>https://l7.antv.vision/examples/mvt-hydrography-style/</loc></url>
   <url><loc>https://l7.antv.vision/examples/mvt-point-features/</loc></url>
@@ -132,6 +137,7 @@
   <url><loc>https://l7.antv.vision/examples/polygon-extrusion-toggle/</loc></url>
   <url><loc>https://l7.antv.vision/examples/polygon-lakes/</loc></url>
   <url><loc>https://l7.antv.vision/examples/polygon-us-density/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/population-bars-3d/</loc></url>
   <url><loc>https://l7.antv.vision/examples/popup-close-reopen/</loc></url>
   <url><loc>https://l7.antv.vision/examples/popup-dom-content/</loc></url>
   <url><loc>https://l7.antv.vision/examples/popup-globe-visibility/</loc></url>
@@ -144,6 +150,7 @@
   <url><loc>https://l7.antv.vision/examples/scale-switch-unit/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scale-vertical/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-administrative-divisions/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/scene-china-aqi-glow/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-china-migration-glow/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-germany-fuel-prices/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-hangzhou-districts/</loc></url>
@@ -155,6 +162,7 @@
   <url><loc>https://l7.antv.vision/examples/scene-world-river-glow/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-xihu-district/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-zhejiang-province/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/shipxy-image/</loc></url>
   <url><loc>https://l7.antv.vision/examples/style-field-fallback/</loc></url>
   <url><loc>https://l7.antv.vision/examples/style-function-capitals/</loc></url>
   <url><loc>https://l7.antv.vision/examples/style-linear-depth/</loc></url>
@@ -162,13 +170,13 @@
   <url><loc>https://l7.antv.vision/examples/style-ordinal-continent/</loc></url>
   <url><loc>https://l7.antv.vision/examples/style-sqrt-population/</loc></url>
   <url><loc>https://l7.antv.vision/examples/style-threshold-magnitude/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/temperature-grid/</loc></url>
   <url><loc>https://l7.antv.vision/examples/tencent-basic/</loc></url>
   <url><loc>https://l7.antv.vision/examples/terrain-elevation-scale/</loc></url>
   <url><loc>https://l7.antv.vision/examples/terrain-relief-texture/</loc></url>
   <url><loc>https://l7.antv.vision/examples/text-airport-codes/</loc></url>
   <url><loc>https://l7.antv.vision/examples/text-capital-labels/</loc></url>
   <url><loc>https://l7.antv.vision/examples/text-population-labels/</loc></url>
-  <url><loc>https://l7.antv.vision/examples/tianditu-image/</loc></url>
   <url><loc>https://l7.antv.vision/examples/tianditu-terrain/</loc></url>
   <url><loc>https://l7.antv.vision/examples/tianditu-vector/</loc></url>
   <url><loc>https://l7.antv.vision/examples/trips-scrubber/</loc></url>
@@ -260,6 +268,9 @@
   <url><loc>https://l7.antv.vision/zh/examples/grid-city-population/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/grid-ports/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/hangzhou-terrain-route/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/heatmap-basic/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/heatmap-grid-3d/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/heatmap-hexagon/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/heatmap-quake-frequency/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/heatmap-quake-weight/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/hexbin-airports/</loc></url>
@@ -267,6 +278,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/icon-airport-atlas/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/icon-airport-symbols/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/icon-text-airports/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/indoor-hysan-place/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/json-row-data/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/layer-class-point/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/layer-class-trips/</loc></url>
@@ -293,6 +305,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/model-animated-ant/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/model-binary-gltf/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/model-rotation/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/model-shanghai-lujiazui/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/mvt-city-picking/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/mvt-hydrography-style/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/mvt-point-features/</loc></url>
@@ -308,6 +321,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/polygon-extrusion-toggle/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/polygon-lakes/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/polygon-us-density/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/population-bars-3d/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/popup-close-reopen/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/popup-dom-content/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/popup-globe-visibility/</loc></url>
@@ -320,6 +334,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/scale-switch-unit/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scale-vertical/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-administrative-divisions/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/scene-china-aqi-glow/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-china-migration-glow/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-germany-fuel-prices/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-hangzhou-districts/</loc></url>
@@ -331,6 +346,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/scene-world-river-glow/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-xihu-district/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-zhejiang-province/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/shipxy-image/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/style-field-fallback/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/style-function-capitals/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/style-linear-depth/</loc></url>
@@ -338,13 +354,13 @@
   <url><loc>https://l7.antv.vision/zh/examples/style-ordinal-continent/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/style-sqrt-population/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/style-threshold-magnitude/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/temperature-grid/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/tencent-basic/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/terrain-elevation-scale/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/terrain-relief-texture/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/text-airport-codes/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/text-capital-labels/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/text-population-labels/</loc></url>
-  <url><loc>https://l7.antv.vision/zh/examples/tianditu-image/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/tianditu-terrain/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/tianditu-vector/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/trips-scrubber/</loc></url>
