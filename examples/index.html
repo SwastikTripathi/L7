@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-DqA4dCib.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BbZ2x-My.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DFIz-fe3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -72,7 +72,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
   <main id="main" class="listing container" data-example-gallery>
     <div class="example-gallery-heading">
       <h1>Examples</h1>
-      <p class="example-count">154 examples</p>
+      <p class="example-count">155 examples</p>
     </div>
     <div class="example-filters" role="group" aria-label="Example categories" hidden>
       <button type="button" data-example-filter="all" aria-pressed="true">All</button><button type="button" data-example-filter="scene" aria-pressed="false">Map scenes</button><button type="button" data-example-filter="basemap" aria-pressed="false">Basemaps</button><button type="button" data-example-filter="data" aria-pressed="false">Data</button><button type="button" data-example-filter="layer" aria-pressed="false">Layers</button><button type="button" data-example-filter="component" aria-pressed="false">Components</button>
@@ -203,7 +203,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/scene-nyc-taxi-glow.webp" alt="" width="800" height="500" loading="lazy">
             <div class="example-copy">
               <h2>New York taxi trails <span aria-hidden="true">↗</span></h2>
-              <p>Draw 100,000 points interpolated along 300 taxi trajectories to reveal travel patterns in and around Manhattan.</p>
+              <p>Draw a network of 100,000 route points on a MapLibre basemap and animate 10,000 tracks using 996 original taxi trips and staggered replays of the same routes.</p>
+            </div>
+          </a>
+        </article><article class="example-card" data-example-category="scene">
+          <a href="/examples/scene-nyc-taxi-buildings/">
+            <img src="/examples/scene-nyc-taxi-buildings.webp" alt="" width="800" height="500" loading="lazy">
+            <div class="example-copy">
+              <h2>NYC taxi trails and 3D buildings <span aria-hidden="true">↗</span></h2>
+              <p>Load 3D building tiles across New York and the New Jersey waterfront and animate 10,000 taxi tracks through the streets using 996 original trips and staggered replays.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="scene">
@@ -555,7 +563,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/mvt-source-layers.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>Select MVT source layers <span aria-hidden="true">↗</span></h2>
-              <p>Read the rivers and lakes source layers from a single vector tile.</p>
+              <p>Select the waterway and water source layers to display rivers and lakes.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="data">
@@ -563,7 +571,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/mvt-point-features.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>Points from vector tiles <span aria-hidden="true">↗</span></h2>
-              <p>Read Natural Earth city points from a vector tile and color them.</p>
+              <p>Read OpenFreeMap city points from vector tiles and color them.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="data">
@@ -963,7 +971,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/mvt-city-picking.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>Pick cities in vector tiles <span aria-hidden="true">↗</span></h2>
-              <p>Click a city in the vector tile to read its source properties.</p>
+              <p>Hover a city to see its name. Click to select it, then click again to clear the selection.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -979,7 +987,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/trips-taxi-replay.webp" alt="" width="780" height="480" loading="lazy">
             <div class="example-copy">
               <h2>NYC taxi playback <span aria-hidden="true">↗</span></h2>
-              <p>Replay timestamped NYC taxi paths and color them by vendor.</p>
+              <p>Replay 10,000 taxi tracks on a dark MapLibre basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -1075,7 +1083,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/pick-manual.webp" alt="" width="760" height="510" loading="lazy">
             <div class="example-copy">
               <h2>Pick a lake manually <span aria-hidden="true">↗</span></h2>
-              <p>Double-click the water and query the lake name with map.pick.</p>
+              <p>Explore 3,000 lakes worldwide. Double-click the water to look up a lake with map.pick.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">

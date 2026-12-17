@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>纽约出租车轨迹光点图 · L7 示例</title>
-  <meta name="description" content="沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。">
+  <meta name="description" content="在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/examples/scene-nyc-taxi-glow/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/scene-nyc-taxi-glow/">
@@ -17,20 +17,20 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="纽约出租车轨迹光点图 · L7 示例">
-  <meta property="og:description" content="沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。">
+  <meta property="og:description" content="在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。">
   <meta property="og:url" content="https://l7.antv.vision/zh/examples/scene-nyc-taxi-glow/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-nyc-taxi-glow.webp">
   <meta property="og:image:alt" content="纽约出租车轨迹光点图">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="纽约出租车轨迹光点图 · L7 示例">
-  <meta name="twitter:description" content="沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。">
+  <meta name="twitter:description" content="在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-nyc-taxi-glow.webp">
   <meta name="twitter:image:alt" content="纽约出租车轨迹光点图">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"纽约出租车轨迹光点图","item":"https://l7.antv.vision/zh/examples/scene-nyc-taxi-glow/"}]}</script>
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-DqA4dCib.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BbZ2x-My.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DFIz-fe3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -92,9 +92,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/zh/examples/scene-germany-fuel-prices/">德国油价区域差异回放</a></li><li><a href="/zh/examples/scene-typhoon-yagi-replay/">台风摩羯路径回放</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>三维地图与地球</h2>
+          <h2>3D 场景</h2>
           <ul>
-            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/globe-to-city/">从球面地图飞到霞慕尼</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">三堤十里琅珰九溪路 · 3D 路书</a></li><li><a href="/zh/examples/scene-night-lights-flights/">全球夜光与 3D 航线</a></li><li><a href="/zh/examples/scene-neon-globe/">霓虹城市地球</a></li><li><a href="/zh/examples/scene-night-lights-population/">全球卫星影像与城市人口</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li>
+            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">三堤十里琅珰九溪路 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>地球</h2>
+          <ul>
+            <li><a href="/zh/examples/globe-to-city/">从球面地图飞到霞慕尼</a></li><li><a href="/zh/examples/scene-night-lights-flights/">全球夜光与 3D 航线</a></li><li><a href="/zh/examples/scene-neon-globe/">霓虹城市地球</a></li><li><a href="/zh/examples/scene-night-lights-population/">全球卫星影像与城市人口</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>点、线、面地图</h2>
@@ -222,7 +227,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/zh/examples/heatmap-quake-frequency/">阿拉斯加地震频率</a></li><li><a href="/zh/examples/heatmap-quake-weight/">震级加权的密度</a></li><li><a href="/zh/examples/heatmap-basic/">全球地震热力图</a></li><li><a href="/zh/examples/heatmap-grid-3d/">网格 3D 热力图</a></li><li><a href="/zh/examples/heatmap-hexagon/">蜂窝 3D 热力图</a></li><li><a href="/zh/examples/grid-ports/">沿海港口方格</a></li><li><a href="/zh/examples/grid-city-population/">方格汇总城市人口</a></li><li><a href="/zh/examples/hexbin-earthquakes/">地震六边形聚合</a></li><li><a href="/zh/examples/hexbin-airports/">机场六边形密度</a></li><li><a href="/zh/examples/cluster-airports/">机场点聚合</a></li><li><a href="/zh/examples/cluster-quake-count/">可点击的地震聚合</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>地形与三维</h2>
+          <h2>3D 场景</h2>
           <ul>
             <li><a href="/zh/examples/column-building-heights/">纽约建筑高度柱图</a></li><li><a href="/zh/examples/column-earthquake-depth/">阿拉斯加地震深度柱</a></li><li><a href="/zh/examples/polygon-extruded-buildings/">曼哈顿建筑挤出</a></li><li><a href="/zh/examples/polygon-extrusion-toggle/">建筑平面与立体切换</a></li><li><a href="/zh/examples/terrain-elevation-scale/">地形高程倍率</a></li><li><a href="/zh/examples/model-airport-aircraft/">机场上的飞机模型</a></li><li><a href="/zh/examples/model-rotation/">调整三维模型方位</a></li><li><a href="/zh/examples/point-cloud-lod/">按距离调节点云细节</a></li>
           </ul>
@@ -294,12 +299,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">场景地图</span>
               <h1>纽约出租车轨迹光点图</h1>
             </div>
-            <p class="example-description">沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。</p>
+            <p class="example-description">在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。</p>
             <details class="example-data">
     <summary>数据来源与下载</summary>
     <ul><li><a href="https://github.com/visgl/deck.gl-data/tree/master/examples/trips">deck.gl Trips example data</a></li></ul>
     <p>复用代码时，将下载的文件按下列路径放入项目的 public 目录。</p>
-    <ul><li><a href="https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr" download><code>https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr</code></a></li></ul>
+    <ul><li><a href="https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json" download><code>https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json</code></a></li></ul>
   </details>
           </div>
           <div class="example-heading-actions">
@@ -311,7 +316,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="纽约出租车轨迹光点图" data-example-frame style="background-color: #0a1020" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="纽约出租车轨迹光点图" data-example-frame style="background-color: #0a1020" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -325,8 +330,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map, tableFromGeoJSON } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
-const { features: trips } = await fetch(&#39;https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr&#39;).then((response) =&gt; response.json());
+const response = await fetch(&#39;https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json&#39;);
+const trips = (await response.json()).map(({ vendor, path, timestamps }) =&gt; ({
+  type: &#39;Feature&#39;,
+  properties: { vendor, timestamps },
+  geometry: { type: &#39;LineString&#39;, coordinates: path },
+}));
 const segments = [];
 for (const { geometry: { coordinates } } of trips) {
   for (let index = 1; index &lt; coordinates.length; index++) {
@@ -354,34 +365,95 @@ const points = tableFromGeoJSON({ type: &#39;FeatureCollection&#39;, features })
 const map = new Map({
   container: &#39;map&#39;,
   map: (container) =&gt;
-    new window.AMap.Map(container, {
-      center: [-73.95, 40.7515],
-      viewMode: &#39;2D&#39;,
-      zooms: [6, 20],
-      showOversea: true,
-      mapStyle: &#39;amap://styles/dark&#39;,
+    new MapLibreMap({
+      container,
+      center: [-73.974, 40.746],
+      zoom: 11.65,
+      minZoom: 6,
+      renderWorldCopies: false,
+      style: {
+        version: 8,
+        sources: {
+          streets: {
+            type: &#39;raster&#39;,
+            tiles: [&#39;https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}&#39;],
+            tileSize: 256,
+            maxzoom: 20,
+            attribution: &#39;Esri, HERE, Garmin, © &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;OpenStreetMap contributors&lt;/a&gt;, and the GIS user community&#39;,
+          },
+        },
+        layers: [{
+          id: &#39;streets&#39;,
+          type: &#39;raster&#39;,
+          source: &#39;streets&#39;,
+          paint: { &#39;raster-brightness-max&#39;: 0.60 },
+        }],
+      },
     }),
-});
-await map.ready;
-map.fitBounds([[-74.026, 40.659], [-73.874, 40.844]], { padding: 24 });
-
-await map.addLayer({
-  id: &#39;trail-halo&#39;,
-  type: &#39;point&#39;,
-  data: points,
-  radius: 2.1,
-  fill: &#39;#554cfa&#39;,
-  opacity: 0.035,
 });
 
 await map.addLayer({
   id: &#39;trail-points&#39;,
   type: &#39;point&#39;,
   data: points,
-  radius: 0.7,
-  fill: &#39;#ac9bff&#39;,
-  opacity: 0.23,
+  radius: 0.55,
+  fill: &#39;#ffbd6f&#39;,
+  opacity: 0.12,
 });
+
+// Start in the busiest part of the sample and wrap at the original playback bounds.
+const startTime = 1120;
+const timestamps = trips.flatMap(({ properties }) =&gt; properties.timestamps);
+const minTime = Math.min(...timestamps);
+const loopDuration = Math.max(...timestamps) - minTime;
+// Spread the additional playbacks across the original time range.
+const playbackCount = 10_000;
+const replayCount = playbackCount - trips.length;
+const staggeredTrips = Array.from({ length: replayCount }, (_, index) =&gt; {
+  const trip = trips[index % trips.length];
+  const times = trip.properties.timestamps;
+  const duration = times[times.length - 1] - times[0];
+  const offset = minTime + (index / replayCount) * (loopDuration - duration) - times[0];
+  return {
+    ...trip,
+    properties: { ...trip.properties, timestamps: times.map((time) =&gt; time + offset) },
+  };
+});
+const data = tableFromGeoJSON({
+  type: &#39;FeatureCollection&#39;,
+  features: [...trips, ...staggeredTrips],
+});
+const movingTrips = await map.addLayer({
+  id: &#39;moving-trips&#39;,
+  type: &#39;trips&#39;,
+  data,
+  currentTime: startTime,
+  stroke: ({ properties }) =&gt; properties.vendor === 0 ? &#39;#ff983e&#39; : &#39;#32cbe9&#39;,
+  strokeWidth: 1.2,
+  opacity: 0.86,
+  trailDuration: 145,
+});
+
+const heads = await map.addLayer({
+  id: &#39;heads&#39;,
+  type: &#39;trips&#39;,
+  data,
+  currentTime: startTime,
+  stroke: ({ properties }) =&gt; properties.vendor === 0 ? &#39;#fff0ac&#39; : &#39;#d7faff&#39;,
+  strokeWidth: 2.35,
+  trailDuration: 13,
+});
+
+if (!matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) {
+  const startedAt = performance.now();
+  function animate(now) {
+    const time = minTime + (startTime - minTime + (now - startedAt) * 0.058) % loopDuration;
+    movingTrips.setTime(time);
+    heads.setTime(time);
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
 </code></pre>
             </div>
             <output class="example-feedback" data-example-feedback aria-live="polite"></output>

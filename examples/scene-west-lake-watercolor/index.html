@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-DqA4dCib.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BbZ2x-My.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DFIz-fe3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -92,9 +92,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/scene-germany-fuel-prices/">Germany fuel price replay</a></li><li><a href="/examples/scene-typhoon-yagi-replay/">Typhoon Yagi track replay</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D maps and globes</h2>
+          <h2>3D scenes</h2>
           <ul>
-            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/globe-to-city/">Fly from the globe to Chamonix</a></li><li><a href="/examples/hangzhou-terrain-route/">Three Causeways to Jiuxi</a></li><li><a href="/examples/scene-night-lights-flights/">Nighttime Earth and 3D flight routes</a></li><li><a href="/examples/scene-neon-globe/">Neon city globe</a></li><li><a href="/examples/scene-night-lights-population/">Satellite imagery and city populations</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li>
+            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/hangzhou-terrain-route/">Three Causeways to Jiuxi</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Globe</h2>
+          <ul>
+            <li><a href="/examples/globe-to-city/">Fly from the globe to Chamonix</a></li><li><a href="/examples/scene-night-lights-flights/">Nighttime Earth and 3D flight routes</a></li><li><a href="/examples/scene-neon-globe/">Neon city globe</a></li><li><a href="/examples/scene-night-lights-population/">Satellite imagery and city populations</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Point, line and area maps</h2>
@@ -222,7 +227,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/heatmap-quake-frequency/">Alaska earthquake density</a></li><li><a href="/examples/heatmap-quake-weight/">Magnitude-weighted earthquakes</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/heatmap-grid-3d/">Grid 3D heatmap</a></li><li><a href="/examples/heatmap-hexagon/">Hexagon 3D heatmap</a></li><li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquake hexagons</a></li><li><a href="/examples/hexbin-airports/">Airport hexagon density</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>Terrain and 3D</h2>
+          <h2>3D scenes</h2>
           <ul>
             <li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extruded-buildings/">Extruded Manhattan buildings</a></li><li><a href="/examples/polygon-extrusion-toggle/">Flat and extruded footprints</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
           </ul>
@@ -359,6 +364,8 @@ const points = {
 // 独立运行时，请先加载高德 JS API。
 const map = new Map({
   container: &#39;map&#39;,
+  tooltip: ({ layer, properties }) =&gt;
+    layer.id === &#39;landmark-points&#39; ? `${properties.name}：${properties.description}` : null,
   map: (container) =&gt; new window.AMap.Map(container, {
     center: [120.144, 30.244], zoom: 14, viewMode: &#39;2D&#39;,
     mapStyle: &#39;amap://styles/normal&#39;,
@@ -374,27 +381,10 @@ await map.addLayer({
   bounds,
 });
 
-const content = document.createElement(&#39;div&#39;);
-const title = document.createElement(&#39;strong&#39;);
-const description = document.createElement(&#39;div&#39;);
-content.style.cssText = &#39;width:min(200px, 55vw);line-height:1.5;padding-block:4px;&#39;;
-content.append(title, description);
-const popup = await map.addComponent({
-  id: &#39;landmark&#39;, type: &#39;popup&#39;, coordinates: [120.144, 30.244],
-  content, visible: false, closeButton: false, offsetY: -10,
-});
-content.closest(&#39;.l7-popup&#39;)?.style.setProperty(&#39;pointer-events&#39;, &#39;none&#39;);
-
 await map.addLayer({
   id: &#39;landmark-points&#39;, type: &#39;point&#39;, data: points, pickable: true,
   radius: 5.5, fill: { field: &#39;color&#39; }, stroke: &#39;#fffdf4&#39;, strokeWidth: 1.5,
-  onHover: (hit) =&gt; {
-    if (!hit) return popup.update({ visible: false });
-    const { geometry: { coordinates }, properties } = points.features[hit.featureIndex];
-    title.textContent = properties.name;
-    description.textContent = properties.description;
-    popup.update({ coordinates, visible: true });
-  },
+  hover: { stroke: &#39;#594035&#39; },
 });
 await map.addLayer({
   id: &#39;landmark-labels&#39;, type: &#39;text&#39;, data: points, pickable: false,
@@ -406,7 +396,7 @@ await map.addComponent({
   id: &#39;navigation&#39;, type: &#39;control&#39;, position: &#39;top-right&#39;, offsetX: -12, offsetY: 12,
   buttons: [&#39;zoom-in&#39;, &#39;zoom-out&#39;, {
     id: &#39;fit-lake&#39;, label: &#39;返回西湖全景&#39;, icon: &#39;↺&#39;,
-    onClick: () =&gt; { popup.update({ visible: false }); fitLake(); },
+    onClick: fitLake,
   }],
 });
 </code></pre>

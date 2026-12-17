@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Select MVT source layers · L7 Examples</title>
-  <meta name="description" content="Read the rivers and lakes source layers from a single vector tile.">
+  <meta name="description" content="Select the waterway and water source layers to display rivers and lakes.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/mvt-source-layers/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/mvt-source-layers/">
@@ -17,20 +17,20 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Select MVT source layers · L7 Examples">
-  <meta property="og:description" content="Read the rivers and lakes source layers from a single vector tile.">
+  <meta property="og:description" content="Select the waterway and water source layers to display rivers and lakes.">
   <meta property="og:url" content="https://l7.antv.vision/examples/mvt-source-layers/">
   <meta property="og:image" content="https://l7.antv.vision/examples/mvt-source-layers.webp">
   <meta property="og:image:alt" content="Select MVT source layers">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Select MVT source layers · L7 Examples">
-  <meta name="twitter:description" content="Read the rivers and lakes source layers from a single vector tile.">
+  <meta name="twitter:description" content="Select the waterway and water source layers to display rivers and lakes.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/mvt-source-layers.webp">
   <meta name="twitter:image:alt" content="Select MVT source layers">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Select MVT source layers","item":"https://l7.antv.vision/examples/mvt-source-layers/"}]}</script>
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-DqA4dCib.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BbZ2x-My.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DFIz-fe3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -92,9 +92,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/scene-germany-fuel-prices/">Germany fuel price replay</a></li><li><a href="/examples/scene-typhoon-yagi-replay/">Typhoon Yagi track replay</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D maps and globes</h2>
+          <h2>3D scenes</h2>
           <ul>
-            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/globe-to-city/">Fly from the globe to Chamonix</a></li><li><a href="/examples/hangzhou-terrain-route/">Three Causeways to Jiuxi</a></li><li><a href="/examples/scene-night-lights-flights/">Nighttime Earth and 3D flight routes</a></li><li><a href="/examples/scene-neon-globe/">Neon city globe</a></li><li><a href="/examples/scene-night-lights-population/">Satellite imagery and city populations</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li>
+            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/hangzhou-terrain-route/">Three Causeways to Jiuxi</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Globe</h2>
+          <ul>
+            <li><a href="/examples/globe-to-city/">Fly from the globe to Chamonix</a></li><li><a href="/examples/scene-night-lights-flights/">Nighttime Earth and 3D flight routes</a></li><li><a href="/examples/scene-neon-globe/">Neon city globe</a></li><li><a href="/examples/scene-night-lights-population/">Satellite imagery and city populations</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Point, line and area maps</h2>
@@ -222,7 +227,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/heatmap-quake-frequency/">Alaska earthquake density</a></li><li><a href="/examples/heatmap-quake-weight/">Magnitude-weighted earthquakes</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/heatmap-grid-3d/">Grid 3D heatmap</a></li><li><a href="/examples/heatmap-hexagon/">Hexagon 3D heatmap</a></li><li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquake hexagons</a></li><li><a href="/examples/hexbin-airports/">Airport hexagon density</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>Terrain and 3D</h2>
+          <h2>3D scenes</h2>
           <ul>
             <li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extruded-buildings/">Extruded Manhattan buildings</a></li><li><a href="/examples/polygon-extrusion-toggle/">Flat and extruded footprints</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
           </ul>
@@ -294,7 +299,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">Data</span>
               <h1>Select MVT source layers</h1>
             </div>
-            <p class="example-description">Read the rivers and lakes source layers from a single vector tile.</p>
+            <p class="example-description">Select the waterway and water source layers to display rivers and lakes.</p>
             
           </div>
           <div class="example-heading-actions">
@@ -306,7 +311,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Select MVT source layers" data-example-frame style="background-color: #101e30" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Select MVT source layers" data-example-frame style="background-color: #101e30" data-attribution="&lt;a href=&quot;https://openfreemap.org/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenFreeMap&lt;/a&gt; © &lt;a href=&quot;https://openmaptiles.org/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenMapTiles&lt;/a&gt; · &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenStreetMap contributors&lt;/a&gt;" data-requires-amap tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -330,22 +335,21 @@ const map = new Map({
       center: [-94, 41],
       zoom: 4.4,
       viewMode: &#39;2D&#39;,
-      zooms: [2.8, 20],
+      zooms: [4, 20],
       showOversea: true,
       mapStyle: &#39;amap://styles/dark&#39;,
     }),
 });
 
-// This small Natural Earth tileset contains the z=0 world tile.
-const tiles = &#39;https://mdn.alipayobjects.com/afts/file/Zpk6RIZofNgAAAAAREAAAAgAetugAQFr&#39; + &#39;#{z}/{x}/{y}&#39;;
+const tiles = &#39;https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf&#39;;
 
 await map.addLayer({
   id: &#39;mvt&#39;,
   type: &#39;mvt&#39;,
   data: tiles,
-  maxTileZoom: 0,
-
-  sourceLayer: [&#39;rivers&#39;, &#39;lakes&#39;],
+  maxTileZoom: 14,
+  sourceLayer: [&#39;waterway&#39;, &#39;water&#39;],
+  filter: (properties, sourceLayer) =&gt; sourceLayer === &#39;waterway&#39; || properties.class === &#39;lake&#39;,
   lineStrokeWidth: 1.8,
   lineStroke: &#39;#8ee1ff&#39;,
   polygonFill: &#39;#3e9fc6&#39;,

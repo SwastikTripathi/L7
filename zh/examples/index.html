@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
   <script type="module" crossorigin src="/assets/shell-DqA4dCib.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BbZ2x-My.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DFIz-fe3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -72,7 +72,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
   <main id="main" class="listing container" data-example-gallery>
     <div class="example-gallery-heading">
       <h1>示例</h1>
-      <p class="example-count">共 154 个案例</p>
+      <p class="example-count">共 155 个案例</p>
     </div>
     <div class="example-filters" role="group" aria-label="示例分类" hidden>
       <button type="button" data-example-filter="all" aria-pressed="true">全部</button><button type="button" data-example-filter="scene" aria-pressed="false">场景地图</button><button type="button" data-example-filter="basemap" aria-pressed="false">底图</button><button type="button" data-example-filter="data" aria-pressed="false">数据</button><button type="button" data-example-filter="layer" aria-pressed="false">图层</button><button type="button" data-example-filter="component" aria-pressed="false">组件</button>
@@ -203,7 +203,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/scene-nyc-taxi-glow.webp" alt="" width="800" height="500" loading="lazy">
             <div class="example-copy">
               <h2>纽约出租车轨迹光点图 <span aria-hidden="true">↗</span></h2>
-              <p>沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。</p>
+              <p>在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。</p>
+            </div>
+          </a>
+        </article><article class="example-card" data-example-category="scene">
+          <a href="/zh/examples/scene-nyc-taxi-buildings/">
+            <img src="/examples/scene-nyc-taxi-buildings.webp" alt="" width="800" height="500" loading="lazy">
+            <div class="example-copy">
+              <h2>纽约出租车与 3D 楼群 <span aria-hidden="true">↗</span></h2>
+              <p>随地图加载纽约和新泽西两岸的 3D 楼宇，在城市路网上播放 10,000 条出租车轨迹，包含 996 条原始轨迹和同路线的错时回放。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="scene">
@@ -555,7 +563,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/mvt-source-layers.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>MVT 子图层 <span aria-hidden="true">↗</span></h2>
-              <p>从同一个矢量瓦片选择河流与湖泊两个子图层。</p>
+              <p>从同一个矢量瓦片选取水道和水域子图层，展示河流和湖泊。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="data">
@@ -563,7 +571,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/mvt-point-features.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>MVT 点要素 <span aria-hidden="true">↗</span></h2>
-              <p>读取 Natural Earth 矢量瓦片中的城市点并分配颜色。</p>
+              <p>读取 OpenFreeMap 矢量瓦片中的城市点并分配颜色。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="data">
@@ -963,7 +971,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/mvt-city-picking.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>拾取矢量瓦片城市 <span aria-hidden="true">↗</span></h2>
-              <p>点击瓦片中的城市点查看源属性。</p>
+              <p>悬停城市点查看名称，点击选中，再点一次取消选择。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -979,7 +987,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/trips-taxi-replay.webp" alt="" width="780" height="480" loading="lazy">
             <div class="example-copy">
               <h2>纽约出租车回放 <span aria-hidden="true">↗</span></h2>
-              <p>用逐点时间戳回放样本出租车轨迹，并按运营方着色。</p>
+              <p>在 MapLibre 夜间底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -1075,7 +1083,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/pick-manual.webp" alt="" width="760" height="510" loading="lazy">
             <div class="example-copy">
               <h2>手动拾取湖泊 <span aria-hidden="true">↗</span></h2>
-              <p>双击水面，通过 map.pick 查询湖泊名称。</p>
+              <p>浏览全球 3,000 个湖泊，双击水面，通过 map.pick 查询湖泊名称。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">

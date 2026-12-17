@@ -1773,6 +1773,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>One or more source-layer names to render.</td>
 </tr>
 <tr>
+<td><code>filter</code></td>
+<td><code>(properties: Readonly&lt;Record&lt;string, unknown&gt;&gt;, sourceLayer: string) =&gt; boolean</code></td>
+<td>All features</td>
+<td>Keep features that match the predicate before decoding geometry. Available in the runtime config.</td>
+</tr>
+<tr>
 <td><code>promoteId</code></td>
 <td><code>string | Record&lt;string, string&gt;</code></td>
 <td>Tile feature ID</td>
@@ -3409,6 +3415,7 @@ await map.addLayer({
 | `type` | `&#39;mvt&#39;` | - | Required. Selects the layer type. |
 | `data` | `string \| TileLoader&lt;ArrayBuffer \| Uint8Array&gt;` | - | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
 | `sourceLayer` | `string \| string[]` | All source layers | One or more source-layer names to render. |
+| `filter` | `(properties: Readonly&lt;Record&lt;string, unknown&gt;&gt;, sourceLayer: string) =&gt; boolean` | All features | Keep features that match the predicate before decoding geometry. Available in the runtime config. |
 | `promoteId` | `string \| Record&lt;string, string&gt;` | Tile feature ID | Property name for stable IDs, or a map of source-layer names to properties. |
 | `minTileZoom` | `number` | `0` | Minimum tile level. |
 | `maxTileZoom` | `number` | `20` | Maximum tile level. |
