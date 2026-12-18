@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Agent Skill · L7 3.0 Docs</title>
-  <meta name="description" content="The L7 Agent Skill helps create viewable maps from data or work on an existing L7 3.x app. It includes a standalone HTML starter and recipes for built-in layers.">
+  <meta name="description" content="The L7 Agent Skill helps build interactive maps, work on existing L7 3.x apps, and analyze GeoJSON with or without a map.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/documentation/skill/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/skill/">
@@ -17,19 +17,19 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Agent Skill · L7 3.0 Docs">
-  <meta property="og:description" content="The L7 Agent Skill helps create viewable maps from data or work on an existing L7 3.x app. It includes a standalone HTML starter and recipes for built-in layers.">
+  <meta property="og:description" content="The L7 Agent Skill helps build interactive maps, work on existing L7 3.x apps, and analyze GeoJSON with or without a map.">
   <meta property="og:url" content="https://l7.antv.vision/documentation/skill/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Agent Skill · L7 3.0 Docs">
-  <meta name="twitter:description" content="The L7 Agent Skill helps create viewable maps from data or work on an existing L7 3.x app. It includes a standalone HTML starter and recipes for built-in layers.">
+  <meta name="twitter:description" content="The L7 Agent Skill helps build interactive maps, work on existing L7 3.x apps, and analyze GeoJSON with or without a map.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Agent Skill","item":"https://l7.antv.vision/documentation/skill/"}]}</script>
   <script type="module" crossorigin src="/assets/header-eaFGaeaX.js"></script>
   <script type="module" crossorigin src="/assets/docs-B4RQ5M9T.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/docs-BRVMlA2L.css">
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -68,12 +68,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
     </header>
   <details class="docs-mobile-nav">
     <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
-    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/" aria-current="page">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/" aria-current="page">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
   </details>
   <div class="docs-layout">
     <aside class="docs-sidebar">
       <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
-      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/" aria-current="page">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/" aria-current="page">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
       <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
     </aside>
     <main class="docs-main" id="docs-content">
@@ -85,21 +85,22 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
       </div>
       <h1>Agent Skill</h1>
-      <p class="docs-description">The L7 Agent Skill helps create viewable maps from data or work on an existing L7 3.x app. It includes a standalone HTML starter and recipes for built-in layers.</p>
+      <p class="docs-description">The L7 Agent Skill helps build interactive maps, work on existing L7 3.x apps, and <a href="/documentation/analysis/">analyze GeoJSON with or without a map</a>.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#install-the-skill">Install the skill</a><a href="#example-prompt">Example prompt</a></nav>
+        <nav aria-label="On this page"><a href="#install-the-skill">Install the skill</a><a href="#example-prompts">Example prompts</a></nav>
       </details>
       <article class="docs-prose"><h2 id="install-the-skill"><a class="docs-heading-link" href="#install-the-skill">Install the skill</a></h2><p>Run this in your application directory to install the skill for your coding agent.</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>bash</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#6F42C1">npx</span><span style="color:#032F62"> skills</span><span style="color:#032F62"> add</span><span style="color:#032F62"> https://github.com/antvis/L7/tree/v3/skills/antv-l7</span></span></code></pre></div><h2 id="example-prompt"><a class="docs-heading-link" href="#example-prompt">Example prompt</a></h2><p>After installing the skill, share your GeoJSON file with your coding agent and send this prompt:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>bash</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#6F42C1">npx</span><span style="color:#032F62"> skills</span><span style="color:#032F62"> add</span><span style="color:#032F62"> https://github.com/antvis/L7/tree/v3/skills/antv-l7</span></span></code></pre></div><h2 id="example-prompts"><a class="docs-heading-link" href="#example-prompts">Example prompts</a></h2><p>After installing the skill, share your GeoJSON file with your coding agent and send this prompt:</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>text</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Use $antv-l7 to turn night-markets.geojson into a night-market food trail.</span></span>
-<span class="line"><span>Mark each stall with a point and color it by food category. On click, show the stall's name, signature dish, and opening hours in a popup.</span></span></code></pre></div><p>See also: <a href="https://github.com/antvis/L7/tree/v3/skills/antv-l7">Skill source</a>, <a href="/documentation/quickstart/">quick start</a>, <a href="/examples/">live examples</a>, and <a href="/llms.txt">llms.txt</a>.</p>
+<span class="line"><span>Mark each stall with a point and color it by food category. On click, show the stall's name, signature dish, and opening hours in a popup.</span></span></code></pre></div><p>For spatial analysis:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>text</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span>Use $antv-l7 to count the stalls in night-markets.geojson within each district in districts.geojson. Return the district GeoJSON with a stallCount field.</span></span></code></pre></div><p>See also: <a href="https://github.com/antvis/L7/tree/v3/skills/antv-l7">Skill source</a>, <a href="/documentation/quickstart/">quick start</a>, <a href="/examples/">live examples</a>, and <a href="/llms.txt">llms.txt</a>.</p>
 </article>
       <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/quickstart/"><span>Previous</span><strong>Quick start</strong></a><a href="/documentation/frameworks/" class="docs-next"><span>Next</span><strong>Using L7 with React and Vue</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># Agent Skill
 
-The L7 Agent Skill helps create viewable maps from data or work on an existing L7 3.x app. It includes a standalone HTML starter and recipes for built-in layers.
+The L7 Agent Skill helps build interactive maps, work on existing L7 3.x apps, and [analyze GeoJSON with or without a map](/documentation/analysis/).
 
 ## Install the skill
 
@@ -109,7 +110,7 @@ Run this in your application directory to install the skill for your coding agen
 npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 ```
 
-## Example prompt
+## Example prompts
 
 After installing the skill, share your GeoJSON file with your coding agent and send this prompt:
 
@@ -118,12 +119,18 @@ Use $antv-l7 to turn night-markets.geojson into a night-market food trail.
 Mark each stall with a point and color it by food category. On click, show the stall&#39;s name, signature dish, and opening hours in a popup.
 ```
 
+For spatial analysis:
+
+```text
+Use $antv-l7 to count the stalls in night-markets.geojson within each district in districts.geojson. Return the district GeoJSON with a stallCount field.
+```
+
 See also: [Skill source](https://github.com/antvis/L7/tree/v3/skills/antv-l7), [quick start](/documentation/quickstart/), [live examples](/examples/), and [llms.txt](/llms.txt).</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#install-the-skill">Install the skill</a><a href="#example-prompt">Example prompt</a>
+        <a href="#install-the-skill">Install the skill</a><a href="#example-prompts">Example prompts</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

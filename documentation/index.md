@@ -6,7 +6,14 @@ L7 is AntV’s geospatial visualization engine for the web. Use it to plot place
 - [**Map** Configure the map and control its camera.](https://l7.antv.vision/documentation/map/index.md)
 - [**Connect a basemap** Overlay data on MapLibre, AMap, Tianditu, Baidu, Tencent, or Google Maps.](https://l7.antv.vision/documentation/basemaps/index.md)
 - [**Prepare data** Convert longitude and latitude columns to GeoJSON.](https://l7.antv.vision/documentation/data/geojson/index.md)
+- [**Analyze spatial data** Measure, clip, and summarize GeoJSON before rendering it.](https://l7.antv.vision/documentation/analysis/index.md)
 - [**Choose a layer** Find the layer types and the formats they accept.](https://l7.antv.vision/documentation/layers/index.md)
+
+## Architecture
+
+Your application uses `Map` to bring together layers, data, and map components. L7 renders with luma.gl and can synchronize its camera with an optional third-party basemap.
+
+<!-- l7-architecture -->
 
 ## What goes into an L7 map
 

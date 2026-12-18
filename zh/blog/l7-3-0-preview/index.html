@@ -27,11 +27,11 @@
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
   <meta name="twitter:image:alt" content="在高德底图上绘制的城市迁徙弧线">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://l7.antv.vision/zh/blog/"},{"@type":"ListItem","position":3,"name":"L7 3.0 发布在即：为什么重做，又保留了什么？","item":"https://l7.antv.vision/zh/blog/l7-3-0-preview/"}]}</script>
-  <script type="module" crossorigin src="/assets/index-BNxQVtTk.js"></script>
+  <script type="module" crossorigin src="/assets/index-BzHbcSzv.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/header-eaFGaeaX.js">
   <link rel="modulepreload" crossorigin href="/assets/docs-B4RQ5M9T.js">
-  <link rel="modulepreload" crossorigin href="/assets/shell-D_lVfFXE.js">
-  <link rel="stylesheet" crossorigin href="/assets/blog-DBiZWeOL.css">
+  <link rel="modulepreload" crossorigin href="/assets/shell-CQaFVo8I.js">
+  <link rel="stylesheet" crossorigin href="/assets/blog-Ba45rOTC.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -128,7 +128,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <p>现有应用不必为了试用预览版就整体升级。可以先挑一张业务地图，把底图、一个图层和一次点击交互迁过去，再检查坐标、样式和图层顺序。对应的新旧写法见<a href="/zh/documentation/migration/">迁移指南</a>。</p>
 <h2>正式发布前，最想验证什么</h2>
 <p>讨论里有一个直接的问题：如果项目已经在用 ArcGIS、Cesium、OpenLayers 或 ECharts，为什么还需要 L7？3.0 不打算替代完整 GIS 平台，也不是让每张简单的地图图表都换引擎。我们想先验证一个更具体的场景：已有底图的业务应用，能不能用更少的接入工作，把空间数据叠加成可交互的地图，并和统计图表一起使用。</p>
-<p>社区也提出了空间分析、统计查询等需求。这些用例值得通过真实业务拆解，看看哪些属于 L7，哪些更适合留在应用或服务层。它们不是 3.0 正式版已经承诺的功能。</p>
+<p>社区也提出了空间分析和统计查询的需求。L7 3.0 的<a href="/zh/documentation/analysis/">空间分析 API</a>支持 GeoJSON 测量、裁剪、空间连接和区域统计。更广泛的统计查询需求，仍需结合实际业务判断放在应用层还是服务层。</p>
 <p>截至 2026 年 12 月 11 日，3.0 Alpha 已可试用，正式版计划在 2026 年 12 月底前发布，实际进度以 <a href="https://github.com/antvis/L7/releases">GitHub Releases</a> 为准。可以从<a href="/zh/documentation/quickstart/">快速开始</a>或<a href="/zh/examples/">可运行示例</a>挑一张接近自己业务的地图。欢迎在 <a href="https://github.com/antvis/L7/issues/2927">#2927</a> 里告诉我们：你现在用什么做地图、最难接入的是哪一步、什么会让你愿意试试 L7？</p>
 <h2>新春活动：一起共建 L7 3.0</h2>
 <p>春节前，欢迎带一项实际成果来参加：<strong>提交 PR</strong>（代码、文档、示例或测试都可以）、<strong>分享可复用的地图案例</strong>，或者<strong>在真实项目中接入或迁移到 L7 3.0</strong>。项目不必开源，也不要求全量上线。</p>
