@@ -625,12 +625,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div><p>See the <a href="/examples/tianditu-vector/">Tianditu example</a>.</p>
 <h2 id="amap"><a class="docs-heading-link" href="#amap">AMap</a></h2><p><strong>China compliance</strong>. Use AMap streets and place names as context for store locations, traffic, or city operations in China, or add L7 overlays to an existing AMap application.</p>
 <p><strong>Minimal example</strong></p>
-<p>Load the AMap JS API with your browser key so <code>window.AMap</code> is available.</p>
+<p>Load the AMap JS API with the official <a href="https://www.npmjs.com/package/@amap/amap-jsapi-loader"><code>@amap/amap-jsapi-loader</code></a> package.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> AMapLoader </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@amap/amap-jsapi-loader'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Keys applied after 2021-12-02 also need a security code. See AMap's docs.</span></span>
+<span class="line"><span style="color:#24292E">window._AMapSecurityConfig </span><span style="color:#D73A49">=</span><span style="color:#24292E"> { securityJsCode: </span><span style="color:#032F62">'YOUR_SECURITY_CODE'</span><span style="color:#24292E"> };</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> AMap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> AMapLoader.</span><span style="color:#6F42C1">load</span><span style="color:#24292E">({ key: </span><span style="color:#032F62">'YOUR_AMAP_KEY'</span><span style="color:#24292E">, version: </span><span style="color:#032F62">'2.0'</span><span style="color:#24292E"> });</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> window.AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
 <span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, viewMode: </span><span style="color:#032F62">'3D'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  }),</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
@@ -675,14 +681,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Use <code>3D</code> for tilted views.</td>
 </tr>
 </tbody></table>
-</div><p>If the SDK loads on demand, return its map from an <code>async</code> factory. See the <a href="/examples/amap-basic/">AMap example</a>.</p>
+</div><p>If the SDK is already loaded by other means, <code>window.AMap</code> works the same way. See the <a href="/examples/amap-basic/">AMap example</a>.</p>
 <h2 id="baidu-maps"><a class="docs-heading-link" href="#baidu-maps">Baidu Maps</a></h2><p><strong>China compliance</strong>. Use Baidu Maps WebGL (<code>BMapGL</code>) when a project already uses a Baidu basemap or its overlay data is in BD-09 coordinates.</p>
 <p><strong>Minimal example</strong></p>
-<p>Load the Baidu Maps WebGL SDK with your browser key first.</p>
+<p>Load the Baidu Maps WebGL SDK with the official <a href="https://www.npmjs.com/package/@baidumap/jsapi-loader"><code>@baidumap/jsapi-loader</code></a> package.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> BMapLoader </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@baidumap/jsapi-loader'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> BMapGL</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> BMapLoader.</span><span style="color:#6F42C1">load</span><span style="color:#24292E">({ ak: </span><span style="color:#032F62">'YOUR_BAIDU_AK'</span><span style="color:#24292E">, version: </span><span style="color:#032F62">'gl'</span><span style="color:#24292E"> });</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
-<span class="line"><span style="color:#D73A49">  const</span><span style="color:#24292E"> { </span><span style="color:#E36209">Map</span><span style="color:#24292E">: </span><span style="color:#005CC5">BaiduMap</span><span style="color:#24292E">, </span><span style="color:#005CC5">Point</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#24292E"> window.BMapGL;</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#24292E"> { </span><span style="color:#E36209">Map</span><span style="color:#24292E">: </span><span style="color:#005CC5">BaiduMap</span><span style="color:#24292E">, </span><span style="color:#005CC5">Point</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#24292E"> BMapGL;</span></span>
 <span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> basemap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> BaiduMap</span><span style="color:#24292E">(container);</span></span>
 <span class="line"><span style="color:#24292E">  basemap.</span><span style="color:#6F42C1">centerAndZoom</span><span style="color:#24292E">(</span><span style="color:#D73A49">new</span><span style="color:#6F42C1"> Point</span><span style="color:#24292E">(</span><span style="color:#005CC5">116.397</span><span style="color:#24292E">, </span><span style="color:#005CC5">39.918</span><span style="color:#24292E">), </span><span style="color:#005CC5">12</span><span style="color:#24292E">);</span></span>
 <span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> basemap;</span></span>
@@ -722,7 +731,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Second argument to <code>centerAndZoom</code>. L7 zoom is SDK zoom minus <code>1.75</code>.</td>
 </tr>
 </tbody></table>
-</div><p><a href="/examples/baidu-basic/">Baidu Maps example</a>.</p>
+</div><p><a href="/examples/baidu-basic/">Baidu Maps example</a>. If the SDK is already loaded by other means, <code>window.BMapGL</code> works the same way.</p>
 <h2 id="tencent-maps"><a class="docs-heading-link" href="#tencent-maps">Tencent Maps</a></h2><p><strong>China compliance</strong>. Use Tencent Maps JavaScript API GL (<code>TMap</code>) when a domestic application already uses a Tencent basemap and you want to add data visualizations such as routes or points of interest.</p>
 <p><strong>Minimal example</strong></p>
 <p>Load the Tencent GL SDK with your browser key first.</p>
@@ -770,10 +779,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div><p><a href="/examples/tencent-basic/">Tencent Maps example</a>.</p>
 <h2 id="google-maps"><a class="docs-heading-link" href="#google-maps">Google Maps</a></h2><p>Draw L7 layers above a Google Maps JavaScript API map and follow its camera. Use it when a project already uses Google Maps for street or satellite context.</p>
 <p><strong>Minimal example</strong></p>
-<p>Load the Maps JavaScript API with your browser key first.</p>
+<p>Load the Maps JavaScript API with the official <a href="https://www.npmjs.com/package/@googlemaps/js-api-loader"><code>@googlemaps/js-api-loader</code></a> package.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { setOptions, importLibrary } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@googlemaps/js-api-loader'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> window.google.maps.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#6F42C1">setOptions</span><span style="color:#24292E">({ key: </span><span style="color:#032F62">'YOUR_GOOGLE_MAPS_KEY'</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> { </span><span style="color:#E36209">Map</span><span style="color:#24292E">: </span><span style="color:#005CC5">GoogleMap</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> importLibrary</span><span style="color:#24292E">(</span><span style="color:#032F62">'maps'</span><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> GoogleMap</span><span style="color:#24292E">(container, {</span></span>
 <span class="line"><span style="color:#24292E">  center: { lat: </span><span style="color:#005CC5">37.8199</span><span style="color:#24292E">, lng: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">122.4783</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">  zoom: </span><span style="color:#005CC5">14</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  mapTypeId: </span><span style="color:#032F62">'satellite'</span><span style="color:#24292E">,</span></span>
@@ -819,7 +832,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Optional SDK basemap type. The example uses <code>satellite</code>.</td>
 </tr>
 </tbody></table>
-</div><p>Bearing and pitch depend on the SDK rendering mode. See the <a href="/examples/google-maps-basic/">Google Maps example</a>.</p>
+</div><p>Bearing and pitch depend on the SDK rendering mode. See the <a href="/examples/google-maps-basic/">Google Maps example</a>. If the API is already loaded by other means, <code>window.google.maps</code> works the same way.</p>
 </article>
       <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/basemaps/"><span>Previous</span><strong>Basemap overview</strong></a><a href="/documentation/data/" class="docs-next"><span>Next</span><strong>Data formats</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
@@ -1092,14 +1105,20 @@ See the [Tianditu example](/examples/tianditu-vector/).
 
 **Minimal example**
 
-Load the AMap JS API with your browser key so `window.AMap` is available.
+Load the AMap JS API with the official [`@amap/amap-jsapi-loader`](https://www.npmjs.com/package/@amap/amap-jsapi-loader) package.
 
 ```javascript
 import { Map } from &#39;@antv/l7&#39;;
+import AMapLoader from &#39;@amap/amap-jsapi-loader&#39;;
+
+// Keys applied after 2021-12-02 also need a security code. See AMap&#39;s docs.
+window._AMapSecurityConfig = { securityJsCode: &#39;YOUR_SECURITY_CODE&#39; };
+
+const AMap = await AMapLoader.load({ key: &#39;YOUR_AMAP_KEY&#39;, version: &#39;2.0&#39; });
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: (container) =&gt; new window.AMap.Map(container, {
+  map: (container) =&gt; new AMap.Map(container, {
     center: [120.148, 30.249], zoom: 12, viewMode: &#39;3D&#39;,
   }),
 });
@@ -1116,7 +1135,7 @@ await map.ready;
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 | `viewMode` | `&#39;2D&#39; \| &#39;3D&#39;` | - | Use `3D` for tilted views. |
 
-If the SDK loads on demand, return its map from an `async` factory. See the [AMap example](/examples/amap-basic/).
+If the SDK is already loaded by other means, `window.AMap` works the same way. See the [AMap example](/examples/amap-basic/).
 
 ## Baidu Maps
 
@@ -1124,13 +1143,16 @@ If the SDK loads on demand, return its map from an `async` factory. See the [AMa
 
 **Minimal example**
 
-Load the Baidu Maps WebGL SDK with your browser key first.
+Load the Baidu Maps WebGL SDK with the official [`@baidumap/jsapi-loader`](https://www.npmjs.com/package/@baidumap/jsapi-loader) package.
 
 ```javascript
 import { Map } from &#39;@antv/l7&#39;;
+import BMapLoader from &#39;@baidumap/jsapi-loader&#39;;
+
+const BMapGL = await BMapLoader.load({ ak: &#39;YOUR_BAIDU_AK&#39;, version: &#39;gl&#39; });
 
 const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; {
-  const { Map: BaiduMap, Point } = window.BMapGL;
+  const { Map: BaiduMap, Point } = BMapGL;
   const basemap = new BaiduMap(container);
   basemap.centerAndZoom(new Point(116.397, 39.918), 12);
   return basemap;
@@ -1147,7 +1169,7 @@ await map.ready;
 | `center` | `BMapGL.Point` | - | Pass `new BMapGL.Point(lng, lat)` to `centerAndZoom`. Overlay data uses BD-09. |
 | `zoom` | `number` | - | Second argument to `centerAndZoom`. L7 zoom is SDK zoom minus `1.75`. |
 
-[Baidu Maps example](/examples/baidu-basic/).
+[Baidu Maps example](/examples/baidu-basic/). If the SDK is already loaded by other means, `window.BMapGL` works the same way.
 
 ## Tencent Maps
 
@@ -1184,12 +1206,16 @@ Draw L7 layers above a Google Maps JavaScript API map and follow its camera. Use
 
 **Minimal example**
 
-Load the Maps JavaScript API with your browser key first.
+Load the Maps JavaScript API with the official [`@googlemaps/js-api-loader`](https://www.npmjs.com/package/@googlemaps/js-api-loader) package.
 
 ```javascript
 import { Map } from &#39;@antv/l7&#39;;
+import { setOptions, importLibrary } from &#39;@googlemaps/js-api-loader&#39;;
 
-const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; new window.google.maps.Map(container, {
+setOptions({ key: &#39;YOUR_GOOGLE_MAPS_KEY&#39; });
+const { Map: GoogleMap } = await importLibrary(&#39;maps&#39;);
+
+const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; new GoogleMap(container, {
   center: { lat: 37.8199, lng: -122.4783 },
   zoom: 14,
   mapTypeId: &#39;satellite&#39;,
@@ -1207,7 +1233,7 @@ await map.ready;
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 | `mapTypeId` | `string` | SDK default | Optional SDK basemap type. The example uses `satellite`. |
 
-Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example](/examples/google-maps-basic/).</textarea>
+Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example](/examples/google-maps-basic/). If the API is already loaded by other means, `window.google.maps` works the same way.</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="On this page">

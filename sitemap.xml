@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://l7.antv.vision/</loc></url>
   <url><loc>https://l7.antv.vision/blog/</loc></url>
+  <url><loc>https://l7.antv.vision/blog/china-compliant-maps/</loc></url>
   <url><loc>https://l7.antv.vision/blog/l7-3-0-preview/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/advanced/layer-spec/</loc></url>
@@ -181,6 +182,7 @@
   <url><loc>https://l7.antv.vision/examples/xyz/</loc></url>
   <url><loc>https://l7.antv.vision/zh/</loc></url>
   <url><loc>https://l7.antv.vision/zh/blog/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/blog/china-compliant-maps/</loc></url>
   <url><loc>https://l7.antv.vision/zh/blog/l7-3-0-preview/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/advanced/layer-spec/</loc></url>

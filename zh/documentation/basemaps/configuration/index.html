@@ -625,12 +625,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div><p>参见<a href="/zh/examples/tianditu-vector/">天地图示例</a>。</p>
 <h2 id="高德地图"><a class="docs-heading-link" href="#高德地图">高德地图</a></h2><p><strong>国内合规</strong>。适合用国内城市的街道和地名为门店、交通或城市运营数据提供参照，也可直接在已有高德地图的应用上叠加 L7 图层。</p>
 <p><strong>最简案例</strong></p>
-<p>先用自己的浏览器 Key 加载高德地图 JS API，使 <code>window.AMap</code> 可用。</p>
+<p>使用官方的 <a href="https://www.npmjs.com/package/@amap/amap-jsapi-loader"><code>@amap/amap-jsapi-loader</code></a> 包加载高德地图 JS API。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> AMapLoader </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@amap/amap-jsapi-loader'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// 2021-12-02 之后申请的 Key 还需配置安全密钥，见高德官方文档。</span></span>
+<span class="line"><span style="color:#24292E">window._AMapSecurityConfig </span><span style="color:#D73A49">=</span><span style="color:#24292E"> { securityJsCode: </span><span style="color:#032F62">'你的安全密钥'</span><span style="color:#24292E"> };</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> AMap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> AMapLoader.</span><span style="color:#6F42C1">load</span><span style="color:#24292E">({ key: </span><span style="color:#032F62">'你的Key'</span><span style="color:#24292E">, version: </span><span style="color:#032F62">'2.0'</span><span style="color:#24292E"> });</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> window.AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
 <span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, viewMode: </span><span style="color:#032F62">'3D'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  }),</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
@@ -675,14 +681,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>需要倾斜视角时使用 <code>3D</code>。</td>
 </tr>
 </tbody></table>
-</div><p>SDK 按需加载时，在 <code>async</code> 工厂内等待 SDK，再返回地图实例。参见<a href="/zh/examples/amap-basic/">高德地图示例</a>。</p>
+</div><p>SDK 已通过其他方式加载时，直接使用 <code>window.AMap</code> 也可以。参见<a href="/zh/examples/amap-basic/">高德地图示例</a>。</p>
 <h2 id="百度地图"><a class="docs-heading-link" href="#百度地图">百度地图</a></h2><p><strong>国内合规</strong>。项目已有百度地图 WebGL 底图（<code>BMapGL</code>），或业务数据已使用 BD-09 坐标时，可用这套接入方式绘制 L7 图层。</p>
 <p><strong>最简案例</strong></p>
-<p>先用自己的浏览器 Key 加载百度地图 WebGL SDK。</p>
+<p>使用官方的 <a href="https://www.npmjs.com/package/@baidumap/jsapi-loader"><code>@baidumap/jsapi-loader</code></a> 包加载百度地图 WebGL SDK。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> BMapLoader </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@baidumap/jsapi-loader'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> BMapGL</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> BMapLoader.</span><span style="color:#6F42C1">load</span><span style="color:#24292E">({ ak: </span><span style="color:#032F62">'你的AK'</span><span style="color:#24292E">, version: </span><span style="color:#032F62">'gl'</span><span style="color:#24292E"> });</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
-<span class="line"><span style="color:#D73A49">  const</span><span style="color:#24292E"> { </span><span style="color:#E36209">Map</span><span style="color:#24292E">: </span><span style="color:#005CC5">BaiduMap</span><span style="color:#24292E">, </span><span style="color:#005CC5">Point</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#24292E"> window.BMapGL;</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#24292E"> { </span><span style="color:#E36209">Map</span><span style="color:#24292E">: </span><span style="color:#005CC5">BaiduMap</span><span style="color:#24292E">, </span><span style="color:#005CC5">Point</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#24292E"> BMapGL;</span></span>
 <span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> basemap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> BaiduMap</span><span style="color:#24292E">(container);</span></span>
 <span class="line"><span style="color:#24292E">  basemap.</span><span style="color:#6F42C1">centerAndZoom</span><span style="color:#24292E">(</span><span style="color:#D73A49">new</span><span style="color:#6F42C1"> Point</span><span style="color:#24292E">(</span><span style="color:#005CC5">116.397</span><span style="color:#24292E">, </span><span style="color:#005CC5">39.918</span><span style="color:#24292E">), </span><span style="color:#005CC5">12</span><span style="color:#24292E">);</span></span>
 <span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> basemap;</span></span>
@@ -722,7 +731,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>centerAndZoom</code> 的第二个参数。L7 缩放级别比 SDK 小 <code>1.75</code>。</td>
 </tr>
 </tbody></table>
-</div><p><a href="/zh/examples/baidu-basic/">百度地图示例</a>。</p>
+</div><p><a href="/zh/examples/baidu-basic/">百度地图示例</a>。SDK 已通过其他方式加载时，直接使用 <code>window.BMapGL</code> 也可以。</p>
 <h2 id="腾讯地图"><a class="docs-heading-link" href="#腾讯地图">腾讯地图</a></h2><p><strong>国内合规</strong>。适合已接入腾讯地图 JavaScript API GL（<code>TMap</code>）的国内应用，在保留现有底图的同时，用 L7 叠加路线、兴趣点等业务数据。</p>
 <p><strong>最简案例</strong></p>
 <p>先用自己的浏览器 Key 加载腾讯 GL SDK。</p>
@@ -770,10 +779,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div><p><a href="/zh/examples/tencent-basic/">腾讯地图示例</a>。</p>
 <h2 id="google-地图"><a class="docs-heading-link" href="#google-地图">Google 地图</a></h2><p>在 Google Maps JavaScript API 地图上叠加 L7 图层，并跟随底图相机。适合已有 Google 地图集成，或希望在其街道和卫星影像上展示业务数据的场景。</p>
 <p><strong>最简案例</strong></p>
-<p>先用自己的浏览器 Key 加载 Maps JavaScript API。</p>
+<p>使用官方的 <a href="https://www.npmjs.com/package/@googlemaps/js-api-loader"><code>@googlemaps/js-api-loader</code></a> 包加载 Maps JavaScript API。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { setOptions, importLibrary } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@googlemaps/js-api-loader'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> window.google.maps.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#6F42C1">setOptions</span><span style="color:#24292E">({ key: </span><span style="color:#032F62">'你的Google Maps Key'</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> { </span><span style="color:#E36209">Map</span><span style="color:#24292E">: </span><span style="color:#005CC5">GoogleMap</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> importLibrary</span><span style="color:#24292E">(</span><span style="color:#032F62">'maps'</span><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> GoogleMap</span><span style="color:#24292E">(container, {</span></span>
 <span class="line"><span style="color:#24292E">  center: { lat: </span><span style="color:#005CC5">37.8199</span><span style="color:#24292E">, lng: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">122.4783</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">  zoom: </span><span style="color:#005CC5">14</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  mapTypeId: </span><span style="color:#032F62">'satellite'</span><span style="color:#24292E">,</span></span>
@@ -819,7 +832,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>可选的 SDK 底图类型，示例使用 <code>satellite</code>。</td>
 </tr>
 </tbody></table>
-</div><p>方位角和倾角支持取决于 SDK 渲染模式。参见 <a href="/zh/examples/google-maps-basic/">Google 地图示例</a>。</p>
+</div><p>方位角和倾角支持取决于 SDK 渲染模式。参见 <a href="/zh/examples/google-maps-basic/">Google 地图示例</a>。API 已通过其他方式加载时，直接使用 <code>window.google.maps</code> 也可以。</p>
 </article>
       <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/basemaps/"><span>上一页</span><strong>底图总览</strong></a><a href="/zh/documentation/data/" class="docs-next"><span>下一页</span><strong>数据格式</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
@@ -1092,14 +1105,20 @@ await map.ready;
 
 **最简案例**
 
-先用自己的浏览器 Key 加载高德地图 JS API，使 `window.AMap` 可用。
+使用官方的 [`@amap/amap-jsapi-loader`](https://www.npmjs.com/package/@amap/amap-jsapi-loader) 包加载高德地图 JS API。
 
 ```javascript
 import { Map } from &#39;@antv/l7&#39;;
+import AMapLoader from &#39;@amap/amap-jsapi-loader&#39;;
+
+// 2021-12-02 之后申请的 Key 还需配置安全密钥，见高德官方文档。
+window._AMapSecurityConfig = { securityJsCode: &#39;你的安全密钥&#39; };
+
+const AMap = await AMapLoader.load({ key: &#39;你的Key&#39;, version: &#39;2.0&#39; });
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: (container) =&gt; new window.AMap.Map(container, {
+  map: (container) =&gt; new AMap.Map(container, {
     center: [120.148, 30.249], zoom: 12, viewMode: &#39;3D&#39;,
   }),
 });
@@ -1116,7 +1135,7 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `viewMode` | `&#39;2D&#39; \| &#39;3D&#39;` | - | 需要倾斜视角时使用 `3D`。 |
 
-SDK 按需加载时，在 `async` 工厂内等待 SDK，再返回地图实例。参见[高德地图示例](/examples/amap-basic/)。
+SDK 已通过其他方式加载时，直接使用 `window.AMap` 也可以。参见[高德地图示例](/examples/amap-basic/)。
 
 ## 百度地图
 
@@ -1124,13 +1143,16 @@ SDK 按需加载时，在 `async` 工厂内等待 SDK，再返回地图实例。
 
 **最简案例**
 
-先用自己的浏览器 Key 加载百度地图 WebGL SDK。
+使用官方的 [`@baidumap/jsapi-loader`](https://www.npmjs.com/package/@baidumap/jsapi-loader) 包加载百度地图 WebGL SDK。
 
 ```javascript
 import { Map } from &#39;@antv/l7&#39;;
+import BMapLoader from &#39;@baidumap/jsapi-loader&#39;;
+
+const BMapGL = await BMapLoader.load({ ak: &#39;你的AK&#39;, version: &#39;gl&#39; });
 
 const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; {
-  const { Map: BaiduMap, Point } = window.BMapGL;
+  const { Map: BaiduMap, Point } = BMapGL;
   const basemap = new BaiduMap(container);
   basemap.centerAndZoom(new Point(116.397, 39.918), 12);
   return basemap;
@@ -1147,7 +1169,7 @@ await map.ready;
 | `center` | `BMapGL.Point` | - | 使用 `new BMapGL.Point(lng, lat)` 作为 `centerAndZoom` 的第一个参数。叠加数据使用 BD-09。 |
 | `zoom` | `number` | - | `centerAndZoom` 的第二个参数。L7 缩放级别比 SDK 小 `1.75`。 |
 
-[百度地图示例](/examples/baidu-basic/)。
+[百度地图示例](/examples/baidu-basic/)。SDK 已通过其他方式加载时，直接使用 `window.BMapGL` 也可以。
 
 ## 腾讯地图
 
@@ -1184,12 +1206,16 @@ await map.ready;
 
 **最简案例**
 
-先用自己的浏览器 Key 加载 Maps JavaScript API。
+使用官方的 [`@googlemaps/js-api-loader`](https://www.npmjs.com/package/@googlemaps/js-api-loader) 包加载 Maps JavaScript API。
 
 ```javascript
 import { Map } from &#39;@antv/l7&#39;;
+import { setOptions, importLibrary } from &#39;@googlemaps/js-api-loader&#39;;
 
-const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; new window.google.maps.Map(container, {
+setOptions({ key: &#39;你的Google Maps Key&#39; });
+const { Map: GoogleMap } = await importLibrary(&#39;maps&#39;);
+
+const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; new GoogleMap(container, {
   center: { lat: 37.8199, lng: -122.4783 },
   zoom: 14,
   mapTypeId: &#39;satellite&#39;,
@@ -1207,7 +1233,7 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `mapTypeId` | `string` | SDK 默认 | 可选的 SDK 底图类型，示例使用 `satellite`。 |
 
-方位角和倾角支持取决于 SDK 渲染模式。参见 [Google 地图示例](/examples/google-maps-basic/)。</textarea>
+方位角和倾角支持取决于 SDK 渲染模式。参见 [Google 地图示例](/examples/google-maps-basic/)。API 已通过其他方式加载时，直接使用 `window.google.maps` 也可以。</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="本页内容">
